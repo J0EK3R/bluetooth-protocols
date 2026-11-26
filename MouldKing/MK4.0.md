@@ -247,7 +247,7 @@ AppId = `7B A7`, `headerOffset` = 15.
 | ④ | Row ③ with every byte bit-reversed, i.e. read MSB first like an XN297L receiver does. **Bold** bytes are identical to row ①. |
 | ④ = ① | ✓ = byte matches the XN297L frame. |
 
-How row ② is computed from the telegram, byte by byte: section [5.6](#56-step-by-step-from-the-telegram-to-row-).
+How row ② is computed from the telegram, byte by byte: section [5.6](#56-step-by-step-how-the-ble-manufacturer-data-is-computed).
 
 Field abbreviations: `Pre` BLE preamble, `AA` access address, `Hdr` PDU header, `AdvA` advertiser address, `Flg` Flags AD, `AD` AD length/type, `CID` company ID `0xFFF0`; **Pre** XN297 preamble, **Adr** XN297 address, **T0 …** raw telegram bytes, **CRC** XN297 CRC.
 
@@ -279,7 +279,7 @@ The BLE part (PDU bytes 0 … 14) does not match – there is nothing to match: 
 | ④ BLE on air, bits reversed (MSB first) | `55` | `6B` | `7D` | `91` | `71` | `F3` | `EF` | `40` | `A7` | `70` | `A1` | `EE` | `0E` | `EE` | `0C` | `E8` | `CA` | `96` | `E1` | `E0` | **`71`** | **`0F`** | **`55`** | **`26`** | **`75`** | **`88`** | **`28`** | **`44`** | **`02`** | **`3B`** | **`83`** | **`1C`** | **`BF`** | **`9D`** | **`99`** | **`03`** | **`78`** | **`AF`** | **`A7`** | **`CE`** |
 | ④ = ① |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-### 5.6 Step by step: from the telegram to row ②
+### 5.6 Step by step: how the BLE manufacturer data is computed
 
 Row ② (the manufacturer data handed to the BLE stack) is computed **backwards** from the frame that has to appear on air:
 
