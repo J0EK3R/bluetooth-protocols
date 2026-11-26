@@ -1,7 +1,7 @@
 # Mould King MK4.0 – Bluetooth Protocol
 
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/MouldKing/MK4.cs`, `MKBaseNibble.cs`, `Protocols/MKProtocol.cs`, `Protocols/CryptTools.cs`, `DeviceManagement/BluetoothAdvertisingDeviceHandler.cs` and the corresponding unit tests; own photos of the receiver board (section 8).
-> Last updated: 2026-11-15
+> Last updated: 2026-11-26
 > AppId behaviour (sections 1, 4, 9): own test with two phones (2026-11-15) and [discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6) by pink0D.
 
 <img src="img/mk4_image.png" alt="Mould King MK4.0 module" height="180">
@@ -247,6 +247,8 @@ AppId = `7B A7`, `headerOffset` = 15.
 | ④ | Row ③ with every byte bit-reversed, i.e. read MSB first like an XN297L receiver does. **Bold** bytes are identical to row ①. |
 | ④ = ① | ✓ = byte matches the XN297L frame. |
 
+How row ② is computed from the telegram, byte by byte: section [5.6](#56-step-by-step-from-the-telegram-to-row-).
+
 Field abbreviations: `Pre` BLE preamble, `AA` access address, `Hdr` PDU header, `AdvA` advertiser address, `Flg` Flags AD, `AD` AD length/type, `CID` company ID `0xFFF0`; **Pre** XN297 preamble, **Adr** XN297 address, **T0 …** raw telegram bytes, **CRC** XN297 CRC.
 
 The BLE part (PDU bytes 0 … 14) does not match – there is nothing to match: for the XN297L receiver it is just noise in front of its preamble `71 0F 55`. Only the *length* of this part (`headerOffset` = 15) matters for the encoding, not its content; the header values are examples (see [XN297L §6.1](../Chips/XN297L.md#61-example-ble-advertising-packet-vs-xn297l-frame)). Padding and the 3-byte BLE CRC after the XN297 CRC are omitted; the receiver stops reading after its CRC.
@@ -276,6 +278,55 @@ The BLE part (PDU bytes 0 … 14) does not match – there is nothing to match: 
 | ③ BLE on air (LSB first) | `AA` | `D6` | `BE` | `89` | `8E` | `CF` | `F7` | `02` | `E5` | `0E` | `85` | `77` | `70` | `77` | `30` | `17` | `53` | `69` | `87` | `07` | `8E` | `F0` | `AA` | `64` | `AE` | `11` | `14` | `22` | `40` | `DC` | `C1` | `38` | `FD` | `B9` | `99` | `C0` | `1E` | `F5` | `E5` | `73` |
 | ④ BLE on air, bits reversed (MSB first) | `55` | `6B` | `7D` | `91` | `71` | `F3` | `EF` | `40` | `A7` | `70` | `A1` | `EE` | `0E` | `EE` | `0C` | `E8` | `CA` | `96` | `E1` | `E0` | **`71`** | **`0F`** | **`55`** | **`26`** | **`75`** | **`88`** | **`28`** | **`44`** | **`02`** | **`3B`** | **`83`** | **`1C`** | **`BF`** | **`9D`** | **`99`** | **`03`** | **`78`** | **`AF`** | **`A7`** | **`CE`** |
 | ④ = ① |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+### 5.6 Step by step: from the telegram to row ②
+
+Row ② (the manufacturer data handed to the BLE stack) is computed **backwards** from the frame that has to appear on air:
+
+```
+telegram 7D 7B A7 88 … 82
+   │ 1. build the frame: preamble + address + telegram + CRC   (LSB-first notation)
+   │ 2. XN297 scrambler (XOR, not over the preamble)
+   ▼
+③  the wanted frame on air, as BLE sends it (LSB first)
+   │ 3. XOR with the BLE whitening sequence W of channel 37   (pre-compensation)
+   ▼
+②  manufacturer data passed to the BLE stack
+   │ 4. the BLE stack whitens: ② ⊕ W = ③ ⊕ W ⊕ W = ③
+   ▼
+③  on air
+```
+
+- **② = ③ ⊕ W** – this is the whole trick. W is the whitening sequence of BLE channel 37 (section 5.4, seed `0x25`) at the PDU position of each byte; the stack XORs it again when sending, so it cancels out.
+- **③ = ① with the bits of every byte reversed.** BLE sends bit 0 of each byte first; an XN297L receiver reads MSB first. Row ① is the XN297L view, row ③ the BLE view of the same bits (`71` = `0111 0001` ↔ `8E` = `1000 1110`).
+- **Preamble and address are bit-reversed** in step 1 (the XN297L sends them MSB first); the address is additionally in reversed byte order (`C5 … C1`, `TX_ADDR` convention). **Telegram bytes stay unchanged** – the XN297L sends payload bytes LSB first, exactly like BLE.
+- The **CRC-16** is computed over address + telegram in clear (on-air form, section 5.3) and then scrambled together with them.
+- The BLE header in front (PDU bytes 0 … 14) is built by the stack; only its **length** (`headerOffset` = 15) matters, so that the preamble meets W at PDU byte 15 (`W[15]` = `E3`).
+
+All 20 bytes of the neutral Command telegram (AppId `7B A7`). "Value" is the byte in XN297L notation (MSB first, clear); the columns ①, ③ and ② are identical to the rows of the table above:
+
+| PDU byte | Field | Value | Clear (LSB first) | XN297 scrambler | ③ | ① | Whitening W | ② = ③ ⊕ W |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 15 | Pre | `71` | `8E` | – | `8E` | `71` | `E3` | `6D` |
+| 16 | Pre | `0F` | `F0` | – | `F0` | `0F` | `46` | `B6` |
+| 17 | Pre | `55` | `AA` | – | `AA` | `55` | `E9` | `43` |
+| 18 | Adr | `C5` | `A3` | `C7` | `64` | `26` | `AB` | `CF` |
+| 19 | Adr | `C4` | `23` | `8D` | `AE` | `75` | `D0` | `7E` |
+| 20 | Adr | `C3` | `C3` | `D2` | `11` | `88` | `9E` | `8F` |
+| 21 | Adr | `C2` | `43` | `57` | `14` | `28` | `53` | `47` |
+| 22 | Adr | `C1` | `83` | `A1` | `22` | `44` | `33` | `11` |
+| 23 | T0 | `7D` | `7D` | `3D` | `40` | `02` | `D8` | `98` |
+| 24 | T1 | `7B` | `7B` | `A7` | `DC` | `3B` | `BA` | `66` |
+| 25 | T2 | `A7` | `A7` | `66` | `C1` | `83` | `98` | `59` |
+| 26 | T3 | `88` | `88` | `B0` | `38` | `1C` | `08` | `30` |
+| 27 | T4 | `88` | `88` | `75` | `FD` | `BF` | `24` | `D9` |
+| 28 | T5 | `88` | `88` | `31` | `B9` | `9D` | `CB` | `72` |
+| 29 | T6 | `88` | `88` | `11` | `99` | `99` | `3B` | `A2` |
+| 30 | T7 | `88` | `88` | `48` | `C0` | `03` | `FC` | `3C` |
+| 31 | T8 | `88` | `88` | `96` | `1E` | `78` | `71` | `6F` |
+| 32 | T9 | `82` | `82` | `77` | `F5` | `AF` | `A3` | `56` |
+| 33 | CRC | `B8` | `1D` | `F8` | `E5` | `A7` | `F4` | `11` |
+| 34 | CRC | `09` | `90` | `E3` | `73` | `CE` | `55` | `26` |
 
 ---
 
