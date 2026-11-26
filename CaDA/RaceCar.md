@@ -200,11 +200,11 @@ Frame length: 3 (preamble) + 3 (address) + 16 (telegram) + 2 (CRC) = 24 bytes. B
 
 | Row | Meaning |
 |---|---|
-| ① | What an XN297L-compatible transmitter would send for this telegram with `TX_ADDR = 43 41 52`: preamble, address, telegram, CRC – scrambled, MSB first. `··` = the XN297L sends nothing there. |
-| ② | The BLE advertising packet as the phone's BLE stack assembles it, before whitening (LSB first). From PDU byte 15 on this is the manufacturer data from `GetRfPayload()` – it looks completely different from ①, because it is scrambled twice (XN297 scrambler + pre-compensated BLE whitening). |
-| ③ | The same packet after BLE whitening (channel 38) – the bytes the radio actually sends, LSB first. Preamble and access address are not whitened. The XN297 preamble shows up as `8E F0 AA` = `71 0F 55` with reversed bit order. |
-| ④ | Row ③ with every byte bit-reversed, i.e. read MSB first like an XN297L receiver does. **Bold** bytes are identical to row ①. |
-| ④ = ① | ✓ = byte matches the XN297L frame. |
+| ① | The BLE advertising packet as the phone's BLE stack assembles it, before whitening (LSB first). From PDU byte 15 on this is the manufacturer data from `GetRfPayload()` – it looks completely different from ④, because it is scrambled twice (XN297 scrambler + pre-compensated BLE whitening). |
+| ② | The same packet after BLE whitening (channel 38) – the bytes the radio actually sends, LSB first. Preamble and access address are not whitened. The XN297 preamble shows up as `8E F0 AA` = `71 0F 55` with reversed bit order. |
+| ③ | Row ② with every byte bit-reversed, i.e. read MSB first like an XN297L receiver does. **Bold** bytes are identical to row ④. |
+| ④ | What an XN297L-compatible transmitter would send for this telegram with `TX_ADDR = 43 41 52`: preamble, address, telegram, CRC – scrambled, MSB first. `··` = the XN297L sends nothing there. |
+| ③ = ④ | ✓ = byte matches the XN297L frame. |
 
 The tables below show the computation in between; their additional rows `a0`, `a` … `e` (all in processing order, top to bottom) are:
 
@@ -214,9 +214,9 @@ The tables below show the computation in between; their additional rows `a0`, `a
 | a | The raw telegram `T0 … T15` as handed to the XN297L encoder (the CaDA-encrypted telegram; the scan telegram is not encrypted, its row a is the telegram from the heading). |
 | b | The XN297L frame in clear, in LSB-first notation: preamble `71 0F 55` and address `52 41 43` bit-reversed (`8E F0 AA`, `4A 82 C2`), telegram unchanged, then the CRC-16 (bit-reversed form of the CRC in section 5). |
 | c | The XN297 scrambler sequence (`CTX = 0x3F`) – applied to address, telegram and CRC, **not** to the preamble. |
-| d | The frame the radio has to send, as BLE sends it (LSB first) = b ⊕ c. Identical to row ③ from PDU byte 15 on. |
+| d | The frame the radio has to send, as BLE sends it (LSB first) = b ⊕ c. Identical to row ② from PDU byte 15 on. |
 | e | The BLE whitening sequence W of channel 38 (`CTX = 0x26`) at PDU bytes 0 … end of the frame – including the header bytes. |
-| ② | d ⊕ e from PDU byte 15 on (pre-compensation); ③ = ② ⊕ W = d; ④ and ① as above. |
+| ① | d ⊕ e from PDU byte 15 on (pre-compensation); ② = ① ⊕ W = d; ③ and ④ as above. |
 
 Field abbreviations: `Pre` BLE preamble, `AA` access address, `Hdr` PDU header, `AdvA` advertiser address, `Flg` Flags AD, `AD` AD length/type, `CID` company ID `0xC200`; **Pre** XN297 preamble, **Adr** XN297 address, **T0 …** raw telegram bytes, **CRC** XN297 CRC.
 
@@ -234,11 +234,11 @@ The BLE part (PDU bytes 0 … 14) does not match – there is nothing to match: 
 | c XN297 scrambler (not over Pre) | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | `C7` | `8D` | `D2` | `57` | `A1` | `3D` | `A7` | `66` | `B0` | `75` | `31` | `11` | `48` | `96` | `77` | `F8` | `E3` | `46` | `E9` | `AB` | `D0` |
 | d wanted on air = b ⊕ c (LSB first) | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | `8E` | `F0` | `AA` | `8D` | `0F` | `10` | `22` | `B1` | `3D` | `A7` | `66` | `D1` | `17` | `52` | `11` | `48` | `16` | `F7` | `F8` | `E3` | `46` | `E9` | `48` | `1B` |
 | e BLE whitening W, channel 38 | ·· | ·· | ·· | ·· | ·· | `D6` | `C5` | `44` | `20` | `59` | `DE` | `E1` | `8F` | `1B` | `A5` | `AF` | `42` | `7B` | `4E` | `CD` | `60` | `EB` | `62` | `22` | `90` | `2C` | `EF` | `F0` | `C7` | `8D` | `D2` | `57` | `A1` | `3D` | `A7` | `66` | `B0` | `75` | `31` | `11` | `48` | `96` | `77` | `F8` |
-| ② BLE before whitening = d ⊕ e | `AA` | `D6` | `BE` | `89` | `8E` | `42` | `25` | `55` | `44` | `33` | `22` | `11` | `C0` | `02` | `01` | `06` | `1B` | `FF` | `00` | `C2` | `EE` | `1B` | `C8` | `AF` | `9F` | `3C` | `CD` | `41` | `FA` | `2A` | `B4` | `86` | `B6` | `6F` | `B6` | `2E` | `A6` | `82` | `C9` | `F2` | `0E` | `7F` | `3F` | `E3` |
-| ③ BLE on air = ② ⊕ W (LSB first) | `AA` | `D6` | `BE` | `89` | `8E` | `94` | `E0` | `11` | `64` | `6A` | `FC` | `F0` | `4F` | `19` | `A4` | `A9` | `59` | `84` | `4E` | `0F` | `8E` | `F0` | `AA` | `8D` | `0F` | `10` | `22` | `B1` | `3D` | `A7` | `66` | `D1` | `17` | `52` | `11` | `48` | `16` | `F7` | `F8` | `E3` | `46` | `E9` | `48` | `1B` |
-| ④ BLE on air, bits reversed (MSB first) | `55` | `6B` | `7D` | `91` | `71` | `29` | `07` | `88` | `26` | `56` | `3F` | `0F` | `F2` | `98` | `25` | `95` | `9A` | `21` | `72` | `F0` | **`71`** | **`0F`** | **`55`** | **`B1`** | **`F0`** | **`08`** | **`44`** | **`8D`** | **`BC`** | **`E5`** | **`66`** | **`8B`** | **`E8`** | **`4A`** | **`88`** | **`12`** | **`68`** | **`EF`** | **`1F`** | **`C7`** | **`62`** | **`97`** | **`12`** | **`D8`** |
-| ① XN297L on air (MSB first) | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | `71` | `0F` | `55` | `B1` | `F0` | `08` | `44` | `8D` | `BC` | `E5` | `66` | `8B` | `E8` | `4A` | `88` | `12` | `68` | `EF` | `1F` | `C7` | `62` | `97` | `12` | `D8` |
-| ④ = ① |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| ① BLE before whitening = d ⊕ e | `AA` | `D6` | `BE` | `89` | `8E` | `42` | `25` | `55` | `44` | `33` | `22` | `11` | `C0` | `02` | `01` | `06` | `1B` | `FF` | `00` | `C2` | `EE` | `1B` | `C8` | `AF` | `9F` | `3C` | `CD` | `41` | `FA` | `2A` | `B4` | `86` | `B6` | `6F` | `B6` | `2E` | `A6` | `82` | `C9` | `F2` | `0E` | `7F` | `3F` | `E3` |
+| ② BLE on air = ① ⊕ W (LSB first) | `AA` | `D6` | `BE` | `89` | `8E` | `94` | `E0` | `11` | `64` | `6A` | `FC` | `F0` | `4F` | `19` | `A4` | `A9` | `59` | `84` | `4E` | `0F` | `8E` | `F0` | `AA` | `8D` | `0F` | `10` | `22` | `B1` | `3D` | `A7` | `66` | `D1` | `17` | `52` | `11` | `48` | `16` | `F7` | `F8` | `E3` | `46` | `E9` | `48` | `1B` |
+| ③ BLE on air, bits reversed (MSB first) | `55` | `6B` | `7D` | `91` | `71` | `29` | `07` | `88` | `26` | `56` | `3F` | `0F` | `F2` | `98` | `25` | `95` | `9A` | `21` | `72` | `F0` | **`71`** | **`0F`** | **`55`** | **`B1`** | **`F0`** | **`08`** | **`44`** | **`8D`** | **`BC`** | **`E5`** | **`66`** | **`8B`** | **`E8`** | **`4A`** | **`88`** | **`12`** | **`68`** | **`EF`** | **`1F`** | **`C7`** | **`62`** | **`97`** | **`12`** | **`D8`** |
+| ④ XN297L on air (MSB first) | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | `71` | `0F` | `55` | `B1` | `F0` | `08` | `44` | `8D` | `BC` | `E5` | `66` | `8B` | `E8` | `4A` | `88` | `12` | `68` | `EF` | `1F` | `C7` | `62` | `97` | `12` | `D8` |
+| ③ = ④ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 #### Control telegram, neutral `75 13 01 05 94 61 62 63 D6 A4 25 89 25 6D 25 25`
 
@@ -253,11 +253,11 @@ The BLE part (PDU bytes 0 … 14) does not match – there is nothing to match: 
 | c XN297 scrambler (not over Pre) | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | `C7` | `8D` | `D2` | `57` | `A1` | `3D` | `A7` | `66` | `B0` | `75` | `31` | `11` | `48` | `96` | `77` | `F8` | `E3` | `46` | `E9` | `AB` | `D0` |
 | d wanted on air = b ⊕ c (LSB first) | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | `8E` | `F0` | `AA` | `8D` | `0F` | `10` | `22` | `B2` | `3C` | `A2` | `F2` | `D1` | `17` | `52` | `C7` | `EC` | `B3` | `FE` | `DD` | `8E` | `63` | `CC` | `AA` | `87` |
 | e BLE whitening W, channel 38 | ·· | ·· | ·· | ·· | ·· | `D6` | `C5` | `44` | `20` | `59` | `DE` | `E1` | `8F` | `1B` | `A5` | `AF` | `42` | `7B` | `4E` | `CD` | `60` | `EB` | `62` | `22` | `90` | `2C` | `EF` | `F0` | `C7` | `8D` | `D2` | `57` | `A1` | `3D` | `A7` | `66` | `B0` | `75` | `31` | `11` | `48` | `96` | `77` | `F8` |
-| ② BLE before whitening = d ⊕ e | `AA` | `D6` | `BE` | `89` | `8E` | `42` | `25` | `55` | `44` | `33` | `22` | `11` | `C0` | `02` | `01` | `06` | `1B` | `FF` | `00` | `C2` | `EE` | `1B` | `C8` | `AF` | `9F` | `3C` | `CD` | `42` | `FB` | `2F` | `20` | `86` | `B6` | `6F` | `60` | `8A` | `03` | `8B` | `EC` | `9F` | `2B` | `5A` | `DD` | `7F` |
-| ③ BLE on air = ② ⊕ W (LSB first) | `AA` | `D6` | `BE` | `89` | `8E` | `94` | `E0` | `11` | `64` | `6A` | `FC` | `F0` | `4F` | `19` | `A4` | `A9` | `59` | `84` | `4E` | `0F` | `8E` | `F0` | `AA` | `8D` | `0F` | `10` | `22` | `B2` | `3C` | `A2` | `F2` | `D1` | `17` | `52` | `C7` | `EC` | `B3` | `FE` | `DD` | `8E` | `63` | `CC` | `AA` | `87` |
-| ④ BLE on air, bits reversed (MSB first) | `55` | `6B` | `7D` | `91` | `71` | `29` | `07` | `88` | `26` | `56` | `3F` | `0F` | `F2` | `98` | `25` | `95` | `9A` | `21` | `72` | `F0` | **`71`** | **`0F`** | **`55`** | **`B1`** | **`F0`** | **`08`** | **`44`** | **`4D`** | **`3C`** | **`45`** | **`4F`** | **`8B`** | **`E8`** | **`4A`** | **`E3`** | **`37`** | **`CD`** | **`7F`** | **`BB`** | **`71`** | **`C6`** | **`33`** | **`55`** | **`E1`** |
-| ① XN297L on air (MSB first) | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | `71` | `0F` | `55` | `B1` | `F0` | `08` | `44` | `4D` | `3C` | `45` | `4F` | `8B` | `E8` | `4A` | `E3` | `37` | `CD` | `7F` | `BB` | `71` | `C6` | `33` | `55` | `E1` |
-| ④ = ① |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| ① BLE before whitening = d ⊕ e | `AA` | `D6` | `BE` | `89` | `8E` | `42` | `25` | `55` | `44` | `33` | `22` | `11` | `C0` | `02` | `01` | `06` | `1B` | `FF` | `00` | `C2` | `EE` | `1B` | `C8` | `AF` | `9F` | `3C` | `CD` | `42` | `FB` | `2F` | `20` | `86` | `B6` | `6F` | `60` | `8A` | `03` | `8B` | `EC` | `9F` | `2B` | `5A` | `DD` | `7F` |
+| ② BLE on air = ① ⊕ W (LSB first) | `AA` | `D6` | `BE` | `89` | `8E` | `94` | `E0` | `11` | `64` | `6A` | `FC` | `F0` | `4F` | `19` | `A4` | `A9` | `59` | `84` | `4E` | `0F` | `8E` | `F0` | `AA` | `8D` | `0F` | `10` | `22` | `B2` | `3C` | `A2` | `F2` | `D1` | `17` | `52` | `C7` | `EC` | `B3` | `FE` | `DD` | `8E` | `63` | `CC` | `AA` | `87` |
+| ③ BLE on air, bits reversed (MSB first) | `55` | `6B` | `7D` | `91` | `71` | `29` | `07` | `88` | `26` | `56` | `3F` | `0F` | `F2` | `98` | `25` | `95` | `9A` | `21` | `72` | `F0` | **`71`** | **`0F`** | **`55`** | **`B1`** | **`F0`** | **`08`** | **`44`** | **`4D`** | **`3C`** | **`45`** | **`4F`** | **`8B`** | **`E8`** | **`4A`** | **`E3`** | **`37`** | **`CD`** | **`7F`** | **`BB`** | **`71`** | **`C6`** | **`33`** | **`55`** | **`E1`** |
+| ④ XN297L on air (MSB first) | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | ·· | `71` | `0F` | `55` | `B1` | `F0` | `08` | `44` | `4D` | `3C` | `45` | `4F` | `8B` | `E8` | `4A` | `E3` | `37` | `CD` | `7F` | `BB` | `71` | `C6` | `33` | `55` | `E1` |
+| ③ = ④ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ---
 

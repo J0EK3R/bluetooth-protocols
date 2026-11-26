@@ -9,11 +9,11 @@ Two kinds of protocols are covered:
 
 **Key finding:** on air both paths produce the same bytes. The app pre-computes a complete XN297L frame (preamble `71 0F 55`, scrambled address, payload and CRC-16) and pre-compensates the BLE whitening, so the bytes the phone transmits are exactly the bytes of a native XN297L frame – the same frame format the original handsets send. The receiver cannot tell the two apart at the frame layer; only frequency, address and telegram content differ. Details: [MK4.0 handset vs. app](MouldKing/MK4.0-Remote-vs-BLE.md), [XN297L](Chips/XN297L.md).
 
-Example – the Mould King MK4.0 Command telegram `7D 7B A7 88 88 88 88 88 88 82` on its way from the app to the air. Rows a–e build the wanted XN297L frame and the BLE whitening sequence, row ② is what the app hands to the BLE stack, row ③ what the phone transmits; read MSB first (row ④) it is byte for byte the XN297L frame (row ①):
+Example – the Mould King MK4.0 Command telegram `7D 7B A7 88 88 88 88 88 88 82` on its way from the app to the air. Rows a–e build the wanted XN297L frame and the BLE whitening sequence, row ① is what the app hands to the BLE stack, row ② what the phone transmits; read MSB first (row ③) it is byte for byte the XN297L frame (row ④):
 
 ![MK4.0 Command telegram (neutral): from the raw telegram to the bytes on air](MouldKing/img/mk4.0_command_neutral.svg)
 
-Step-by-step explanation of every row: [MK4.0 §5.5](MouldKing/MK4.0.md#55-byte-by-byte-comparison-ble-packet-vs-xn297l-frame-android) (table) and [MK4.0 §5.6](MouldKing/MK4.0.md#56-step-by-step-how-the-ble-manufacturer-data-is-computed) (how row ② is computed).
+Step-by-step explanation of every row: [MK4.0 §5.5](MouldKing/MK4.0.md#55-byte-by-byte-comparison-ble-packet-vs-xn297l-frame-android) (table) and [MK4.0 §5.6](MouldKing/MK4.0.md#56-step-by-step-how-the-ble-manufacturer-data-is-computed) (how row ① is computed).
 
 All documents are written in Markdown and in English. Protocol details are derived from the BrickController2 source code and unit tests, datasheets and own analysis; derived (not documented) interpretations are marked as such in the documents.
 
