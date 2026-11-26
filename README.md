@@ -9,6 +9,12 @@ Two kinds of protocols are covered:
 
 **Key finding:** on air both paths produce the same bytes. The app pre-computes a complete XN297L frame (preamble `71 0F 55`, scrambled address, payload and CRC-16) and pre-compensates the BLE whitening, so the bytes the phone transmits are exactly the bytes of a native XN297L frame – the same frame format the original handsets send. The receiver cannot tell the two apart at the frame layer; only frequency, address and telegram content differ. Details: [MK4.0 handset vs. app](MouldKing/MK4.0-Remote-vs-BLE.md), [XN297L](Chips/XN297L.md).
 
+Example – the Mould King MK4.0 Command telegram `7D 7B A7 88 88 88 88 88 88 82` on its way from the app to the air. Rows a–e build the wanted XN297L frame and the BLE whitening sequence, row ② is what the app hands to the BLE stack, row ③ what the phone transmits; read MSB first (row ④) it is byte for byte the XN297L frame (row ①):
+
+![MK4.0 Command telegram (neutral): from the raw telegram to the bytes on air](MouldKing/img/mk4.0_command_neutral.svg)
+
+Step-by-step explanation of every row: [MK4.0 §5.5](MouldKing/MK4.0.md#55-byte-by-byte-comparison-ble-packet-vs-xn297l-frame-android) (table) and [MK4.0 §5.6](MouldKing/MK4.0.md#56-step-by-step-how-the-ble-manufacturer-data-is-computed) (how row ② is computed).
+
 All documents are written in Markdown and in English. Protocol details are derived from the BrickController2 source code and unit tests, datasheets and own analysis; derived (not documented) interpretations are marked as such in the documents.
 
 All devices described here except the Mould King **MKH4.0** and the **DIY module** are controlled via BLE advertising (the MK4.0 handset is the radio source, not a controlled device); the MKH4.0 uses a GATT connection with an ASCII command protocol and the DIY module a GATT connection with a binary command frame. The Mould King, JIESTAR and PowerBox telegrams contain a 2-byte app identifier, which the **MK4.0 evaluates (verified by own test)** and the **MK6.0 reportedly evaluates** ([discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6)): after power-on the receiver latches the app identifier of the first Connect telegram and then reacts only to Command telegrams with that identifier (no real pairing, see [MK4.0 §4](MouldKing/MK4.0.md#4-app-identifier)). For the other Mould King, JIESTAR and PowerBox modules this is not verified. The **CaDA** RaceCar is the exception: it is paired with the app identifier during discovery.
