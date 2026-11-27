@@ -85,9 +85,9 @@ Radio protocol not known yet; so far only the hardware of the XC5 receiver is do
 
 ### Chips
 
-| Document | Chip |
-|---|---|
-| [Chips/XN297L.md](Chips/XN297L.md) | Panchip XN297L 2.4 GHz GFSK transceiver (frame format, scrambler, CRC, BLE emulation) |
+| Image | Document | Chip |
+|---|---|---|
+| <img src="Chips/img/xn297lbw_chip.jpg" alt="" height="48"> | [Chips/XN297L.md](Chips/XN297L.md) | Panchip XN297L 2.4 GHz GFSK transceiver (frame format, scrambler, CRC, BLE emulation) |
 
 ### Tools
 
@@ -163,5 +163,7 @@ The image `MouldKing/img/mk4_remote_front.png` is cut out of a product photo on 
 The board photos `MouldKing/img/mk4_board_*.jpg` and `MouldKing/img/mk4_chip_*.jpg`, the housing photos `MouldKing/img/mk4_housing_*.jpg`, the MK6.0 housing photos `MouldKing/img/mk6_housing_*.jpg`, the MK6.0 board photos `MouldKing/img/mk6_board_*.png` and `MouldKing/img/mk6_chip_*.jpg`, the Mould King DIY module photos `MouldKing/img/mkdiy_*`, the MKH4.0 housing, board and battery photos `MouldKing/img/mkh4_{housing,board,chip}_*` and `MouldKing/img/mkh4_battery.png`, the CaDA CJV1010 / CJV8011 photos `CaDA/img/cjv1010_{housing,board,chip}_*`, `CaDA/img/cjv1010_battery.png` and `CaDA/img/cjv8011_{housing,board,chip}_*`, and the JIESTAR SCM8 photos `JieStar/img/scm8_{receiver,remote,housing,board,chip,battery}_*`, the XPBlock XC5 photos `XPBlock/img/xc5_{housing,board,chip}_*` are own photos of the repository author (cropped, scaled down, metadata removed; free-standing objects with the background removed).
 
 The product photos `CaDA/img/cjv1010_receiver_*.png` and `CaDA/img/cjv8011_remote_*.png` are taken from the klemmshop.de product pages ([CJV1010](https://www.klemmshop.de/CaDA-CJV1010-Klemmbaustein-4-Kanal-Empfaenger-/-Akkubox-24-GHz), [CJV8011](https://www.klemmshop.de/CaDA-CJV8011-Klemmbaustein-4-Kanal-Fernsteuerung-24-GHz_2?lang=eng)), © CaDA / klemmshop.de, scaled down to 400 × 400 px (background removed and cropped).
+
+The chip photo `Chips/img/xn297lbw_chip.jpg` is cut out of the [LCSC product photo](https://www.lcsc.com/product-detail/C20539416.html) of the Vollgo XN297LBW (C20539416), © LCSC, rotated so that the marking is horizontal and cropped.
 
 The photos `Tools/img/nrf52840_mdk_usb_dongle*.jpg` are product photos from the [amazon.de product page](https://www.amazon.de/GeeekPi-nRF52840-MDK-USB-Dongle-Geh%C3%A4use/dp/B07TSJHTSY) of the nRF52840 MDK USB Dongle (makerdiary), scaled down.
