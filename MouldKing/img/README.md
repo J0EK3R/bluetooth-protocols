@@ -32,6 +32,8 @@ Own photos of the Mould King DIY module, cropped, scaled down, metadata removed,
 | `mkdiy_battery.png` | LiPo battery pack ZN 802540, 7.4 V 600 mAh | [MK-DIY.md](../MK-DIY.md) |
 | `mkdiy_board_front.png` | board HF-DL4.0RX, front | [MK-DIY.md](../MK-DIY.md) |
 | `mkdiy_board_back.png` | board HF-DL4.0RX, back, in the housing part | [MK-DIY.md](../MK-DIY.md) |
+| `mk6_board_front.png` | MK6.0 board JM6.0R, front (component side) | [MK6.0.md](../MK6.0.md) |
+| `mk6_board_back.png` | MK6.0 board HF-XN6.0RX, back | [MK6.0.md](../MK6.0.md) |
 
 ## Frame diagrams (SVG)
 
@@ -75,6 +77,8 @@ Own photos of the repository author (cropped, scaled down, metadata removed).
 | `mk4_chip_cc1130t.jpg` | close-up of the SOP-16 marked CC1130T | [MK4.0.md](../MK4.0.md) |
 | `mk6_housing_top.jpg` | MK6.0 module, top view through the transparent lid | [MK6.0.md](../MK6.0.md) |
 | `mk6_housing_perspective.jpg` | MK6.0 module, angled view | [MK6.0.md](../MK6.0.md) |
+| `mk6_chip_rf.jpg` | MK6.0 board, close-up of the right half: Panchip RF chip, crystal, antenna, LDO, LEDs | [MK6.0.md](../MK6.0.md) |
+| `mk6_chip_left.jpg` | MK6.0 board, close-up of the left half: CC1130T, push button, Micro-USB, battery pads | [MK6.0.md](../MK6.0.md) |
 | `mkdiy_board_mcu.jpg` | DIY board, close-up of the upper part with the JieLi MCU, crystal and antenna | [MK-DIY.md](../MK-DIY.md) |
 | `mkdiy_board_power.jpg` | DIY board, close-up of the lower part with Micro-USB, inductor, Schottky diodes | [MK-DIY.md](../MK-DIY.md) |
 

@@ -1,7 +1,7 @@
 # Mould King MK6.0 – Bluetooth Protocol
 
-> Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/MouldKing/MK6.cs`, `MKBaseByte.cs`, `MouldKing.cs`, `Protocols/MKProtocol.cs`, `Protocols/CryptTools.cs`, `DeviceManagement/BluetoothAdvertisingDeviceHandler.cs`, the platform `MKPlatformService.cs` files and `MouldKingMK6DatagramTests.cs`; own photos of the module (section 8).
-> Last updated: 2026-11-15
+> Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/MouldKing/MK6.cs`, `MKBaseByte.cs`, `MouldKing.cs`, `Protocols/MKProtocol.cs`, `Protocols/CryptTools.cs`, `DeviceManagement/BluetoothAdvertisingDeviceHandler.cs`, the platform `MKPlatformService.cs` files and `MouldKingMK6DatagramTests.cs`; own photos of the opened module (section 8).
+> Last updated: 2026-11-27
 > AppId behaviour (sections 1, 4, 9): [discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6) by pink0D, **not yet verified by own test**.
 
 <img src="img/mk6_image.png" alt="Mould King MK6.0 module" height="180">
@@ -428,33 +428,69 @@ The first 8 encoded bytes (preamble + address) are identical for all MK telegram
 
 ## 8. Hardware
 
-The module has a transparent (smoke-grey) lid, so the board is visible from the top. The push button and LED are used for device selection (see section 1.2). Only what is visible through the lid is documented here; the lid has not been removed.
+The module has a transparent (smoke-grey) lid, so the board is visible from the top. The push button and LED are used for device selection (see section 1.2). Sections 8.1 (housing) and 8.2 (board without housing) are based on own photos; part functions are best guesses (interpretation) unless stated otherwise.
 
 The BC2 image shows the board in a transparent housing with six output connectors (three on each side) and a USB socket at the bottom.
 
 <img src="img/mk6_image.png" alt="Mould King MK6.0 module" height="300">
 
-### 8.1 Board and housing
+### 8.1 Housing (lid on)
 
 <table>
 <tr><td align="center" valign="top"><img src="img/mk6_housing_top.jpg" alt="Top view of the MK6.0 module through the transparent lid" width="203"></td><td align="center" valign="top"><img src="img/mk6_housing_perspective.jpg" alt="Angled view of the MK6.0 module showing the housing shape" width="325"></td></tr>
 </table>
 
-*Top view (left) and angled view (right) of the module with the lid on. Top view: Mould King logo at the top end, six output sockets (three per long side, each with two rows of 3 pins, counted on a sharper photo of the same module), push button and Micro-USB socket at the bottom edge, board label `JM6.0R` printed twice, `B+` / `B-` marks next to the USB socket. Angled view: housing shape, round brick-stud openings on the lid and round openings in the end wall. Own photos.*
+*Top view (left) and angled view (right) of the module with the lid on. Top view: Mould King logo at the top end, six output sockets (three per long side, each with two rows of 3 pins), push button and Micro-USB socket at the bottom edge, board label `JM6.0R` printed twice, `B+` / `B-` marks next to the USB socket. Angled view: housing shape, round brick-stud openings on the lid and round openings in the end wall. Own photos.*
+
+The lid carries round openings (brick-stud style) above the board and the end walls have round openings, so the module can be mounted on bricks. Interpretation, not confirmed: the six sockets are the six motor/light outputs A-F.
+
+### 8.2 Board (lid removed)
+
+<table>
+<tr><td align="center" valign="top"><img src="img/mk6_board_front.png" alt="Front (component side) of the MK6.0 board JM6.0R" width="520"></td><td align="center" valign="top"><img src="img/mk6_board_back.png" alt="Back of the MK6.0 board HF-XN6.0RX" width="520"></td></tr>
+</table>
+
+*Front (left, component side) and back (right) of the board. Front: push button, Micro-USB socket and the red / black battery wires at the left, `CC1130T` SOP-14 left of the center, six `SA8321` driver ICs in the center and right of it, 16.000 MHz crystal, `PAN2025B50X` RF chip and the PCB meander antenna at the right end, 12 pin headers (two 3-pin headers in each of the six output positions), silkscreen `JM6.0R` (twice), `HF-XN6.0RX` (along the left edge, partly hidden by the USB socket) and `2021/12/22`. Back: only solder joints and traces, battery wires (black / white / red) at the top left, silkscreen `HF-XN6.0RX` and `2021/11/23`. Own photos.*
 
 | Property | Value |
 |---|---|
-| Board label | `JM6.0R` (silkscreen, readable twice on the top side) |
-| Output connectors | 6 sockets, 3 on each long side, each with two rows of 3 pins (6 per socket), counted on a sharper photo of the same module |
-| Pin assignment | not readable through the housing |
-| User interface | 1 push button at the bottom end (device selection, see section 1.2) |
-| LED / light pipe | not readable through the housing (a few small SMD parts next to the USB socket, function unknown) |
-| Charging | Micro-USB socket at the bottom end |
-| Battery | marks `B+` and `B-` next to the USB socket, with a third mark in between (not readable); three small pads in a row are visible in the angled view (interpretation: battery connection, as on the MK4.0) |
-| ICs | two larger multi-pin ICs (one in the upper half, one in the lower middle) and several smaller ones; markings not readable through the housing |
-| Other marks | a partly readable line of text near the bottom edge (starts with `HF-`, probably the board name, as on the MK4.0); the rest is not readable |
+| Board name | `JM6.0R` (front, twice), `HF-XN6.0RX` (front, along the left edge, and back) |
+| Date codes | `2021/12/22` (front), `2021/11/23` (back) |
+| RF chip | `PAN2025B50X` / `2336BAb`, QFN with about 32 pins, next to the antenna (see 8.3) |
+| Crystal | 16.000 MHz (SMD), next to the RF chip |
+| Antenna | PCB meander antenna (copper trace on a keep-out area at the right end of the board) |
+| Output connectors | 12 three-pin headers: two side by side in each of six positions (three on each long side), so 6 pins per output socket, consistent with 8.1. Pin assignment: not determined |
+| Motor drivers | 6 x `SA8321` (marking `327`), one per output (probable: H-bridge motor driver). Observed packages: 4 x SOP-8 (two pairs, right of the center) and 2 x SOP-16 (stacked, center) |
+| User interface | 1 push button at the left end (device selection, see section 1.2), 2 SMD LEDs next to the antenna, 1 further SMD LED next to the battery pads |
+| Charging | Micro-USB socket at the left end |
+| Battery | three pads in a row, silkscreen `B+` / `3.7V` / `B-`, with a red / white / black cable (same as on the [MK4.0](MK4.0.md#81-board)). The white wire is visible on the back only |
+| Back side | no components; solder joints of the headers, traces, 2 mounting holes, the antenna area without solder mask |
 
-The lid carries round openings (brick-stud style) above the board and the end walls have round openings, so the module can be mounted on bricks. Interpretation, not confirmed: the six sockets are the six motor/light outputs A-F.
+The silkscreen suggests a 2-cell pack with a middle tap (as on the MK4.0): red = `B+`, white = `3.7V`, black = `B-` (not verified).
+
+### 8.3 Components
+
+| Marking | Package | Probable function |
+|---|---|---|
+| `PAN2025B50X` / `2336BAb` | QFN | Panchip 2.4 GHz RF SoC/transceiver. Interpretation: XN297L-compatible, which would fit the XN297L frame in section 5; no datasheet checked |
+| `W` logo, `CC1130T`, `T1D0C293` | SOP-14 (7 pins per side on the photo) | same marking as the receiver board of the [MK4.0](MK4.0.md#82-components) (there `L1D0C281`, documented as SOP-16). Function unknown: MCU or charge/power management IC |
+| `SA8321` / `327` | 4 x SOP-8, 2 x SOP-16 | probable: H-bridge motor driver, one per output |
+| `7333` | SOT-23, next to the antenna | probable: 3.3 V LDO regulator (e.g. HT7333) |
+| `J3Y` | SOT-23 | probable: NPN transistor (S8050) |
+| `2300` | 2 x SOT-23, next to the push button | probable: N-channel MOSFET (e.g. SI2300) |
+| `3AX` | SOT-23 | unknown (small transistor or diode) |
+| `S4` | 2 x small SMD diode package | probable: Schottky diode |
+| `J1` | SMD, next to a diode | unknown (SMD part with a `J1` marking next to the `S4` diodes) |
+| `16.000 MHz` | SMD crystal | reference clock of the RF chip |
+| `101` / `103` / `102` / `223` / `201` etc. | small SMD resistors | not analysed |
+
+<table>
+<tr><td align="center" valign="top"><img src="img/mk6_chip_rf.jpg" alt="Close-up of the right half of the MK6.0 board with the PAN2025B50X RF chip, crystal and antenna" width="400"></td><td align="center" valign="top"><img src="img/mk6_chip_left.jpg" alt="Close-up of the left half of the MK6.0 board with CC1130T, push button, Micro-USB and battery pads" width="400"></td></tr>
+</table>
+
+*Left: right half of the board with `PAN2025B50X` / `2336BAb`, 16.000 MHz crystal, meander antenna, `7333` LDO, 2 LEDs and four `SA8321`. Right: left half with `W` `CC1130T` `T1D0C293`, two `SA8321`, `2300` (2x), `3AX`, `J3Y`, `S4`, `J1`, push button, Micro-USB and the `B+` / `3.7V` / `B-` pads. Own photos.*
+
+The 16 MHz crystal matches the reference clock of XN297L-class transceivers, which supports the protocol interpretation in section 5.
 
 ---
 
@@ -464,5 +500,5 @@ The lid carries round openings (brick-stud style) above the board and the end wa
 - Whether mode selection (first telegram after power-on) and the failsafe timeout (≈ 2 s) behave as on the MK4.0.
 - **Verify** the AppId latching reported in discussion #6 by own test (two phones, one MK6.0): first Connect telegram wins, foreign Command telegrams ignored; binding lost on power cycle; device slot still applies in addition; foreign Command telegrams and the failsafe timer.
 - Whether the receiver uses the full 8-bit resolution or quantises internally (e.g. dead band around `0x80`).
-- Hardware details (section 8): IC markings (RF chip, motor drivers; needs photos with the lid removed) and the pin assignment of the six output sockets.
+- ~~IC markings of the RF chip and motor drivers~~ - answered by the photos with the lid removed (section 8.3). Still open: pin assignment of the six output sockets, exact function of `CC1130T`, `3AX` and `J1`, and whether `PAN2025B50X` is really XN297L-compatible (datasheet).
 - Whether the original 2.4 GHz handset uses the same RF address `C1 … C5` and telegram format (no capture yet).
