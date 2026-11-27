@@ -74,7 +74,7 @@ Own photos of the repository author (cropped, scaled down, metadata removed).
 | `mk4_board_front.jpg` | MK4.0 receiver board HF-XKL4.0RX, front | [MK4.0.md](../MK4.0.md) |
 | `mk4_board_back.jpg` | MK4.0 receiver board HF-XKL4.0RX, back | [MK4.0.md](../MK4.0.md) |
 | `mk4_chip_2148dmc.jpg` | close-up of the SOP-16 marked 2148dMC | [MK4.0.md](../MK4.0.md) |
-| `mk4_chip_cc1130t.jpg` | close-up of the SOP-16 marked CC1130T | [MK4.0.md](../MK4.0.md) |
+| `mk4_chip_cc1130t.jpg` | close-up of the SOP-14 marked CC1130T | [MK4.0.md](../MK4.0.md) |
 | `mk6_housing_top.jpg` | MK6.0 module, top view through the transparent lid | [MK6.0.md](../MK6.0.md) |
 | `mk6_housing_perspective.jpg` | MK6.0 module, angled view | [MK6.0.md](../MK6.0.md) |
 | `mk6_chip_rf.jpg` | MK6.0 board, close-up of the right half: Panchip RF chip, crystal, antenna, LDO, LEDs | [MK6.0.md](../MK6.0.md) |
