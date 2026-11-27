@@ -1,11 +1,11 @@
 # Mould King MKH4.0 – Bluetooth Protocol
 
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) (branch `feature/MKH4.0`) – `DeviceManagement/MouldKing/MKH4.cs`, `MouldKingDeviceManager.cs` and the commit history of `MKH4.cs` (the comments there quote BLE captures of the original Mould King app).
-> Last updated: 2026-11-07
+> Last updated: 2026-11-27
 
-<img src="img/mkh4_image.png" alt="Mould King MKH4.0 module" height="180">
+<img src="img/mkh4_housing_perspective.png" alt="Mould King MKH4.0 hub" height="180">
 
-*Image: BrickController2 (`UI/Images/mkh4_image.png`, MIT License).*
+*Image: own photo (background removed). The BrickController2 image `UI/Images/mkh4_image.png` is identical to the MK4.0 image, so it is not used here.*
 
 ## Overview
 
@@ -412,7 +412,26 @@ All length fields above were checked with the reference implementation.
 
 ## 7. Hardware
 
-No board analysis yet. Four motor ports (A–D) with encoder support for Mould King MK+ motors.
+No board analysis yet (the board has not been opened). Four motor ports (A–D) with encoder support for Mould King MK+ motors.
+
+### 7.1 Housing
+
+Own photos of the closed hub; part functions are interpretations unless stated otherwise.
+
+<table>
+<tr><td align="center" valign="top"><img src="img/mkh4_housing_perspective.png" alt="Angled view of the MKH4.0 hub" width="358"></td><td align="center" valign="top"><img src="img/mkh4_housing_top.png" alt="Top view of the MKH4.0 hub with the four ports A to D" width="188"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mkh4_housing_side.png" alt="Long side of the MKH4.0 hub" width="189"></td><td align="center" valign="top"><img src="img/mkh4_housing_end.png" alt="End face of the MKH4.0 hub" width="325"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mkh4_housing_bottom.png" alt="Bottom of the MKH4.0 hub" width="184"></td><td></td></tr>
+</table>
+
+*Angled view and top view (first row), long side and end face (second row), bottom (third row). Own photos, background removed.*
+
+- **Housing**: white lid with light-grey lower shell. The lid carries 12 hollow round studs (4 + 2 + 2 + 4 in the top view) like a brick.
+- **Ports**: four 6-pin sockets (two rows of 3 pins each), two at each end of the lid. The letters `A` and `B` (one end) and `D` and `C` (other end) are moulded into the lid next to them.
+- **Micro-USB and button**: a Micro-USB socket in an oval opening in the middle of the lid with the marking `DC5V` next to it (partly mirrored in the photo), below it a square light-grey button (probably also the light pipe) with the marking `ON/OFF` and a power symbol. Small dots next to both are probably openings for LEDs or the button; not confirmed.
+- **Sides**: the long side shows the grey shell and the white lid with a round pin hole and a rectangular slot; the end face has three round pin holes in the white part and a plain grey part.
+- **Bottom**: grey plate with 3 x 7 anti-studs (tubes), four round holes at the corners (probably screw holes) and a tiny hole in one anti-stud.
+- Observation only: the overall layout (brick-style lid with studs, six-pin sockets, Micro-USB and button in the middle) is similar to the other Mould King modules, e.g. the [MK6.0](MK6.0.md#81-housing-lid-on).
 
 ---
 

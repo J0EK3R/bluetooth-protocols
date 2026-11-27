@@ -14,7 +14,18 @@ Taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`Bric
 | `mk4_image.png` | [MK4.0.md](../MK4.0.md) |
 | `mk5_image.png` | [MK5.0.md](../MK5.0.md) |
 | `mk6_image.png` | [MK6.0.md](../MK6.0.md) |
-| `mkh4_image.png` | [MKH4.0.md](../MKH4.0.md) |
+
+## Photos of the MKH4.0 housing (PNG)
+
+Own photos of the MKH4.0 hub, cropped, scaled down, metadata removed, background removed. (The BrickController2 image `mkh4_image.png` was identical to `mk4_image.png` and has been removed.)
+
+| File | Content | Used in |
+|---|---|---|
+| `mkh4_housing_perspective.png` | MKH4.0 hub, angled view | [MKH4.0.md](../MKH4.0.md), [main README](../../README.md) |
+| `mkh4_housing_top.png` | top view: ports A to D, Micro-USB, button | [MKH4.0.md](../MKH4.0.md) |
+| `mkh4_housing_side.png` | long side | [MKH4.0.md](../MKH4.0.md) |
+| `mkh4_housing_end.png` | end face | [MKH4.0.md](../MKH4.0.md) |
+| `mkh4_housing_bottom.png` | bottom with 3 x 7 anti-studs | [MKH4.0.md](../MKH4.0.md) |
 
 ## Product photos (PNG)
 
