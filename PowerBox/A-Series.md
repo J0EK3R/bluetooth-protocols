@@ -1,7 +1,7 @@
 # PowerBox A Series – Bluetooth Protocol
 
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/PowerBox/PowerBoxASeries.cs`, `PowerBoxBaseNibble.cs`, `PowerBox.cs`, `PowerBoxDeviceManager.cs`, `Protocols/PowerBoxProtocol.cs`, `Protocols/CryptTools.cs`, the platform `PowerBoxPlatformService.cs` files, `UI/Controls/Devices/PowerBoxASeriesChannelSelectorView.xaml` and `PowerBoxASeriesDatagramTests.cs`.
-> Last updated: 2026-11-15
+> Last updated: 2026-11-27
 
 <img src="img/powerboxaseries_image.png" alt="PowerBox A Series module" height="160">
 
@@ -99,14 +99,18 @@ Identical for A Series and [M Battery](M-Battery.md). Start and end identifier a
 | 6 | `0x00` | constant |
 | 7 | `0xBF` | telegram identifier (end) |
 
+Bytes 5 and 6 are constant `00 00`.
+
 ### 3.1 Channel value (nibble)
 
 | Nibble | Meaning |
 |---|---|
 | `0x0` | **stop / neutral** (default) |
 | `0x1` … `0x7` | reverse, `0x1` = slowest, `0x7` = full |
-| `0x8` | not used by BC2 |
+| `0x8` | not used |
 | `0x9` … `0xF` | forward, `0x9` = slowest, `0xF` = full |
+
+The nibble is sign-magnitude encoded: magnitude `1 … 7` as `0x1 … 0x7`, the other direction as `0x8 | magnitude`.
 
 Conversion from the app value `v` ∈ [-1.0 … +1.0] (7 steps per direction, `PowerBoxBaseNibble.SetOutput_AnalogChannel`):
 
@@ -131,7 +135,7 @@ else      →  nibble = 0x0                            // stop
 
 ## 4. App identifier
 
-- Bytes 1 and 2 of both telegrams contain a **2-byte app identifier** (random, generated on first launch, stored in the app settings, managed by `PowerBoxDeviceManager`).
+- Bytes 1 and 2 of both telegrams contain a **2-byte app identifier** (random 16-bit value, generated on first launch, stored in the app settings, managed by `PowerBoxDeviceManager`). Byte order in the telegram is low byte first: byte 1 = `AppId & 0xFF`, byte 2 = `AppId >> 8` (AppId `0xA77B` gives `7B A7`).
 - **Whether the receiver evaluates these bytes is not verified.** The [MK4.0](../MouldKing/MK4.0.md#4-app-identifier) was found to latch the AppId of the first Connect telegram (own test 2026-11-15) and the MK6.0 is reported to do so ([discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6)); the same behaviour is possible here. There is no handshake-based pairing.
 - Until verified, assume that two phones controlling PowerBox receivers nearby may interfere with each other.
 
