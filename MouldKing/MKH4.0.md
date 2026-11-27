@@ -412,7 +412,7 @@ All length fields above were checked with the reference implementation.
 
 ## 7. Hardware
 
-No board analysis yet (the board has not been opened). Four motor ports (A–D) with encoder support for Mould King MK+ motors.
+Four motor ports (A–D) with encoder support for Mould King MK+ motors. Section 7.1 shows the closed housing, section 7.2 the board and the battery (own photos of the opened hub); part functions are interpretations unless stated otherwise.
 
 ### 7.1 Housing
 
@@ -433,6 +433,68 @@ Own photos of the closed hub; part functions are interpretations unless stated o
 - **Bottom**: grey plate with 3 x 7 anti-studs (tubes), four round holes at the corners (probably screw holes) and a tiny hole in one anti-stud.
 - Observation only: the overall layout (brick-style lid with studs, six-pin sockets, Micro-USB and button in the middle) is similar to the other Mould King modules, e.g. the [MK6.0](MK6.0.md#81-housing-lid-on).
 
+### 7.2 Board
+
+<table>
+<tr><td align="center" valign="top"><img src="img/mkh4_board_front.png" alt="Front (component side) of the MKH4.0 board ZN4.0RX" width="400"></td><td align="center" valign="top"><img src="img/mkh4_board_back.png" alt="Back of the MKH4.0 board ZN4.0RX" width="400"></td></tr>
+</table>
+
+*Front (left, component side) and back (right) of the board. Front: four `SA8321` in two pairs (top left and top right), the battery pads between them, push button and Micro-USB socket in the center, `PAN2025D50X` with the 16.000 MHz crystal and the wire antenna at the bottom left, `BP2A835-28A2` with the 24.000 MHz crystal at the bottom right, silkscreen `ZN4.0RX` and `2022/08/19`, two 3-pin headers in each of the four corners, red / white / black battery wires at the top edge (cut off). Back: `CC1130T`, `7333`, small SOT-23 parts, the three battery pads with the soldered red / white / black wires, the wire antenna soldered at the top. Own photos.*
+
+| Property | Value |
+|---|---|
+| Board name | `ZN4.0RX` (front, along the left edge) |
+| Date | `2022/08/19` (front, bottom edge) |
+| 2.4 GHz chip | `PAN2025D50X` / `2430DAa`, QFN (about 8 pads per side) |
+| BLE chip | `BP2A835-28A2` with the `JL` logo, SOP-8 |
+| Crystals | 16.000 MHz (next to the `PAN2025D50X`), 24.000 MHz (next to the `BP2A835-28A2`) |
+| Antenna | wire antenna soldered to a pad next to the `PAN2025D50X`, runs out of the board (the second chip has no antenna of its own visible) |
+| Motor drivers | 4 x `SA8321` / `419`, SOP-8, two stacked pairs (probable: one H-bridge driver per port) |
+| Output connectors | 4 positions (one in each corner), each with two 3-pin headers: 6 pins per port, consistent with the four ports in 7.1 |
+| User interface | 1 push button, 2 SMD LEDs (next to the button and next to the Micro-USB socket) |
+| Charging | Micro-USB socket |
+| Battery | three pads in a row (front), the red / white / black wires are soldered to them from the back (see 7.3) |
+| Back side | SOP-14, regulator and small SOT-23 parts, header solder joints, 2 mounting holes |
+
+**Components**
+
+| Marking | Package | Probable function |
+|---|---|---|
+| `PAN2025D50X` / `2430DAa` | QFN | Panchip 2.4 GHz RF SoC/transceiver, same family as the `PAN2025B50X` on the [MK6.0](MK6.0.md#83-components). Interpretation, no datasheet checked |
+| `JL` logo, `BP2A835-28A2` | SOP-8 | interpretation: JieLi Bluetooth LE chip that provides the GATT connection described in this document (service `0xAE3A`); no datasheet found |
+| `SA8321` / `419` | 4 x SOP-8 | probable: H-bridge motor driver, one per port (same marking as on the [MK6.0](MK6.0.md#83-components), date code `419` instead of `327`) |
+| `W` logo, `CC1130T`, `11G0C 4A2` | SOP-14 (7 pins per side), back | same marking as on the receiver board of the [MK4.0](MK4.0.md#82-components) and the [MK6.0](MK6.0.md#83-components). Function unknown: MCU or charge/power management IC |
+| `7333` | SOT-23, back | probable: 3.3 V LDO regulator |
+| `J3Y` | SOT-23, back | probable: NPN transistor |
+| `23AX` | SOT-23, back | unknown |
+| `22F…` (2x) | SOT-23, back | unknown (the last character is hard to read) |
+| `23AS` (2x) | SOT-23, back | unknown |
+| `S4` | 2 x SMD diode (front and back) | probable: Schottky diode |
+| a dark SMD part with a small orange mark | SOD-123 style, back, left of the `23AX` | unknown (marking not readable; may be the `J1`-like part seen on the MK6.0) |
+| `103` / `102` / `101` etc. | small SMD resistors | not analysed |
+
+<table>
+<tr><td align="center" valign="top"><img src="img/mkh4_chip_pan2025.jpg" alt="Close-up of the PAN2025D50X, the 16.000 MHz crystal, the antenna wire and two SA8321" width="400"></td><td align="center" valign="top"><img src="img/mkh4_chip_bp2a835.jpg" alt="Close-up of the BP2A835-28A2 with the 24.000 MHz crystal, Micro-USB socket and two SA8321" width="400"></td></tr>
+</table>
+
+*Left: upper left part of the front with `ZN4.0RX`, `2022/08/19`, `PAN2025D50X` / `2430DAa`, the 16.000 MHz crystal, the antenna wire and two `SA8321` / `419`. Right: lower part with `BP2A835-28A2` (`JL` logo), the 24.000 MHz crystal, the Micro-USB socket, the `S4` diode and the two `SA8321` / `419` on the right. Own photos.*
+
+Observation only: the hub carries both a Panchip 2.4 GHz chip (the same family that the other Mould King receivers use for the XN297L-style advertising link) and a JieLi chip that probably provides the GATT service. Whether the `PAN2025D50X` is used at all in the BLE-GATT mode, or serves for a different (original-remote) link, is open.
+
+### 7.3 Battery
+
+<img src="img/mkh4_battery.png" alt="Battery pack of the MKH4.0" height="200">
+
+*Battery pack with the label side up; the wires leave at the left end. Own photo.*
+
+| Property | Value |
+|---|---|
+| Label | `-ZN 802540`, `7.4V 600mAh`, `+241124`, `4.44Wh`, crossed-out wheelie-bin (disposal) symbol |
+| Type | LiPo pouch cell pack, silver foil; the dark-green tape at the wire end probably covers a protection circuit (not opened) |
+| Wires | red / white / black, soldered to the three pads of the board |
+
+`802540` is a common pouch-cell size code (about 8 mm x 25 mm x 40 mm, probably) and `+241124` probably a production date (24-11-24). Interpretation: 7.4 V means two cells in series with the white wire as the middle tap, i.e. red = B+, white = middle tap, black = B- (same wiring as on the [MK4.0](MK4.0.md#81-board) and the [MK6.0](MK6.0.md#82-board-lid-removed); not measured).
+
 ---
 
 ## 8. Open questions
@@ -446,6 +508,9 @@ Own photos of the closed hub; part functions are interpretations unless stated o
 - Whether the payload of `T0273…W` (position reached) and `T0274…W` (port running) encodes the port.
 - Whether commands `8` and `A` accept a bitmask with more than one port.
 - Whether the hub needs the `0x01` ACK byte, and whether it has a failsafe timeout at all.
+- Whether the `JL` / `BP2A835-28A2` is really a JieLi BLE chip (no datasheet), and what the `PAN2025D50X` does in the GATT mode (the board carries only one antenna, at the `PAN2025D50X`).
+- Pin assignment of the output headers and of the three battery pads (red / white / black; not measured).
+- Meaning of the `22F…`, `23AX`, `23AS` SOT-23 parts and of the `CC1130T`.
 - Purpose of service `0xAE30` (`0xAE01` … `0xAE10`) and of the advertised service `0xAF30`.
 - Encoder resolution of other motor types (1650 units/degree was measured with an MK+ motor).
 - Whether higher ATT MTUs are supported (messages longer than 20 bytes in one write).

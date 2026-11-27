@@ -15,9 +15,9 @@ Taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`Bric
 | `mk5_image.png` | [MK5.0.md](../MK5.0.md) |
 | `mk6_image.png` | [MK6.0.md](../MK6.0.md) |
 
-## Photos of the MKH4.0 housing (PNG)
+## Photos of the MKH4.0 (housing, board, battery)
 
-Own photos of the MKH4.0 hub, cropped, scaled down, metadata removed, background removed. (The BrickController2 image `mkh4_image.png` was identical to `mk4_image.png` and has been removed.)
+Own photos of the MKH4.0 hub (closed and opened), cropped, scaled down, metadata removed, background removed. (The BrickController2 image `mkh4_image.png` was identical to `mk4_image.png` and has been removed.)
 
 | File | Content | Used in |
 |---|---|---|
@@ -26,6 +26,11 @@ Own photos of the MKH4.0 hub, cropped, scaled down, metadata removed, background
 | `mkh4_housing_side.png` | long side | [MKH4.0.md](../MKH4.0.md) |
 | `mkh4_housing_end.png` | end face | [MKH4.0.md](../MKH4.0.md) |
 | `mkh4_housing_bottom.png` | bottom with 3 x 7 anti-studs | [MKH4.0.md](../MKH4.0.md) |
+| `mkh4_board_front.png` | board `ZN4.0RX`, front (component side), battery wires cut at the frame edge | [MKH4.0.md](../MKH4.0.md) |
+| `mkh4_board_back.png` | board `ZN4.0RX`, back | [MKH4.0.md](../MKH4.0.md) |
+| `mkh4_chip_pan2025.jpg` | close-up: `PAN2025D50X`, 16.000 MHz crystal, antenna wire, `SA8321` | [MKH4.0.md](../MKH4.0.md) |
+| `mkh4_chip_bp2a835.jpg` | close-up: `BP2A835-28A2` (JL), 24.000 MHz crystal, Micro-USB, `SA8321` | [MKH4.0.md](../MKH4.0.md) |
+| `mkh4_battery.png` | battery pack `ZN 802540`, 7.4 V 600 mAh | [MKH4.0.md](../MKH4.0.md) |
 
 ## Product photos (PNG)
 
