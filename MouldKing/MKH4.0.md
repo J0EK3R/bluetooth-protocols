@@ -14,12 +14,12 @@
 | Device | Mould King MKH4.0 hub, shown as hardware `H4.0` in the original app |
 | Transport | **BLE GATT connection** |
 | Direction | bidirectional: commands on `0xAE3B`, responses / notifications on `0xAE3C` |
-| Scan identification | 16-bit service UUID `0xAF30` in the advertisement + non-empty device name |
+| Scan identification | advertised device name prefix `YX-01` (H4.0) / `YX-05` (second H4.0 variant); see section 1.1 |
 | Ports | 4 (A, B, C, D) |
 | Port modes | normal motor (speed, command `4`) or servo (absolute position, command `3`, needs a motor with encoder, e.g. MK+ motor) |
 | Message format | ASCII text `T` + length + command + payload + `W` |
-| Max. write size | 20 bytes (default ATT MTU 23), longer messages are split |
-| Back channel | version, motor connection status, motor position, "position reached", "port running" |
+| Max. write size | ATT MTU can be raised (a controller should request 512; messages of up to 53 characters then fit into one write); 20-byte splitting stays valid |
+| Back channel | version, motor connection status / heartbeat, motor position, limits, "position reached", "port running" |
 
 The protocol is a plain ASCII command protocol on top of a "serial port" style GATT service. All numbers inside a message are hexadecimal digits.
 
@@ -56,51 +56,70 @@ All UUIDs are 16-bit UUIDs on the Bluetooth base UUID (`0000xxxx-0000-1000-8000-
 | Service | Characteristic | Properties (as known) | Use |
 |---|---|---|---|
 | `0xAF30` | – | – | only seen in the **advertisement** (complete or incomplete list of 16-bit service UUIDs); BC2 uses it for device detection |
-| `0xAE30` | `0xAE01` | no notify | not used by the original app |
-| | `0xAE02` | notify | not used by the original app |
-| | `0xAE03` | no notify | not used by the original app |
-| | `0xAE04` | notify | not used by the original app |
-| | `0xAE05` | no notify | not used by the original app |
-| | `0xAE10` | no notify | not used by the original app |
-| `0xAE3A` | `0xAE3B` | write without response | **commands** app → hub (and the ACK byte) |
-| | `0xAE3C` | notify | **responses / notifications** hub → app |
+| `0xAE30` | `0xAE01` | no notify | not needed for control |
+| | `0xAE02` | notify | not needed for control |
+| | `0xAE03` | no notify | not needed for control |
+| | `0xAE04` | notify | not needed for control |
+| | `0xAE05` | no notify | not needed for control |
+| | `0xAE10` | no notify | not needed for control |
+| `0xAE3A` | `0xAE3B` | write without response | **commands** controller → hub (and the ACK byte) |
+| | `0xAE3C` | notify | **responses / notifications** hub → controller |
 
-- The original app writes the CCCD of `0xAE3C` (enable notifications) right after service discovery. It does not enable notifications on `0xAE02` / `0xAE04` and never reads any `0xAE30` characteristic in the captured sessions.
+- Notifications are enabled by writing the CCCD of `0xAE3C` right after service discovery. No notifications on `0xAE02` / `0xAE04` are needed, and no `0xAE30` characteristic is read in the captured sessions.
+- `0xAE3B` is used with *write without response*. Writes *with* response are probably accepted as well (unverified).
+- **MTU:** a controller can request a larger ATT MTU after connecting (512 is suggested). With it, a complete message of up to 53 characters fits into one write (assumption, not verified on a hub). Splitting every message into 20-byte writes (default MTU 23) is always valid and is proven to work.
 - Service `0xAE3A` / characteristic `0xAE3B` are also used by the Mould King **DIY** module ([MK-DIY.md](MK-DIY.md)), but with a different (binary) payload `CC AA BB 01 …`. The first BC2 draft of the MKH4 driver used that binary packet; it was replaced by the text protocol described here.
+
+### 1.1 Identification
+
+The hub is recognised by the **advertised device name prefix** (the suffix is irrelevant, the RSSI is irrelevant):
+
+| Name prefix | Hub |
+|---|---|
+| `YX-01` (unverified on hardware) | MKH4.0 (this document) |
+| `YX-05` (unverified on hardware) | MKH4.0, second variant (same protocol) |
+| `YX-02`, `YX-06` (unverified on hardware) | MKH6.0, 6-port hub, see [MKH6.0](MKH6.0.md) |
+
+- The service `0xAF30` is also seen in the advertisement, but it is not needed to recognise the hub (assumption: the BC2 rule "service `0xAF30` + non-empty name" works for the observed hubs).
+- After connecting, the hardware digit of the answer to `E` (4 = H4.0, 6 = H6.0, section 4.3) confirms the model.
+- Rule for implementers: decide by name prefix first, use `0xAF30` only as a fallback, confirm with `E`.
 
 ---
 
 ## 2. Sequence
 
 ```
-Scan: advertisement with service UUID 0xAF30 + device name
+Scan: advertisement with name prefix YX-01 / YX-05 (service UUID 0xAF30 as fallback)
         │
         ▼
-GATT connect, service discovery
+GATT connect, service discovery, (request ATT MTU 512)
         │
-        ▼
+        ▼  short pauses (about 50-200 ms) between the steps
 Enable notifications on 0xAE3C (CCCD)
         │
         ▼
 Init requests (each repeated until answered):
-   T041AABBW → T01711W         handshake / ready
-   T00EW     → T067E410012W    version
+   T041AABBW → T01711W         handshake
    T00CW     → T027C02W        motor connection status
-   T006W     → T1576…W         stored value
-   T01F1W    → T017F1W         unknown
+   T00EW     → T067E410012W    version / edition check
+   T006W     → T1576…W         stored configuration
+   T01F1W    → T017F1W         stall protection on
         │
         ▼
 Control: T144…W (speed) and/or T303…W (position)
          hub → T0274xxW (port running), T027300W (position reached)
-         app → 0x01 after every notification (ACK)
+         controller → 0x01 after every notification (ACK)
+         T00CW polled periodically (heartbeat)
         │
         ▼
-Stop: T14400000000000000000000W, disconnect
+Stop: T14400000000000000000000W, T002W (disconnect request), close the BLE link
 ```
 
-- **Requests and retries:** a request with command `X` is answered by a notification with command `7X`. The original app repeats a request about every **30 ms** until the answer arrives (9 to 11 times in the captures).
+- **Timing:** the handshake `1` is resent every 1 s (up to about 3 attempts). Other requests are repeated every 2–3 s with a timeout of about 6 s. A request with command `X` is answered by a notification with command `7X`. Rapid repeats about every **30 ms** (9 to 11 times until the answer arrived) are seen in the captures; much slower retries (1–3 s) are sufficient (assumption).
 - **ACK:** the original app writes a single byte **`0x01`** (not a `T…W` message) to `0xAE3B` after **every** notification it receives. Whether the hub requires it is unknown.
-- **No failsafe known:** the hub keeps the last speed values. The original app does not resend them, and no timeout has been observed. A lost "stop" message therefore leaves a motor running.
+- **Heartbeat / connection loss:** `C` (motor connection status, section 4.4) is polled periodically (about every 1 s to 5 s). Besides the unplugged motors it shows that the link is still alive.
+- **No failsafe known:** the hub keeps the last speed values. The original app does not resend them, and no timeout has been observed (unverified). A lost "stop" message therefore leaves a motor running.
+- **Disconnect:** a controller sends `T002W` (answer `T027200W`-like, command `72`) and then closes the BLE link. No stop-all message is sent before it, so BC2's all-zero speed message before disconnecting (section 2.1) is the safer behaviour.
 - **Position counter:** the encoder position counter of each port is **volatile**. After a power cycle it starts at 0 at the current shaft position (verified by test: the same target moves the motor again after a power cycle). Command `8` resets it to 0 at the current position.
 
 ### 2.1 Implementation notes (BrickController2, not part of the protocol)
@@ -116,7 +135,7 @@ Stop: T14400000000000000000000W, disconnect
 
 ## 3. Message format
 
-### 3.1 App → hub (request / command)
+### 3.1 Controller → hub (request / command)
 
 ```
 'T'  LL  C  payload…  'W'
@@ -126,19 +145,20 @@ Stop: T14400000000000000000000W, disconnect
 |---|---|---|
 | `T` | 1 char | start character |
 | `LL` | 2 hex digits | **number of payload characters** (not bytes), uppercase, e.g. `14` = 20 characters |
-| `C` | 1 char | command, one hex digit (`1`, `3`, `4`, `5`, `6`, `8`, `A`, `b`, `C`, `E`, `F`) |
+| `C` | 1 char | command, one character (`1`–`6`, `8`, `9`, `a`, `A`, `b`, `B`, `C`, `D`, `E`, `F`); `a` / `b` are case sensitive and differ from `A` / `B` |
 | payload | `LL` chars | hex digits (and `+` / `-` for signed values) |
 | `W` | 1 char | end character |
 
-The whole message is sent as ASCII. If it is longer than 20 characters, it is split into several writes of at most 20 bytes; the hub reassembles them up to the `W`.
+- All hex digits are upper case. `+` / `-` signs are separate characters, magnitudes are absolute values, zero padded to the stated width.
+- The whole message is sent as ASCII. With the default MTU, a message longer than 20 characters is split into several writes of at most 20 bytes; the hub reassembles them up to the `W`. With a larger MTU it may be sent in one write (assumption, section 1).
 
-### 3.2 Hub → app (response / notification)
+### 3.2 Hub → controller (response / notification)
 
 ```
 'T'  LL  7C  payload…  'W'
 ```
 
-Same format, but the command has **two** characters: `7` followed by the command it belongs to (`7E` answers `E`). The length field again counts payload characters only.
+Same format, but the command has **two** characters: `7` followed by the command it belongs to (`7E` answers `E`). A leading `7` therefore marks an answer. The length field again counts payload characters only and should be validated.
 
 - A notification may contain a **fragment** of a message, or **several** messages at once (e.g. `T017b1WT027300W`). Receivers collect characters until `W` and discard anything before the next `T`.
 - The command character keeps the case seen on the wire (`7b`, lowercase, in the captures), so parsers should not assume uppercase.
@@ -147,30 +167,39 @@ Same format, but the command has **two** characters: `7` followed by the command
 
 | Field | Format | Notes |
 |---|---|---|
-| Motor bitmask `XX` | 2 hex digits | bit 0 = A, bit 1 = B, bit 2 = C, bit 3 = D (`01`, `02`, `04`, `08`) |
+| Motor bitmask `XX` | 2 hex digits | bit 0 = A, bit 1 = B, bit 2 = C, bit 3 = D (`01`, `02`, `04`, `08`); the mask has 4 significant bits for the MKH4.0 and 6 for the [MKH6.0](MKH6.0.md) |
 | Motor digit `X` | 1 digit | `1` = A … `4` = D (in responses) |
-| Speed `SSSS` | 4 hex digits | **sign-magnitude**: bits 0–14 = magnitude `0x0000`…`0x7FFF`, bit 15 = direction flag |
+| Speed `SSSS` | 4 hex digits | **sign-magnitude**: bits 0–14 = magnitude `0x0000`…`0x7FFF`, bit 15 = direction flag: **reverse sets bit 15**, forward and zero clear it |
 | Position `PPPPPPPP` | 8 hex digits | unsigned magnitude in encoder units; the sign is given separately (`+`/`-` or the direction bit) |
+
+The direction bit of the position command `3` has the opposite sense: bit 15 **set** = target position ≥ 0 (section 4.9).
 
 ---
 
 ## 4. Command reference
 
+> **Confidence:** commands `2`, `5`, `9`, `a`, `b`, `B`, `D`, `F` and the version / edition rule are derived, not verified on hardware (not tested on a real hub). Items marked (unverified) or (assumption) in the tables need hardware confirmation.
+
 ### 4.1 Overview of all known commands
 
-| Cmd | Request (app → hub) | Response (hub → app) | Function | Status |
+| Cmd | Request (controller → hub) | Response (hub → controller) | Function | Status |
 |---|---|---|---|---|
-| `1` | `T041AABBW` | `T01711W` | handshake / init, answer = "ready" | used, meaning of `AABB` unknown |
+| `1` | `T041AABBW` | `T01711W` | handshake; `AABB` is a constant, not an identifier; the answer payload is the device type (informational only) | used |
+| `2` | `T002W` | `T027200W`-like | disconnect request, followed by closing the BLE link | derived |
 | `3` | `T303` + 4 × `SSSSPPPPPPPP` + `W` | `T027300W` when the target is reached | move to absolute position (servo) | used |
-| `4` | `T144` + 4 × `FSSSS` + `W` | none directly; `T0274xxW` every ~90 ms while a motor runs | set speed of all 4 ports | used |
-| `5` | `T155` + 21 chars + `W` | unknown | write the stored value (see `6`) | seen in the original app (end of calibration), not used by BC2 |
-| `6` | `T006W` | `T1576` + 21 chars + `W` | read the stored value | used (logged only) |
-| `8` | `T028XXW` | `T027800W` | set the position counter of the ports in `XX` to 0 | used |
+| `4` | `T144` + 4 × `FSSSS` + `W` | none defined; `T0274xxW` every ~90 ms while a motor runs | set speed of all 4 ports | used |
+| `5` | `T155` + 21 chars + `W` | `75` | write the configuration blob (see `6`) | seen in the captures (end of calibration), not used by BC2 |
+| `6` | `T006W` | `T1576` + 21 chars + `W` | read the configuration blob; its first bytes are presumably the product type index (assumption) | used (logged only) |
+| `8` | `T028XXW` | `T0278XXW` (`78` + mask) | set the current position of the ports in `XX` as zero | used |
+| `9` | `T149XX` + sign + hex8 + sign + hex8 + `W` | `79` + mask | set the limit values (upper, lower) of the ports in `XX` (section 4.13) | derived, unverified |
+| `a` | `T0BaXX` + sign + hex8 + `W` | `7a` + 1 digit | write a position value (set the counter to a given value); semantics unverified | derived, unverified |
 | `A` | `T02AXXW` | `T0A7AX±PPPPPPPPW` | read the position of one port | used |
-| `b` | `T02b…W` | probably `T017b1W` | sent by the original app before an "auto calibration" run | meaning unknown, not used by BC2 |
-| `C` | `T00CW` | `T027CXXW` | motor connection status | used |
+| `b` | `T02bVVW` | `T017b1W` | set the motor strength / stall force, `VV` = percent (hex2) | derived, unverified |
+| `B` | `T00BW` | `7B` + 72 chars | read the stored limits of all 4 ports (section 4.13) | derived, unverified |
+| `C` | `T00CW` | `T027CXXW` | motor connection status, also used as heartbeat | used |
+| `D` | `T00DW` | `7D` | switch to firmware-update mode (**do not send**, section 4.14) | derived |
 | `E` | `T00EW` | `T067EVVVVVVW` | hardware / firmware version | used |
-| `F` | `T01F1W` | `T017F1W` | unknown, last step of the init sequence | used, meaning unknown |
+| `F` | `T01F1W` / `T01F0W` | `T017F1W` | stall (rotation-blocking) protection on / off | used (`1`) |
 | – | `01` (single raw byte) | – | ACK after every notification | used |
 
 ### 4.2 `1` – handshake
@@ -180,22 +209,33 @@ Same format, but the command has **two** characters: `7` followed by the command
 ← T01711W
 ```
 
-First message after enabling notifications. Payload `AABB` (4 characters). The answer payload `1` is interpreted as "ready". Whether other payloads are accepted is unknown.
+First message after enabling notifications. The payload `AABB` (4 characters) is a constant and does not identify the controller. The answer payload is the device type and is only informational. Whether other payloads are accepted is unknown.
 
 ### 4.3 `E` – version
 
 ```
 → T00EW
-← T067E410012W          payload 41 00 12
+← T067E410012W          payload 4 1 0012
 ```
 
-Three bytes as six hex digits. Layout derived from a single sample (shown as **H4.0 / V1.1.2** in the original app):
+The answer payload is six hex digits `h s eeee`:
 
-| Byte | Example | Meaning (derived) |
+| Part | Example | Meaning |
 |---|---|---|
-| 0 | `41` | high nibble = hardware major (`4`), low nibble = firmware major (`1`) |
-| 1 | `00` | hardware minor (`0`) |
-| 2 | `12` | high nibble = firmware minor (`1`), low nibble = firmware patch (`2`) |
+| `h` | `4` | hardware digit (4 = H4.0, 6 = H6.0) |
+| `s` | `1` | software / major digit |
+| `eeee` | `0012` | **decimal** edition number (not a hex value) |
+
+Display version = `V(eeee / 100 + 1).(eeee / 10 % 10).(eeee % 10)`, integer divisions. The sample `410012` is hardware 4, edition 12 → **H4.0 / V1.1.2**. The earlier "nibble" reading of this layout gave the same result for this sample but was only a derived guess.
+
+Minimum edition (unverified on hardware):
+
+| Name prefix | Minimum edition |
+|---|---|
+| `YX-01` (H4.0) | 6 |
+| `YX-05` (H4.0, variant 2) | 12 |
+
+Below the minimum, a firmware update is recommended (a controller may show a warning). The minimums of the MKH6.0 are listed in [MKH6.0](MKH6.0.md).
 
 ### 4.4 `C` – motor connection status
 
@@ -204,9 +244,9 @@ Three bytes as six hex digits. Layout derived from a single sample (shown as **H
 ← T027C02W              02 = port B not connected
 ```
 
-Payload = motor bitmask (section 3.3), **bit set = no motor connected** at that port. `00` = all four ports connected, `0F` = none.
+Payload = motor bitmask (section 3.3), **bit set = no motor connected** at that port (plausible, unverified for new hubs). `00` = all four ports connected, `0F` = none. The command is also polled periodically as a heartbeat (section 2).
 
-### 4.5 `6` – read stored value
+### 4.5 `6` – read configuration blob
 
 ```
 → T006W
@@ -217,24 +257,26 @@ Payload (21 characters): fixed prefix `0B0100030003` (12 hex digits) + sign + 8 
 
 - The hub keeps this value between connections, and it is not reset on its own like the position counter.
 - The original app updates it with command `5` at the end of a calibration: *new value = old value + position of motor A*.
-- Meaning unknown (possibly a calibration offset of the plotter). The prefix may be a separate field.
+- The first bytes are presumably a product type index (assumption). The remaining meaning is unknown (possibly a calibration offset of the plotter). The prefix may be a separate field.
 
-### 4.6 `5` – write stored value
+### 4.6 `5` – write configuration blob
 
 ```
 → T155 0B0100030003±PPPPPPPP W      (spaces only for readability)
+← 75 …                              answer 75 (payload not documented)
 ```
 
-Payload in the same 21-character format as the answer to `6`. Only seen in the original app; the answer was not documented.
+Payload in the same 21-character format as the answer to `6`.
 
-### 4.7 `F` – unknown
+### 4.7 `F` – stall protection
 
 ```
-→ T01F1W
+→ T01F1W                protection on
 ← T017F1W
+→ T01F0W                protection off
 ```
 
-Last request of the init sequence, payload `1` is echoed back. Meaning unknown (possibly "enable status reports" or a mode selection).
+Switches the stall (rotation-blocking) protection on (`1`) or off (`0`). The payload is echoed back. It is sent as the last step of the connect sequence.
 
 ### 4.8 `4` – set speed (normal motor)
 
@@ -246,7 +288,7 @@ Payload: 4 × 5 characters = 20 (`0x14`), always all four ports.
 
 | Field | Content |
 |---|---|
-| `F` | flag digit, meaning unknown. A protocol README uses `0` for all ports; the original app sent `1` for port A and `0` for ports C and D (port B not documented). BC2 sends `0` everywhere. |
+| `F` | flag digit per port: whether the speed may be limited by the stored limit positions (`9` / `B`). Assumption: `1` = limit enabled, `0` = not limited (unverified). A protocol README uses `0` for all ports; the original app sent `1` for port A and `0` for ports C and D (port B not documented). BC2 sends `0` everywhere, which works. |
 | `SSSS` | speed, sign-magnitude: `0x0000`…`0x7FFF` = forward, bit 15 set = reverse (`0x8000`…`0xFFFF`) |
 
 Examples:
@@ -258,7 +300,7 @@ Examples:
 | `T1440FFFF000000000000000W` | A full reverse |
 | `T14403FFF000000BFFF00000W` | A half forward, C half reverse |
 
-- While a port is driven, the hub sends `T0274xxW` about every **90 ms** (section 4.13).
+- While a port is driven, the hub sends `T0274xxW` about every **90 ms** (section 4.16).
 - The hub keeps the values until the next `4` message. A `4` message may cancel a running position move (`3`).
 
 ### 4.9 `3` – move to position (servo)
@@ -267,17 +309,17 @@ Examples:
 T 30 3 [SSSS PPPPPPPP]A [SSSS PPPPPPPP]B [SSSS PPPPPPPP]C [SSSS PPPPPPPP]D W
 ```
 
-Payload: 4 × 12 characters = 48 (`0x30`), always all four ports. Total message length 53 characters → 3 writes (20 + 20 + 13).
+Payload: 4 × 12 characters = 48 (`0x30`), always all four ports. Total message length 53 characters → 3 writes (20 + 20 + 13) with the default MTU.
 
 | Field | Content |
 |---|---|
-| `SSSS` | move speed `0x0000`…`0x7FFF` (original app: `0x4FFF`); **bit 15 set = target position is positive (≥ 0)**, cleared = negative |
+| `SSSS` | move speed `0x0000`…`0x7FFF` (100 % = `0x7FFF`; original app: `0x4FFF`, BC2: 0.625); **bit 15 set = target position is positive (≥ 0)**, cleared = negative |
 | `PPPPPPPP` | absolute target position (magnitude) in encoder units, relative to the zero of the volatile counter |
 | idle port | `8000` + `00000000` (as sent by the original app) |
 
 Note that the direction bit has the opposite sense to command `4` (here: set = positive).
 
-When the target is reached, the hub sends **`T027300W`**.
+When the target is reached, the hub sends **`T027300W`**. The payload has 1–2 digits and is not known to encode the port.
 
 Examples (BC2 scale 1650 units/degree, i.e. 90° = 148500 = `0x00024414`):
 
@@ -301,22 +343,49 @@ Answer payload (10 characters): motor digit (`1` = A … `4` = D), sign, 8 hex d
 
 ```
 → T028XXW               XX = motor bitmask, e.g. T02804W for port C
-← T027800W
+← T027800W              answer: 78 + mask
 ```
 
-Sets the position counter of the selected port(s) to 0 at the current shaft position. Seen in the calibration capture of the original app (`T02804W` for port C).
+Sets the current position of the selected port(s) as zero (position counter 0 at the current shaft position). Seen in the calibration capture of the original app (`T02804W` for port C).
 
-### 4.12 `b` – calibration preparation (unknown)
+### 4.12 `2` – disconnect
 
-The original app sends a message starting with `T02b` (payload of 2 characters, lowercase command `b`) before it starts an auto-calibration run that searches for mechanical end stops. The payload and the exact meaning are not documented; `T017b1W` seen together with `T027300W` in one notification is presumably its answer.
+```
+→ T002W
+← T027200W              answer 72 (the payload shown is an example)
+```
 
-### 4.13 Unsolicited notifications
+Announces the disconnect. The controller closes the BLE link afterwards.
+
+### 4.13 Position, limits and servo mode
+
+- The encoder position counter is volatile (section 2). The **limit values** are stored in the hub and survive a power cycle (assumption).
+- `9` sets the limits of the ports in `XX`: `T149XX` + sign + hex8 (upper limit) + sign + hex8 (lower limit) + `W`. The larger value comes first; values with an absolute value below 1000 are sent as 0. Example (limits +100000 / −100000 = `000186A0`, port A): `T14901+000186A0-000186A0W`. The answer is `79` + mask.
+- `B` reads them back: `T00BW` → `T487B` + 72 characters + `W`, i.e. 8 items of sign + hex8 (4 ports × 2 values). The items are interleaved: per port *i* take item *i* from both value lists; the larger one is the maximum, the smaller the minimum (derived, unverified).
+- `a` writes a position value: `T0BaXX` + sign + hex8 + `W` (e.g. `T0Ba04+00000000W`), answer `7a` + 1 digit; it presumably sets the counter to the given value (unverified).
+- A controller may use ±100000 units as default limits (controller-side default, not a hub value). Mapping a lever position linearly between the limits is a controller-side implementation hint.
+- A **servo** is position mode (`3`) together with limits; there is no separate servo command.
+
+### 4.14 `D` – firmware-update mode
+
+`T00DW` → `7D` switches the hub to firmware-update mode. **Do not send it.** The framing changes afterwards (`G…R` instead of `T…W`), and the bootloader may need the power button held (unverified). No further details are documented.
+
+### 4.15 `b` – motor strength / stall force
+
+```
+→ T02b32W               VV = 0x32 = 50 %
+← T017b1W
+```
+
+Sets the motor strength (stall force) as a percentage, `VV` = hex2 (assumption: 0–100, range unverified). The answer `7b` is also seen inside other notifications (`T017b1WT027300W`).
+
+### 4.16 Unsolicited notifications
 
 | Notification | Meaning |
 |---|---|
 | `T027300W` | position move of a `3` command finished ("position reached"). Payload `00`; whether it encodes the port is unknown. |
-| `T0274xxW` | a port is being driven; sent about every 90 ms while a motor runs after a `4` command. Example `T027408W`; the payload is presumably a port bitmask (derived). |
-| `T017b1W` | see section 4.12. |
+| `T0274xxW` | a port is being driven; sent about every 90 ms while a motor runs after a `4` command. Example `T027408W`; the payload is presumably a port bitmask (unverified). |
+| `T017b1W` | answer to `b` (section 4.15). |
 
 ---
 
@@ -325,10 +394,10 @@ The original app sends a message starting with `T02b` (payload of 2 characters, 
 ```python
 # Mould King MKH4.0 - reference builder/parser for the ASCII "T...W" protocol.
 # Re-implementation of BrickController2 MKH4.BuildMessage(), BuildSpeedPayload(),
-# BuildPositionPayload() and the notification parser.
+# BuildPositionPayload() and the notification parser, plus the version rule.
 
 CHANNELS = 4
-MAX_PACKET = 20          # default ATT MTU 23 - 3 bytes header
+MAX_PACKET = 20          # default ATT MTU 23 - 3 bytes header (a larger MTU allows one write)
 
 
 def build_message(command: str, payload: str = "") -> str:
@@ -366,6 +435,13 @@ def position_message(targets, speed: float = 0.625) -> str:
     return build_message("3", payload)
 
 
+def parse_version(payload: str):
+    """answer payload of 'E': hardware digit, software digit, decimal edition"""
+    hardware, software, edition = int(payload[0]), int(payload[1]), int(payload[2:6])
+    display = f"V{edition // 100 + 1}.{edition // 10 % 10}.{edition % 10}"
+    return hardware, software, edition, display
+
+
 def mask(channel: int) -> str:
     """motor bitmask (bit 0 = A ... bit 3 = D) as two hex digits"""
     return f"{1 << channel:02X}"
@@ -385,6 +461,7 @@ if __name__ == "__main__":
     print(position_message([round(90 * 1650.0), None, None, None]))
     print(build_message("A", mask(0)), build_message("8", mask(2)))  # T02A01W T02804W
     print(parse("T0A7A1-00336153W"))                           # ('7A', '1-00336153')
+    print(parse_version("410012"))                             # (4, 1, 12, 'V1.1.2')
 ```
 
 ---
@@ -395,18 +472,24 @@ if __name__ == "__main__":
 |---|---|---|
 | `T041AABBW` | app → hub | `1`, `AABB` |
 | `T01711W` | hub → app | `71`, `1` |
-| `T00EW` / `T067E410012W` | request / response | `7E`, `410012` → H4.0, V1.1.2 |
+| `T00EW` / `T067E410012W` | request / response | `7E`, `410012` → hardware 4, edition 12 → H4.0, V1.1.2 |
 | `T00CW` / `T027C02W` | request / response | `7C`, `02` → port B not connected |
 | `T006W` / `T15760B0100030003+0279E999W` | request / response | `76`, `0B0100030003+0279E999` |
-| `T01F1W` / `T017F1W` | request / response | `7F`, `1` |
+| `T01F1W` / `T017F1W` | request / response | `7F`, `1` → stall protection on |
+| `T01F0W` | controller → hub | `F`, `0` → stall protection off (constructed) |
 | `T02A01W` / `T0A7A1-00336153W` | request / response | `7A`, `1-00336153` → A at −3367251 |
 | `T02804W` / `T027800W` | request / response | `78`, `00` |
+| `T002W` / `T027200W` | request / response | `72`, `00` → disconnect (response constructed) |
+| `T00BW` / `T487B+000186A0-000186A0+000186A0-000186A0+000186A0-000186A0+000186A0-000186A0W` | request / response | `7B`, 8 items of sign + hex8 (constructed, unverified) |
+| `T14901+000186A0-000186A0W` | controller → hub | `9`, limits +100000 / −100000 on port A (constructed, unverified) |
+| `T0Ba04+00000000W` | controller → hub | `a`, value 0 for port C (constructed, unverified) |
+| `T02b32W` | controller → hub | `b`, 50 % (constructed, unverified) |
 | `T14400000000000000000000W` | app → hub | `4`, all stop |
 | `T303CFFF00024414800000000000800000000000800000000000W` | app → hub | `3`, A → +148500 at speed `0x4FFF` |
 | `T027300W` | hub → app | `73`, `00` → position reached |
 | `T027408W` | hub → app | `74`, `08` → port running |
 
-All length fields above were checked with the reference implementation.
+All length fields above were checked with the reference implementation. Rows marked "constructed" were built with it and have not been seen on a real hub.
 
 ---
 
@@ -500,17 +583,19 @@ Observation only: the hub carries both a Panchip 2.4 GHz chip (the same family t
 ## 8. Open questions
 
 - Full name and piece count of model 17025 (only "excavator" in the MK+ app), and whether 17036, 17044 and 13181 (MK Plus models according to the Mould King FAQ) also contain the MKH4.0.
-- Meaning of the handshake payload `AABB` (command `1`) and whether it acts as an app identifier.
-- Meaning of command `F` (payload `1`).
-- Meaning of the flag digit in front of each speed in command `4` (`0` vs. `1`).
-- Meaning of the stored value (commands `5` / `6`), of its prefix `0B0100030003`, and the response to `5`.
-- Payload and meaning of command `b` and of its answer `T017b1W`.
+- Which name prefix real hubs advertise (`YX-01` vs. `YX-05`), and whether the minimum editions (6 / 12) are correct.
+- Polarity of the speed flag digit in command `4` (assumed `1` = limit enabled).
+- Meaning of the configuration blob (commands `5` / `6`), of its prefix `0B0100030003`, and the answer payload of `5`.
+- Range and unit of the motor strength in command `b` (assumed percent 0–100), and semantics of command `a`.
 - Whether the payload of `T0273…W` (position reached) and `T0274…W` (port running) encodes the port.
 - Whether commands `8` and `A` accept a bitmask with more than one port.
-- Whether the hub needs the `0x01` ACK byte, and whether it has a failsafe timeout at all.
+- Whether the hub needs the `0x01` ACK byte or the periodic `C` heartbeat, and whether it has a failsafe timeout at all.
+- Whether writes with response are accepted on `0xAE3B`.
+- Polarity of the `C` mask (assumed bit set = no motor) on current hubs.
+- Details of the firmware-update mode (`D`).
 - Whether the `JL` / `BP2A835-28A2` is really a JieLi BLE chip (no datasheet), and what the `PAN2025D50X` does in the GATT mode (the board carries only one antenna, at the `PAN2025D50X`).
 - Pin assignment of the output headers and of the three battery pads (red / white / black; not measured).
 - Meaning of the `22F…`, `23AX`, `23AS` SOT-23 parts and of the `CC1130T`.
 - Purpose of service `0xAE30` (`0xAE01` … `0xAE10`) and of the advertised service `0xAF30`.
 - Encoder resolution of other motor types (1650 units/degree was measured with an MK+ motor).
-- Whether higher ATT MTUs are supported (messages longer than 20 bytes in one write).
+- Whether the hub accepts writes of up to 53 characters at ATT MTU 512 (assumed).

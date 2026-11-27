@@ -1,0 +1,240 @@
+# Mould King MKH6.0 – Bluetooth Protocol
+
+> Source: own analysis; derived from the [MKH4.0](MKH4.0.md) protocol and BrickController2 behaviour. **No MKH6.0 hardware was tested.**
+> Last updated: 2026-11-27
+
+> **Not to be confused with the [MK6.0](MK6.0.md) module.** The MKH6.0 is a hub with a **GATT connection**, an ASCII text protocol, service `0xAE3A` and the device name prefix `YX-02` / `YX-06`. The MK6.0 is controlled via **BLE advertising** (XN297L-style telegrams, 6 channels × 3 devices). The names "H6.0" and "MK6.0" refer to different products.
+
+No photos or images of this hub exist in this repository yet.
+
+## Overview
+
+| Property | Value |
+|---|---|
+| Device | Mould King MKH6.0 hub (hardware digit `6`, shown as `H6.0`) |
+| Transport | **BLE GATT connection**, same service and characteristics as the MKH4.0 |
+| Direction | bidirectional: commands on `0xAE3B`, responses / notifications on `0xAE3C` |
+| Scan identification | advertised device name prefix `YX-02` (H6.0) / `YX-06` (second variant); advertised service `0xAF30` not checked |
+| Ports | 6 (A–F) |
+| Port modes | normal motor (speed, command `4`) or servo (absolute position, command `3`) |
+| Message format | ASCII text `T` + length + command + payload + `W`, as on the MKH4.0 |
+| Max. write size | 20 bytes (default ATT MTU 23); a larger MTU may allow one write (unverified for the H6.0) |
+
+> **Confidence:** everything in this document is derived from the MKH4.0 protocol, not verified on hardware. Nothing was verified on a real MKH6.0. Items are marked (unverified) or (assumption) where they need hardware confirmation; the remaining statements are derived, not verified.
+
+---
+
+## 1. Identification and GATT
+
+The GATT layout (services `0xAE3A` / `0xAE30`, characteristics `0xAE3B` write, `0xAE3C` notify), the notification handling, the MTU remarks and the ACK byte `0x01` are identical to [MKH4.0 section 1](MKH4.0.md#1-gatt-layout) and [section 2](MKH4.0.md#2-sequence).
+
+The hub is recognised by the advertised **name prefix** (suffix and RSSI are irrelevant):
+
+| Name prefix | Hub |
+|---|---|
+| `YX-02` (unverified on hardware) | MKH6.0 |
+| `YX-06` (unverified on hardware) | MKH6.0, second variant (same protocol) |
+| `YX-01`, `YX-05` (unverified on hardware) | [MKH4.0](MKH4.0.md#11-identification) |
+
+After connecting, the hardware digit `6` in the answer to `E` confirms the model.
+
+---
+
+## 2. Differences to the MKH4.0
+
+| Item | MKH4.0 | MKH6.0 |
+|---|---|---|
+| Name prefix | `YX-01` / `YX-05` | `YX-02` / `YX-06` |
+| Ports | 4 (A–D) | 6 (A–F) |
+| Motor masks | `01 02 04 08` | `01 02 04 08 10 20` |
+| `4` speed payload | 20 chars, `LL=14`, total 25 | 30 chars, `LL=1E`, total 35 |
+| `3` position payload | 48 chars, `LL=30`, total 53 | 72 chars, `LL=48`, total 77 |
+| `C` mask | 4 bits | 6 bits |
+| `A` answer motor digit | `1`–`4` | `1`–`6` (presumed) |
+| `B` answer | 72 chars (8 items) | 108 chars (12 items), `LL=6C` |
+| Hardware digit in `E` | `4` | `6` |
+| Minimum edition (unverified) | `YX-01` 6, `YX-05` 12 | `YX-02` 7, `YX-06` 14 |
+| Heartbeat interval | about 1–5 s | about 5 s |
+
+Handshake, disconnect, ACK, timing and all other commands are the same as on the MKH4.0.
+
+---
+
+## 3. Message layouts
+
+### 3.1 `4` – set speed
+
+```
+T 1E 4 [F SSSS]A [F SSSS]B [F SSSS]C [F SSSS]D [F SSSS]E [F SSSS]F W
+```
+
+Payload: 6 × 5 characters = 30 (`0x1E`), always all six ports. Flag digit and speed as in [MKH4.0 section 4.8](MKH4.0.md#48-4--set-speed-normal-motor): sign-magnitude speed, **reverse sets bit 15**, forward and zero clear it; the flag digit is assumed to be `0` (unverified).
+
+| Message | Meaning |
+|---|---|
+| `T1E4000000000000000000000000000000W` | all ports stop |
+| `T1E407FFF0000000000000000000000000W` | A full forward |
+
+### 3.2 `3` – move to position
+
+```
+T 48 3 [SSSS PPPPPPPP]A … [SSSS PPPPPPPP]F W
+```
+
+Payload: 6 × 12 characters = 72 (`0x48`). Total message length 77 characters → 4 writes with the default MTU (20 + 20 + 20 + 17), or one write with a larger MTU (unverified for the H6.0). Fields as in [MKH4.0 section 4.9](MKH4.0.md#49-3--move-to-position-servo): bit 15 of `SSSS` **set** = target ≥ 0 (opposite sense to command `4`). An idle port is `8000` + `00000000`.
+
+| Message | Meaning |
+|---|---|
+| `T483800000000000800000000000800000000000800000000000800000000000800000000000W` | all six ports idle |
+
+### 3.3 `9` – set limits
+
+`T149XX` + … as in [MKH4.0 section 4.13](MKH4.0.md#413-position-limits-and-servo-mode). `XX` is a 6-bit mask, so ports E and F use `10` and `20`, e.g. `T14910+000186A0-000186A0W` for port E (unverified).
+
+### 3.4 `B` – read limits
+
+`T00BW` → `T6C7B` + 108 characters + `W`: 12 items of sign + hex8 (6 ports × 2 values), interleaved as on the MKH4.0 (derived, unverified for 6 ports).
+
+---
+
+## 4. Command table
+
+All commands behave as described in [MKH4.0 section 4](MKH4.0.md#4-command-reference); only the sizes differ.
+
+| Cmd | Function | MKH6.0 difference |
+|---|---|---|
+| `1` | handshake `T041AABBW` | none |
+| `2` | disconnect `T002W` | none |
+| `3` | position | 6 × 12 characters |
+| `4` | speed | 6 × 5 characters |
+| `5` / `6` | write / read configuration blob | none known (unverified) |
+| `8` | zero the position of the ports in `XX` | 6-bit mask |
+| `9` | set limits | 6-bit mask |
+| `a` | write a position value | 6-bit mask (unverified) |
+| `A` | read position | motor digit `1`–`6` (presumed) |
+| `b` | motor strength | none known (unverified) |
+| `B` | read limits | 12 items |
+| `C` | motor connection status / heartbeat | 6-bit mask, polarity (bit set = no motor) unverified |
+| `D` | firmware-update mode (**do not send**) | see section 6 |
+| `E` | version | hardware digit `6` |
+| `F` | stall protection | none |
+
+No MKH6.0-only command is known.
+
+---
+
+## 5. Connect sequence
+
+Identical to [MKH4.0 section 2](MKH4.0.md#2-sequence): connect, discover, (request MTU 512), enable notifications, `1` handshake, `C`, `E`, `6`, `F1`, then control. The edition from `E` is compared with the minimum (7 for `YX-02`, 14 for `YX-06`, unverified); below it a firmware update is recommended. The version display rule is the one of [MKH4.0 section 4.3](MKH4.0.md#43-e--version).
+
+---
+
+## 6. Firmware update
+
+Command `D` switches the hub to firmware-update mode. **Do not use it.** An H6.0 may not enter the update mode by `D` alone and may require holding the power button during the update (unverified).
+
+---
+
+## 7. Reference implementation (Python)
+
+```python
+# Mould King MKH6.0 - builders for the ASCII "T...W" protocol (6 channels).
+# Same helpers as the MKH4.0 reference, parameterised with CHANNELS = 6.
+
+CHANNELS = 6
+MAX_PACKET = 20          # default ATT MTU 23 - 3 bytes header
+
+
+def build_message(command: str, payload: str = "") -> str:
+    """'T' + payload length (2 hex digits) + command (1 char) + payload + 'W'"""
+    return f"T{len(payload):02X}{command}{payload}W"
+
+
+def split_packets(message: str) -> list[bytes]:
+    data = message.encode("ascii")
+    return [data[i:i + MAX_PACKET] for i in range(0, len(data), MAX_PACKET)]
+
+
+def speed_field(value: int, flag: str = "0") -> str:
+    """value -0x7FFF..0x7FFF -> flag digit + 4 hex digits (bit 15 = reverse)"""
+    speed = min(abs(value), 0x7FFF)
+    if value < 0:
+        speed |= 0x8000
+    return f"{flag}{speed:04X}"
+
+
+def speed_message(values) -> str:
+    """command '4': speed of all six channels"""
+    assert len(values) == CHANNELS
+    return build_message("4", "".join(speed_field(v) for v in values))
+
+
+def position_message(targets, speed: float = 0.625) -> str:
+    """command '3': target positions, None = idle channel"""
+    assert len(targets) == CHANNELS
+    speed_value = int(min(abs(speed), 1.0) * 0x7FFF)
+    payload = ""
+    for target in targets:
+        if target is None:
+            payload += "8000" + "00000000"
+        else:
+            payload += f"{speed_value | (0x8000 if target >= 0 else 0):04X}{abs(target):08X}"
+    return build_message("3", payload)
+
+
+def mask(channel: int) -> str:
+    """motor bitmask (bit 0 = A ... bit 5 = F) as two hex digits"""
+    return f"{1 << channel:02X}"
+
+
+def parse_version(payload: str):
+    """answer payload of 'E': hardware digit, software digit, decimal edition"""
+    hardware, software, edition = int(payload[0]), int(payload[1]), int(payload[2:6])
+    display = f"V{edition // 100 + 1}.{edition // 10 % 10}.{edition % 10}"
+    return hardware, software, edition, display
+
+
+if __name__ == "__main__":
+    print(speed_message([0] * 6))                  # T1E4000000000000000000000000000000W
+    print(speed_message([0x7FFF] + [0] * 5))       # T1E407FFF0000000000000000000000000W
+    print(position_message([None] * 6))            # 77 characters
+    print(build_message("9", mask(4) + "+000186A0-000186A0"))  # T14910+000186A0-000186A0W
+```
+
+---
+
+## 8. Test vectors
+
+All rows are constructed with the reference implementation and have not been seen on a real hub (unverified).
+
+| Message | Direction | Parsed (command, payload) |
+|---|---|---|
+| `T1E4000000000000000000000000000000W` | controller → hub | `4`, all six ports stop (35 characters) |
+| `T1E407FFF0000000000000000000000000W` | controller → hub | `4`, A full forward |
+| `T483800000000000800000000000800000000000800000000000800000000000800000000000W` | controller → hub | `3`, all idle (77 characters) |
+| `T14910+000186A0-000186A0W` | controller → hub | `9`, limits +100000 / −100000 on port E |
+| `T002W` | controller → hub | `2`, disconnect |
+| `T00BW` | controller → hub | `B`; the answer `7B` carries 108 characters (`LL=6C`) |
+
+---
+
+## 9. Hardware
+
+Not documented yet – no photos of the MKH6.0 hub exist in this repository.
+
+---
+
+## 10. Implementation notes (BrickController2) and open questions
+
+BrickController2 implements the MKH4.0 only. To support the MKH6.0 it would have to generalise the channel count (the `CHANNEL_COUNT` constant), the motor masks (up to `0x20`) and the channel selector (6 instead of 4 channels).
+
+Open questions:
+
+- Which advertisement the real hub sends (service `0xAF30`? exact device name?).
+- Polarity of the `C` mask.
+- Polarity of the speed flag digit in command `4`.
+- Whether 20-byte chunking works for the 77-character position message.
+- Layout of the `B` answer for 6 ports.
+- Motor digit of the `A` answer for ports E and F.
+- The minimum editions (7 / 14).
+- Whether any MKH6.0-only command exists (none known).

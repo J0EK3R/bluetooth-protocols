@@ -17,7 +17,7 @@ Step-by-step explanation of every row: [MK4.0 §5.5](MouldKing/MK4.0.md#55-byte-
 
 All documents are written in Markdown and in English. Protocol details are derived from the BrickController2 source code and unit tests, datasheets and own analysis; derived (not documented) interpretations are marked as such in the documents.
 
-All devices described here except the Mould King **MKH4.0** and the **DIY module** are controlled via BLE advertising (the MK4.0 handset is the radio source, not a controlled device); the MKH4.0 uses a GATT connection with an ASCII command protocol and the DIY module a GATT connection with a binary command frame. The Mould King, JIESTAR and PowerBox telegrams contain a 2-byte app identifier, which the **MK4.0 evaluates (verified by own test)** and the **MK6.0 reportedly evaluates** ([discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6)): after power-on the receiver latches the app identifier of the first Connect telegram and then reacts only to Command telegrams with that identifier (no real pairing, see [MK4.0 §4](MouldKing/MK4.0.md#4-app-identifier)). For the other Mould King, JIESTAR and PowerBox modules this is not verified. The **CaDA** RaceCar is the exception: it is paired with the app identifier during discovery.
+All devices described here except the Mould King **MKH4.0**, **MKH6.0** and the **DIY module** are controlled via BLE advertising (the MK4.0 handset is the radio source, not a controlled device); the MKH4.0 / MKH6.0 use a GATT connection with an ASCII command protocol and the DIY module a GATT connection with a binary command frame. The Mould King, JIESTAR and PowerBox telegrams contain a 2-byte app identifier, which the **MK4.0 evaluates (verified by own test)** and the **MK6.0 reportedly evaluates** ([discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6)): after power-on the receiver latches the app identifier of the first Connect telegram and then reacts only to Command telegrams with that identifier (no real pairing, see [MK4.0 §4](MouldKing/MK4.0.md#4-app-identifier)). For the other Mould King, JIESTAR and PowerBox modules this is not verified. The **CaDA** RaceCar is the exception: it is paired with the app identifier during discovery.
 
 ## Contents
 
@@ -36,11 +36,12 @@ The Mould King modules in the first table (except the MK4.0 handset, which trans
 
 Comparison of the original MK4.0 handset and the app: [MouldKing/MK4.0-Remote-vs-BLE.md](MouldKing/MK4.0-Remote-vs-BLE.md) – layer-by-layer comparison with side-by-side on-air example frames (shared XN297L frame layer, different frequency, address and telegram format).
 
-The MKH4.0 hub is a real BLE peripheral and is controlled via a **GATT connection**:
+The MKH4.0 and MKH6.0 hubs are real BLE peripherals and are controlled via a **GATT connection**:
 
 | Image | Document | Device | Channels | Transport / commands |
 |---|---|---|---|---|
-| <img src="MouldKing/img/mkh4_housing_perspective.png" alt="" height="48"> | [MouldKing/MKH4.0.md](MouldKing/MKH4.0.md) | MKH4.0 hub | 4 ports, normal motor (speed) or servo (absolute position, encoder motor) | GATT service `0xAE3A` (write `0xAE3B`, notify `0xAE3C`), ASCII messages `T…W`, all known commands listed |
+| <img src="MouldKing/img/mkh4_housing_perspective.png" alt="" height="48"> | [MouldKing/MKH4.0.md](MouldKing/MKH4.0.md) | MKH4.0 hub | 4 ports, normal motor (speed) or servo (absolute position, encoder motor) | GATT service `0xAE3A` (write `0xAE3B`, notify `0xAE3C`), ASCII messages `T…W`, complete command set |
+|  | [MouldKing/MKH6.0.md](MouldKing/MKH6.0.md) | MKH6.0 hub | 6 ports, speed or position | GATT service `0xAE3A`, same ASCII messages `T…W` as the MKH4.0, name `YX-02` / `YX-06` |
 
 The Mould King DIY module is also a real BLE peripheral (GATT, same service `0xAE3A` as the MKH4.0) with a binary command frame:
 
@@ -154,6 +155,7 @@ Radio chips the protocols build on, and the other ICs found on the device boards
     ├── MK5.0.md
     ├── MK6.0.md
     ├── MKH4.0.md
+    ├── MKH6.0.md
     ├── MK-DIY.md
     └── img/            # device images (PNG), board photos (JPEG) and SVG comparison tables (BLE packet vs. XN297L frame)
 ```

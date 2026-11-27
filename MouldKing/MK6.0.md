@@ -4,6 +4,8 @@
 > Last updated: 2026-11-27
 > AppId behaviour (sections 1, 4, 9): [discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6) by pink0D, **not yet verified by own test**.
 
+*Not to be confused with the [MKH6.0](MKH6.0.md) hub (GATT connection, ASCII protocol).*
+
 <img src="img/mk6_image.png" alt="Mould King MK6.0 module" height="180">
 
 *Image: BrickController2 (`UI/Images/mk6_image.png`, MIT License).*
