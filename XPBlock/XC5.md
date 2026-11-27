@@ -1,11 +1,11 @@
 # XPBlock XC5 – Hardware
 
-> Source: own photos of the opened receiver (section 3). There is no radio documentation, no BrickController2 support and no capture for this device yet; everything below is read from the board markings, part functions are interpretations unless stated otherwise.
+> Source: own photos of the opened receiver (sections 2 and 4). There is no radio documentation, no BrickController2 support and no capture for this device yet; everything below is read from the board markings, part functions are interpretations unless stated otherwise.
 > Last updated: 2026-11-27
 
-<img src="img/xc5_board_front.png" alt="XPBlock XC5 board JM060RX V2.1" height="180">
+<img src="img/xc5_housing_perspective.png" alt="XPBlock XC5 receiver" height="180">
 
-*Image: own photo (front of the board, background removed).*
+*Image: own photo (background removed).*
 
 ## 1. Overview
 
@@ -13,23 +13,39 @@ The XPBlock XC5 is a battery-powered receiver for building bricks with six motor
 
 The board is similar to the Mould King [MK6.0 board](../MouldKing/MK6.0.md#82-board-lid-removed): same six outputs with two 3-pin headers each, same kind of battery cable. The board label `JM060RX` resembles the MK6.0 label `JM6.0R`; this is an observation only and may mean that the same designer or manufacturer made both boards.
 
-## 2. Board
+## 2. Housing
+
+The receiver has a two-part housing: a dark-grey lower shell and a transparent smoke-grey lid. The lid is shaped like a brick (hollow round studs on top), so the board with its pin headers, the Micro-USB socket and the push button are visible and reachable through it. Own photos; the description is an interpretation of what is visible.
+
+<table>
+<tr><td align="center" valign="top"><img src="img/xc5_housing_perspective.png" alt="Angled view of the XC5 housing" width="344"></td><td align="center" valign="top"><img src="img/xc5_housing_top.png" alt="Top view of the XC5 housing through the transparent lid" width="533"></td></tr>
+<tr><td align="center" valign="top"><img src="img/xc5_housing_side.png" alt="Long side of the XC5 housing" width="521"></td><td align="center" valign="top"><img src="img/xc5_housing_end.png" alt="End face of the XC5 housing" width="307"></td></tr>
+</table>
+
+*Angled view and top view (top row), long side and end face (bottom row). Own photos, background removed.*
+
+- **Lower shell** (dark grey): a Technic cross-axle hole near each corner of the long side, plain closed long walls, and three round pin holes in the end face.
+- **Lid** (transparent, smoke-grey): about a dozen hollow round brick studs over the board, the port letters `E`, `C`, `A` (top row) and `F`, `D`, `B` (bottom row) moulded into the lid next to the six pin-header pairs, round openings in the end face (three, matching the holes in the shell), small screw recesses near the four corners, and a partly readable moulded mark `DC5V` at the Micro-USB end.
+- **Operation**: the Micro-USB socket sits in an oval opening and the push button below it under a round opening, both at one end of the lid; the board label `JM060RX V2.1` is visible through the lid.
+- Observation only: the overall shape (brick-style transparent lid on a grey shell, six output positions, Micro-USB and button at one end) is very similar to the Mould King [MK6.0 housing](../MouldKing/MK6.0.md#81-housing-lid-on); this does not say that the two are related.
+
+## 3. Board
 
 | Property | Value |
 |---|---|
 | Board name | `JM060RX V2.1` (silkscreen, left edge, front) |
 | Outputs | silkscreen `A` … `F` (`E`, `C`, `A` along the top edge, `F`, `D`, `B` along the bottom edge); each output has two 3-pin headers (6 pins per output, 12 headers in total), pin assignment not determined |
-| Controller / RF | not identified; probably `CP2303C` (see 2.1) next to the crystal and the `ANT` pad |
+| Controller / RF | not identified; probably `CP2303C` (see 3.1) next to the crystal and the `ANT` pad |
 | Crystal | 24.000 MHz (SMD, marking `24.000` / `MHz`) |
 | Antenna | round `ANT` pad at the left end (wire or external antenna, probable) |
 | Motor drivers | 6 x `MX6208` / `313ABH`, SOP-8, one per output (probable: H-bridge motor drivers) |
 | Memory | `24C64` / `2306`, SOP-8 (probable: I²C EEPROM, 64 kbit) |
 | User interface | push button and 2 SMD LEDs (probable: one left of the `CP2303C`, one next to the `BAT` pads) |
 | Charging | Micro-USB socket at the right end, SOT-23 parts and a 14-pin IC next to it (probable: charge and power section) |
-| Battery | 3 pads in a row, silkscreen `BAT`; blue LiPo pack with red / white / black wires, soldered from the back (see 2.2) |
+| Battery | 3 pads in a row, silkscreen `BAT`; blue LiPo pack with red / white / black wires, soldered from the back (see 3.2) |
 | Back side | no components; solder joints of the headers, traces, 2 mounting holes, 2 bare tinned rectangles and the test pads `GND`, `3V6`, `TCE` |
 
-### 2.1 Components (front)
+### 3.1 Components (front)
 
 | Marking | Package | Function (interpretation) |
 |---|---|---|
@@ -44,11 +60,11 @@ The board is similar to the Mould King [MK6.0 board](../MouldKing/MK6.0.md#82-bo
 | `102`, `101`, `100`, `222`, `3R3`, `01C` ... | 0603 / 0805 | resistors (marking = value code) |
 | push button, Micro-USB socket | | user interface, charging |
 
-### 2.2 Back and battery
+### 3.2 Back and battery
 
 The back carries only solder joints and traces. The labelled test pads are `GND` (left), `3V6` (below it) and `TCE` (top center); two bare tinned rectangles are also visible. The battery cable has three wires, red, white and black, soldered to three pads at the right end of the board; the white wire runs next to a partly hidden `3.7…` mark and the black wire ends at a pad marked `…0V`. Interpretation, not verified: as on the [MK6.0](../MouldKing/MK6.0.md#82-board-lid-removed), red = `B+`, white = middle tap (`3.7V`), black = `B-`. The pack is a blue shrink-wrapped LiPo; no voltage or capacity marking is readable on the photo.
 
-## 3. Photos
+## 4. Board photos
 
 <table>
 <tr><td align="center" valign="top"><img src="img/xc5_board_front.png" alt="Front (component side) of the XC5 board JM060RX V2.1" width="520"></td><td align="center" valign="top"><img src="img/xc5_board_back.png" alt="Back of the XC5 board with the LiPo pack attached" width="520"></td></tr>
@@ -62,7 +78,7 @@ The back carries only solder joints and traces. The labelled test pads are `GND`
 
 *Close-ups of the left half (left: `CP2303C`, `24C64`, crystal, `ANT`, four `MX6208`) and the right half (right: two rotated `MX6208`, SOP-14 without readable marking, SOT-23 parts `A18E5` / `A21E…`, `S4` diodes, `BAT` pads, push button, Micro-USB socket, the `R010` resistor). Own photos.*
 
-## 4. Open questions
+## 5. Open questions
 
 - Radio protocol: BLE advertising, GATT or a proprietary 2.4 GHz link (XN297L-compatible?); no capture and no app support known.
 - Identity and function of the `CP2303C` (RF controller or something else) and of the unmarked SOP-14.
