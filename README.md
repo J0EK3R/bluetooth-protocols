@@ -67,6 +67,14 @@ Same radio layer as Mould King, manufacturer ID `0xFF00`.
 | <img src="PowerBox/img/powerboxaseries_image.png" alt="" height="48"> | [PowerBox/A-Series.md](PowerBox/A-Series.md) | A Series | 4 analog (nibble) | `A4…5B` / `40…BF` |
 | <img src="PowerBox/img/powerboxmbattery_image.png" alt="" height="48"> | [PowerBox/M-Battery.md](PowerBox/M-Battery.md) | M Battery | 1 analog (special byte, sent twice) | `A4…5B` / `40…BF` |
 
+### XPBlock
+
+Radio protocol not known yet; so far only the hardware of the XC5 receiver is documented (own photos).
+
+| Image | Document | Device | Channels | Notes |
+|---|---|---|---|---|
+| <img src="XPBlock/img/xc5_board_front.png" alt="" height="48"> | [XPBlock/XC5.md](XPBlock/XC5.md) | XC5 receiver (board `JM060RX V2.1`) | 6 motor outputs `A` … `F` (6 pins each) | hardware only: components, battery; radio protocol and controller chip still open |
+
 ### CaDA
 
 | Image | Document | Device | Channels | Notes |
@@ -113,6 +121,9 @@ Same radio layer as Mould King, manufacturer ID `0xFF00`.
 │   ├── A-Series.md
 │   ├── M-Battery.md
 │   └── img/
+├── XPBlock/
+│   ├── XC5.md
+│   └── img/
 ├── Tools/
 │   ├── nRF52840-MDK-USB-Dongle.md   # the USB stick both tools run on
 │   ├── Reverse-Engineering-Guide.md # how to decode a new device together with an AI
@@ -149,7 +160,7 @@ The set images in `MouldKing/img/mkh4_set_*.png` are product photos from the Mou
 
 The image `MouldKing/img/mk4_remote_front.png` is cut out of a product photo on the [amazon.de product page](https://www.amazon.de/Mould-King-wiederaufladbarer-Fernbedienung-programmierbar/dp/B09KY8LL3Y) (MK4.0 handset with receiver), © Mould King / seller, background removed and scaled down.
 
-The board photos `MouldKing/img/mk4_board_*.jpg` and `MouldKing/img/mk4_chip_*.jpg`, the housing photos `MouldKing/img/mk4_housing_*.jpg`, the MK6.0 housing photos `MouldKing/img/mk6_housing_*.jpg`, the MK6.0 board photos `MouldKing/img/mk6_board_*.png` and `MouldKing/img/mk6_chip_*.jpg`, the Mould King DIY module photos `MouldKing/img/mkdiy_*`, the CaDA CJV1010 / CJV8011 photos `CaDA/img/cjv1010_{housing,board,chip}_*`, `CaDA/img/cjv1010_battery.png` and `CaDA/img/cjv8011_{housing,board,chip}_*`, and the JIESTAR SCM8 photos `JieStar/img/scm8_{receiver,remote,housing,board,chip,battery}_*` are own photos of the repository author (cropped, scaled down, metadata removed; free-standing objects with the background removed).
+The board photos `MouldKing/img/mk4_board_*.jpg` and `MouldKing/img/mk4_chip_*.jpg`, the housing photos `MouldKing/img/mk4_housing_*.jpg`, the MK6.0 housing photos `MouldKing/img/mk6_housing_*.jpg`, the MK6.0 board photos `MouldKing/img/mk6_board_*.png` and `MouldKing/img/mk6_chip_*.jpg`, the Mould King DIY module photos `MouldKing/img/mkdiy_*`, the CaDA CJV1010 / CJV8011 photos `CaDA/img/cjv1010_{housing,board,chip}_*`, `CaDA/img/cjv1010_battery.png` and `CaDA/img/cjv8011_{housing,board,chip}_*`, and the JIESTAR SCM8 photos `JieStar/img/scm8_{receiver,remote,housing,board,chip,battery}_*`, the XPBlock XC5 photos `XPBlock/img/xc5_*` are own photos of the repository author (cropped, scaled down, metadata removed; free-standing objects with the background removed).
 
 The product photos `CaDA/img/cjv1010_receiver_*.png` and `CaDA/img/cjv8011_remote_*.png` are taken from the klemmshop.de product pages ([CJV1010](https://www.klemmshop.de/CaDA-CJV1010-Klemmbaustein-4-Kanal-Empfaenger-/-Akkubox-24-GHz), [CJV8011](https://www.klemmshop.de/CaDA-CJV8011-Klemmbaustein-4-Kanal-Fernsteuerung-24-GHz_2?lang=eng)), © CaDA / klemmshop.de, scaled down to 400 × 400 px (background removed and cropped).
 
