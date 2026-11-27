@@ -49,10 +49,10 @@ The receiver has a two-part housing: a dark-grey lower shell and a transparent s
 
 | Marking | Package | Function (interpretation) |
 |---|---|---|
-| `CP2303C` / `C006484` / `2125` | SSOP-24 (12 pins per side) | unknown. Placed next to the crystal and the `ANT` pad, so possibly the RF controller; not confirmed. The `2125` is probably a date code (year 2021, week 25) |
-| `24C64` / `2306` | SOP-8 | probable I²C EEPROM, 64 kbit (`2306` probably date code, 2023 week 6) |
+| [`CP2303C`](../Chips/CP2303C.md) / `C006484` / `2125` | SSOP-24 (12 pins per side) | unknown. Placed next to the crystal and the `ANT` pad, so possibly the RF controller; not confirmed. The `2125` is probably a date code (year 2021, week 25) |
+| [`24C64`](../Chips/24C64.md) / `2306` | SOP-8 | probable I²C EEPROM, 64 kbit (`2306` probably date code, 2023 week 6) |
 | 24.000 MHz | SMD crystal, 4 pads | reference clock |
-| 6 x `MX6208` / `313ABH` | SOP-8 | probable motor driver, one per output. Four sit in two pairs on the left, two are rotated by 90° and stacked in the center (so the pair shows 8 pads per column) |
+| 6 x [`MX6208`](../Chips/MX6208.md) / `313ABH` | SOP-8 | probable motor driver, one per output. Four sit in two pairs on the left, two are rotated by 90° and stacked in the center (so the pair shows 8 pads per column) |
 | (no readable marking) | SOP-14 (7 pins per side), right of the center | unknown, probably the MCU or a power / charge IC |
 | `A18E5` (4x, two of them partly unreadable), `A21E…` (2x), `H13…` (left of `F`, not fully readable) | SOT-23 | unknown, probably transistors or small ICs of the power section |
 | `S4` (2x) | SOD-123 style, next to the button and at the bottom right | probably Schottky diodes |

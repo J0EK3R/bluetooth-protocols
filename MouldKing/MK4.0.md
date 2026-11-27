@@ -540,8 +540,8 @@ The silkscreen suggests a 2-cell pack with a middle tap: red = `B+`, white = `3.
 
 | Marking | Package | Probable function |
 |---|---|---|
-| `2148dMC` | SOP-16, next to the 16 MHz crystal and the antenna | RF transceiver / RF SoC (XN297L-compatible 2.4 GHz). Marking looks like a date/lot code only; exact part unknown |
-| `W` logo, `CC1130T`, `L1D0C281` | SOP-14 (7 pins per side), left of the push button, above the battery pads | unknown; MCU or charge/power management IC |
+| [`2148dMC`](../Chips/2148dMC.md) | SOP-16, next to the 16 MHz crystal and the antenna | RF transceiver / RF SoC (XN297L-compatible 2.4 GHz). Marking looks like a date/lot code only; exact part unknown |
+| `W` logo, [`CC1130T`](../Chips/CC1130T.md), `L1D0C281` | SOP-14 (7 pins per side), left of the push button, above the battery pads | unknown; MCU or charge/power management IC |
 | (no readable marking) | 4 × SOP-8 | H-bridge motor drivers, one per output channel |
 | `2301` | 2 × SOT-23 | P-channel MOSFET (e.g. SI2301), power switching |
 | `2300` | 2 × SOT-23 | N-channel MOSFET (e.g. SI2300) |

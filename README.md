@@ -85,9 +85,23 @@ Radio protocol not known yet; so far only the hardware of the XC5 receiver is do
 
 ### Chips
 
+Radio chips the protocols build on, and the other ICs found on the device boards; overview in [Chips/README.md](Chips/README.md).
+
 | Image | Document | Chip |
 |---|---|---|
 | <img src="Chips/img/xn297lbw_chip.jpg" alt="" height="48"> | [Chips/XN297L.md](Chips/XN297L.md) | Panchip XN297L 2.4 GHz GFSK transceiver (frame format, scrambler, CRC, BLE emulation) |
+| <img src="Chips/img/pan2025b50x_chip.jpg" alt="" height="48"> | [Chips/PAN2025.md](Chips/PAN2025.md) | Panchip PAN2025 2.4 GHz RF SoC / transceiver – MK6.0, MKH4.0 |
+| <img src="Chips/img/pan7431_chip.jpg" alt="" height="48"> | [Chips/PAN7431.md](Chips/PAN7431.md) | Panchip PAN7431 radio SoC – SCM8 |
+| <img src="Chips/img/2148dmc_chip.jpg" alt="" height="48"> | [Chips/2148dMC.md](Chips/2148dMC.md) | unidentified RF chip `2148dMC` – MK4.0 |
+| <img src="Chips/img/ac6965e_chip.jpg" alt="" height="48"> | [Chips/AC6965E.md](Chips/AC6965E.md) | JieLi AC6965E Bluetooth SoC – Mould King DIY module |
+| <img src="Chips/img/bp2a835_chip.jpg" alt="" height="48"> | [Chips/BP2A835.md](Chips/BP2A835.md) | JieLi `BP2A835-28A2` Bluetooth LE chip – MKH4.0 |
+| <img src="Chips/img/cp2303c_chip.jpg" alt="" height="48"> | [Chips/CP2303C.md](Chips/CP2303C.md) | unidentified IC `CP2303C`, possibly the RF controller – XPBlock XC5 |
+| <img src="Chips/img/sa8321_chip.jpg" alt="" height="48"> | [Chips/SA8321.md](Chips/SA8321.md) | Sytatek SA8321 H-bridge motor driver – MK6.0, MKH4.0, DIY module |
+| <img src="Chips/img/sa8317e_chip.jpg" alt="" height="48"> | [Chips/SA8317E.md](Chips/SA8317E.md) | Sytatek SA8317E H-bridge motor driver – SCM8 |
+| <img src="Chips/img/mx616_chip.jpg" alt="" height="48"> | [Chips/MX616.md](Chips/MX616.md) | `MX616` motor driver – CaDA CJV1010 |
+| <img src="Chips/img/mx6208_chip.jpg" alt="" height="48"> | [Chips/MX6208.md](Chips/MX6208.md) | `MX6208` motor driver – XPBlock XC5 |
+| <img src="Chips/img/cc1130t_chip.jpg" alt="" height="48"> | [Chips/CC1130T.md](Chips/CC1130T.md) | unidentified SOP-14 IC `CC1130T` – MK4.0, MK6.0, MKH4.0 |
+| <img src="Chips/img/24c64_chip.jpg" alt="" height="48"> | [Chips/24C64.md](Chips/24C64.md) | `24C64` I²C EEPROM – XPBlock XC5 |
 
 ### Tools
 
@@ -163,6 +177,8 @@ The image `MouldKing/img/mk4_remote_front.png` is cut out of a product photo on 
 The board photos `MouldKing/img/mk4_board_*.jpg` and `MouldKing/img/mk4_chip_*.jpg`, the housing photos `MouldKing/img/mk4_housing_*.jpg`, the MK6.0 housing photos `MouldKing/img/mk6_housing_*.jpg`, the MK6.0 board photos `MouldKing/img/mk6_board_*.png` and `MouldKing/img/mk6_chip_*.jpg`, the Mould King DIY module photos `MouldKing/img/mkdiy_*`, the MKH4.0 housing, board and battery photos `MouldKing/img/mkh4_{housing,board,chip}_*` and `MouldKing/img/mkh4_battery.png`, the CaDA CJV1010 / CJV8011 photos `CaDA/img/cjv1010_{housing,board,chip}_*`, `CaDA/img/cjv1010_battery.png` and `CaDA/img/cjv8011_{housing,board,chip}_*`, and the JIESTAR SCM8 photos `JieStar/img/scm8_{receiver,remote,housing,board,chip,battery}_*`, the XPBlock XC5 photos `XPBlock/img/xc5_{housing,board,chip}_*` are own photos of the repository author (cropped, scaled down, metadata removed; free-standing objects with the background removed).
 
 The product photos `CaDA/img/cjv1010_receiver_*.png` and `CaDA/img/cjv8011_remote_*.png` are taken from the klemmshop.de product pages ([CJV1010](https://www.klemmshop.de/CaDA-CJV1010-Klemmbaustein-4-Kanal-Empfaenger-/-Akkubox-24-GHz), [CJV8011](https://www.klemmshop.de/CaDA-CJV8011-Klemmbaustein-4-Kanal-Fernsteuerung-24-GHz_2?lang=eng)), © CaDA / klemmshop.de, scaled down to 400 × 400 px (background removed and cropped).
+
+The chip photos `Chips/img/*_chip.jpg` except `xn297lbw_chip.jpg` are cut out of the own board photos listed above (rotated so that the marking is readable).
 
 The chip photo `Chips/img/xn297lbw_chip.jpg` is cut out of the [LCSC product photo](https://www.lcsc.com/product-detail/C20539416.html) of the Vollgo XN297LBW (C20539416), © LCSC, rotated so that the marking is horizontal and cropped.
 

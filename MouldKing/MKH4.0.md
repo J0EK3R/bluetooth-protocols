@@ -460,10 +460,10 @@ Own photos of the closed hub; part functions are interpretations unless stated o
 
 | Marking | Package | Probable function |
 |---|---|---|
-| `PAN2025D50X` / `2430DAa` | QFN | Panchip 2.4 GHz RF SoC/transceiver, same family as the `PAN2025B50X` on the [MK6.0](MK6.0.md#83-components). Interpretation, no datasheet checked |
-| `JL` logo, `BP2A835-28A2` | SOP-8 | interpretation: JieLi Bluetooth LE chip that provides the GATT connection described in this document (service `0xAE3A`); no datasheet found |
-| `SA8321` / `419` | 4 x SOP-8 | probable: H-bridge motor driver, one per port (same marking as on the [MK6.0](MK6.0.md#83-components), date code `419` instead of `327`) |
-| `W` logo, `CC1130T`, `11G0C 4A2` | SOP-14 (7 pins per side), back | same marking as on the receiver board of the [MK4.0](MK4.0.md#82-components) and the [MK6.0](MK6.0.md#83-components). Function unknown: MCU or charge/power management IC |
+| [`PAN2025D50X`](../Chips/PAN2025.md) / `2430DAa` | QFN | Panchip 2.4 GHz RF SoC/transceiver, same family as the `PAN2025B50X` on the [MK6.0](MK6.0.md#83-components). Interpretation, no datasheet checked |
+| `JL` logo, [`BP2A835-28A2`](../Chips/BP2A835.md) | SOP-8 | interpretation: JieLi Bluetooth LE chip that provides the GATT connection described in this document (service `0xAE3A`); no datasheet found |
+| [`SA8321`](../Chips/SA8321.md) / `419` | 4 x SOP-8 | probable: H-bridge motor driver, one per port (same marking as on the [MK6.0](MK6.0.md#83-components), date code `419` instead of `327`) |
+| `W` logo, [`CC1130T`](../Chips/CC1130T.md), `11G0C 4A2` | SOP-14 (7 pins per side), back | same marking as on the receiver board of the [MK4.0](MK4.0.md#82-components) and the [MK6.0](MK6.0.md#83-components). Function unknown: MCU or charge/power management IC |
 | `7333` | SOT-23, back | probable: 3.3 V LDO regulator |
 | `J3Y` | SOT-23, back | probable: NPN transistor |
 | `23AX` | SOT-23, back | unknown |

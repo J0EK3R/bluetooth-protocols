@@ -64,8 +64,8 @@ calculation), **likely** (marking scheme or circuit context), **unknown**.
 
 | Marking | Package | Identification | Confidence |
 |---|---|---|---|
-| JL logo, `AS21BP0A190-65E4` | 24-pin (QSOP24) | **JieLi AC6965E**, 4 Mbit flash, made 2021 (section 1.4) | likely (high) |
-| `SA8321` (4 ×), date `152` | SOP-8 | **Sytatek SA8321** single-channel H-bridge motor driver (section 1.5) | confirmed (part), pinout unknown |
+| JL logo, [`AS21BP0A190-65E4`](../Chips/AC6965E.md) | 24-pin (QSOP24) | **JieLi AC6965E**, 4 Mbit flash, made 2021 (section 1.4) | likely (high) |
+| [`SA8321`](../Chips/SA8321.md) (4 ×), date `152` | SOP-8 | **Sytatek SA8321** single-channel H-bridge motor driver (section 1.5) | confirmed (part), pinout unknown |
 | `SS24` (2 ×) | SMA | Schottky rectifier, 2 A / 40 V | confirmed (generic marking) |
 | `100` | inductor | 10 µH (3-digit code 10 × 10^0 µH) | confirmed (code convention) |
 | `7333` | SOT-23 | 3.3 V LDO of the HT7333 type (a bare `7333` fits a clone) | likely |

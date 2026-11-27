@@ -444,9 +444,9 @@ sticks A … D, buttons E … H.
 
 | Marking | Package | Identification | Confidence |
 |---|---|---|---|
-| `PAN7431U71A`, second line `7431BU12BB`, date code `2532…a` | QFN-32 | **Panchip PAN7431** radio SoC (section 8.4) | confirmed (marking), function inferred |
+| [`PAN7431U71A`](../Chips/PAN7431.md), second line `7431BU12BB`, date code `2532…a` | QFN-32 | **Panchip PAN7431** radio SoC (section 8.4) | confirmed (marking), function inferred |
 | 16.000 MHz | crystal (SMD) | clock of the SoC (marking `16.000 MHz`) | confirmed |
-| `SA8317E` (8 ×), date `344` | SOP-8 | **Sytatek SA8317E** single-channel H-bridge motor driver (section 8.5) | confirmed (part), specs unverified |
+| [`SA8317E`](../Chips/SA8317E.md) (8 ×), date `344` | SOP-8 | **Sytatek SA8317E** single-channel H-bridge motor driver (section 8.5) | confirmed (part), specs unverified |
 | `3400` | SOT-23(-6?) | probably an N-channel MOSFET (3400 is the usual marking of the AO3400 type); role (load switch / charger path) unknown | likely |
 | `3401` | SOT-23 | probably a P-channel MOSFET (3401 is the usual marking of the AO3401 type), probably reverse-polarity or load switch | likely |
 | `7333` | SOT-23 | 3.3 V LDO of the HT7333 type (a bare `7333` fits a clone) | likely |

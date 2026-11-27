@@ -472,9 +472,9 @@ The silkscreen suggests a 2-cell pack with a middle tap (as on the MK4.0): red =
 
 | Marking | Package | Probable function |
 |---|---|---|
-| `PAN2025B50X` / `2336BAb` | QFN | Panchip 2.4 GHz RF SoC/transceiver. Interpretation: XN297L-compatible, which would fit the XN297L frame in section 5; no datasheet checked |
-| `W` logo, `CC1130T`, `T1D0C293` | SOP-14 (7 pins per side on the photo) | same marking as the receiver board of the [MK4.0](MK4.0.md#82-components) (there `L1D0C281`, also SOP-14). Function unknown: MCU or charge/power management IC |
-| `SA8321` / `327` | 6 x SOP-8 | probable: H-bridge motor driver, one per output |
+| [`PAN2025B50X`](../Chips/PAN2025.md) / `2336BAb` | QFN | Panchip 2.4 GHz RF SoC/transceiver. Interpretation: XN297L-compatible, which would fit the XN297L frame in section 5; no datasheet checked |
+| `W` logo, [`CC1130T`](../Chips/CC1130T.md), `T1D0C293` | SOP-14 (7 pins per side on the photo) | same marking as the receiver board of the [MK4.0](MK4.0.md#82-components) (there `L1D0C281`, also SOP-14). Function unknown: MCU or charge/power management IC |
+| [`SA8321`](../Chips/SA8321.md) / `327` | 6 x SOP-8 | probable: H-bridge motor driver, one per output |
 | `7333` | SOT-23, next to the antenna | probable: 3.3 V LDO regulator (e.g. HT7333) |
 | `J3Y` | SOT-23 | probable: NPN transistor (S8050) |
 | `2300` | 2 x SOT-23, next to the push button | probable: N-channel MOSFET (e.g. SI2300) |
