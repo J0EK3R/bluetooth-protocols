@@ -3,9 +3,11 @@
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/PowerBox/PowerBoxMBattery.cs`, `PowerBoxBaseByte.cs`, `PowerBox.cs`, `PowerBoxDeviceManager.cs`, `Protocols/PowerBoxProtocol.cs`, `Protocols/CryptTools.cs`, the platform `PowerBoxPlatformService.cs` files, `UI/Controls/Devices/PowerBoxMBatteryChannelSelectorView.xaml` and `PowerBoxMBatteryDatagramTests.cs`.
 > Last updated: 2026-11-27
 
-<img src="img/powerboxmbattery_image.png" alt="PowerBox M Battery" height="120"> <img src="img/powerboxmbattery_render.png" alt="PowerBox M Battery (own 3D render)" height="120">
+<img src="img/powerboxmbattery_image.png" alt="PowerBox M Battery" height="120"> <img src="img/powerboxmbattery_render.png" alt="PowerBox M Battery (own 3D render)" height="120"> <img src="img/powerboxmbattery_render_iso.png" alt="PowerBox M Battery (own 3D render, 3/4 view)" height="120">
 
-*Images: left BrickController2 (`UI/Images/powerboxmbattery_image.png`, MIT License), right own 3D render (`img/powerboxmbattery_render.png`, parametric model, no vendor artwork).*
+*Images: first BrickController2 (`UI/Images/powerboxmbattery_image.png`, MIT License), then own 3D renders (`img/powerboxmbattery_render.png` top view, `img/powerboxmbattery_render_iso.png` standard 3/4 view; parametric model, no vendor artwork).*
+
+[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#powerboxmbattery)
 
 ## Overview
 

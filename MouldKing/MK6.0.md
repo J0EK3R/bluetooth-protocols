@@ -6,9 +6,11 @@
 
 *Not to be confused with the [MKH6.0](MKH6.0.md) hub (GATT connection, ASCII protocol).*
 
-<img src="img/mk6_image.png" alt="Mould King MK6.0 module" height="180"> <img src="img/mk6_render.png" alt="Mould King MK6.0 module (own 3D render)" height="180">
+<img src="img/mk6_image.png" alt="Mould King MK6.0 module" height="180"> <img src="img/mk6_render.png" alt="Mould King MK6.0 module (own 3D render)" height="180"> <img src="img/mk6_render_iso.png" alt="Mould King MK6.0 module (own 3D render, 3/4 view)" height="180">
 
-*Images: left BrickController2 (`UI/Images/mk6_image.png`, MIT License), right own 3D render (`img/mk6_render.png`, parametric model, no vendor artwork).*
+*Images: first BrickController2 (`UI/Images/mk6_image.png`, MIT License), then own 3D renders (`img/mk6_render.png` top view, `img/mk6_render_iso.png` standard 3/4 view; parametric model, no vendor artwork).*
+
+[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#mk6)
 
 ## Overview
 

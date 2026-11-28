@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!--
+  3D viewer for the device models of the bluetooth-protocols repository.
+
+  Single static page, no build step, no CDN: the model-viewer web component
+  (Apache-2.0) is vendored in vendor/. Mobile first (Android phone):
+  rotate with one finger, zoom with two fingers, AR through Scene Viewer.
+
+  Deep link: viewer/#mk4 opens the device "mk4"; the hash is updated when the
+  selection changes. Models live next to the protocol documents
+  (../<Vendor>/models/<id>.glb), units are metres (real size).
+
+  To add a device: add one entry to the DEVICES list in the script below
+  (see viewer/README.md).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3D viewer - Bluetooth protocols</title>
+  <!-- model-viewer web component, vendored (see vendor/README.md) -->
+  <script type="module" src="vendor/model-viewer.min.js"></script>
+  <style>
+    /* Full-height column layout: header, viewer (grows), info, footer. */
+    :root { color-scheme: light dark; --bg: #f3f4f6; --fg: #1f2933; --muted: #6b7280; --card: #ffffff; --accent: #0b6bcb; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #15181c; --fg: #e5e7eb; --muted: #9ca3af; --card: #1f2329; --accent: #6cb2ff; }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex; flex-direction: column;
+      font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--fg);
+    }
+    header { padding: 10px 12px 6px; }
+    h1 { font-size: 1.1rem; margin: 0 0 8px; }
+    /* Large touch targets for the selector and the toggle. */
+    .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    select { flex: 1 1 12rem; min-height: 44px; font-size: 1rem; padding: 0 8px; }
+    label.toggle { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+    label.toggle input { width: 20px; height: 20px; }
+    /* The viewer takes all remaining height. */
+    model-viewer { flex: 1 1 auto; min-height: 260px; width: 100%; background: transparent; --poster-color: transparent; }
+    /* AR button (slot "ar-button"), big and in the bottom right corner. */
+    #ar-button {
+      position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 0 16px;
+      border: 0; border-radius: 22px; background: var(--accent); color: #fff; font-size: 1rem;
+    }
+    #status {
+      position: absolute; left: 0; right: 0; top: 40%; text-align: center; color: var(--muted); padding: 0 16px;
+    }
+    #info { background: var(--card); padding: 10px 12px; }
+    #info h2 { font-size: 1.05rem; margin: 0 0 2px; }
+    #info p { margin: 2px 0; }
+    #dims { color: var(--muted); font-variant-numeric: tabular-nums; }
+    a { color: var(--accent); }
+    footer { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>3D viewer</h1>
+    <div class="controls">
+      <!-- Filled by the script, grouped by vendor with <optgroup>. -->
+      <select id="device" aria-label="Device"></select>
+      <label class="toggle"><input type="checkbox" id="rotate" checked> Auto-rotate</label>
+    </div>
+  </header>
+
+  <!--
+    camera-orbit "theta phi radius": theta = azimuth, phi = polar angle from the
+    vertical axis, i.e. 90deg - elevation. Our standard 3/4 view (azimuth -36deg,
+    elevation 42deg) therefore becomes "-36deg 48deg auto".
+    touch-action pan-y lets the page scroll vertically when swiping outside
+    the model while one finger still rotates it.
+    ar-scale fixed = the model is shown in real size in AR.
+  -->
+  <model-viewer id="mv"
+      alt="3D model of the selected device"
+      camera-controls touch-action="pan-y"
+      auto-rotate auto-rotate-delay="1500"
+      shadow-intensity="1" shadow-softness="0.8"
+      environment-image="neutral" exposure="1"
+      camera-orbit="-36deg 48deg auto" interaction-prompt="none"
+      ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed">
+    <button slot="ar-button" id="ar-button">View in AR</button>
+    <div id="status" slot="progress-bar">Loading model ...</div>
+  </model-viewer>
+
+  <section id="info">
+    <h2 id="name"></h2>
+    <p id="dims">Size: ...</p>
+    <p><a id="doc" href="#">Protocol document</a></p>
+  </section>
+
+  <footer>
+    Own 3D models (parametric, no vendor artwork).
+    Viewer: <a href="https://github.com/google/model-viewer">model-viewer</a> (Apache-2.0).
+    <a href="https://github.com/J0EK3R/bluetooth-protocols">Repository</a>
+  </footer>
+
+  <script>
+    'use strict';
+
+    /**
+     * Device list. id = GLB file name without extension, dir = vendor folder
+     * (holds models/<id>.glb and the protocol document), doc = document name,
+     * orbit (optional) = start camera orbit, default STD_ORBIT.
+     */
+    /** Default start view; devices modelled in another orientation set their own orbit. */
+    const STD_ORBIT = '-36deg 48deg auto';
+
+    const VENDORS = [
+      { name: 'Mould King', dir: 'MouldKing', devices: [
+        { id: 'mk3', label: 'MK3.0', doc: 'MK3.0.md', orbit: '-126deg 48deg auto' },
+        { id: 'mk3_8', label: 'MK3.8', doc: 'MK3.8.md', orbit: '-126deg 48deg auto' },
+        { id: 'mk4', label: 'MK4.0', doc: 'MK4.0.md' },
+        { id: 'mkh4', label: 'MKH4.0', doc: 'MKH4.0.md', orbit: '144deg 48deg auto' },
+        { id: 'mk_diy', label: 'MK DIY', doc: 'MK-DIY.md' },
+        { id: 'mk5', label: 'MK5.0', doc: 'MK5.0.md' },
+        { id: 'mk6', label: 'MK6.0', doc: 'MK6.0.md', orbit: '54deg 48deg auto' },
+      ] },
+      { name: 'JIESTAR', dir: 'JieStar', devices: [
+        { id: 'jiestarscm4', label: 'SCM4', doc: 'SCM4.md', orbit: '54deg 48deg auto' },
+        { id: 'jiestarscm8', label: 'SCM8', doc: 'SCM8.md', orbit: '54deg 48deg auto' },
+      ] },
+      { name: 'PowerBox', dir: 'PowerBox', devices: [
+        { id: 'powerboxaseries', label: 'A Series', doc: 'A-Series.md' },
+        { id: 'powerboxmbattery', label: 'M Battery', doc: 'M-Battery.md' },
+      ] },
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const viewer = $('mv');
+    const select = $('device');
+
+    /** Flat lookup id -> {vendor, device}. */
+    const byId = new Map();
+    for (const v of VENDORS) for (const d of v.devices) byId.set(d.id, { vendor: v, device: d });
+
+    /** Fills the selector with one <optgroup> per vendor. */
+    function buildSelector() {
+      for (const v of VENDORS) {
+        const group = document.createElement('optgroup');
+        group.label = v.name;
+        for (const d of v.devices) {
+          const opt = document.createElement('option');
+          opt.value = d.id;
+          opt.textContent = d.label;
+          group.appendChild(opt);
+        }
+        select.appendChild(group);
+      }
+    }
+
+    /** Device id from the URL hash (e.g. "#mk4"), or the first device if unknown. */
+    function idFromHash() {
+      const id = decodeURIComponent(location.hash.replace(/^#/, ''));
+      return byId.has(id) ? id : VENDORS[0].devices[0].id;
+    }
+
+    /** Loads the model of the given device and updates the info block. */
+    function show(id) {
+      const { vendor, device } = byId.get(id);
+      select.value = id;
+      $('name').textContent = vendor.name + ' ' + device.label;
+      $('dims').textContent = 'Size: loading ...';
+      $('status').textContent = 'Loading model ...';
+      $('status').hidden = false;
+      $('doc').href = '../' + vendor.dir + '/' + device.doc;
+      $('doc').textContent = 'Protocol document (' + device.doc + ')';
+      document.title = vendor.name + ' ' + device.label + ' - 3D viewer';
+      viewer.alt = '3D model of ' + vendor.name + ' ' + device.label;
+      viewer.src = '../' + vendor.dir + '/models/' + id + '.glb';
+    }
+
+    /** Shows the real size (from the glTF bounding box, metres -> mm): width x depth x height. */
+    function showDimensions() {
+      const d = viewer.getDimensions();
+      const mm = (m) => (m * 1000).toFixed(1);
+      $('dims').textContent = 'Size: ' + mm(d.x) + ' x ' + mm(d.z) + ' x ' + mm(d.y) + ' mm (W x D x H)';
+    }
+
+    // The user picked a device: update the hash (which triggers show()).
+    select.addEventListener('change', () => { location.hash = select.value; });
+    window.addEventListener('hashchange', () => show(idFromHash()));
+
+    viewer.addEventListener('load', () => {
+      $('status').hidden = true;
+      showDimensions();
+      viewer.resetTurntableRotation && viewer.resetTurntableRotation();
+      viewer.cameraOrbit = byId.get(select.value).device.orbit || STD_ORBIT; // start view matching the standard render
+      viewer.jumpCameraToGoal && viewer.jumpCameraToGoal();
+    });
+    viewer.addEventListener('error', () => {
+      $('status').hidden = false;
+      $('status').textContent = 'Model not available yet.';
+      $('dims').textContent = 'Size: -';
+    });
+
+    // Auto-rotate toggle.
+    $('rotate').addEventListener('change', (e) => { viewer.autoRotate = e.target.checked; });
+
+    buildSelector();
+    show(idFromHash());
+  </script>
+</body>
+</html>

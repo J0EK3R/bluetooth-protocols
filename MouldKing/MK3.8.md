@@ -3,9 +3,11 @@
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/MouldKing/MK3_8.cs`, `MKBaseNibble.cs`, `MouldKing.cs`, `Protocols/MKProtocol.cs`, `Protocols/CryptTools.cs`, `UI/Controls/Devices/MK3_8ChannelSelectorView.xaml` and `MouldKingMK3_8DatagramTests.cs`.
 > Last updated: 2026-11-15
 
-<img src="img/mk3_8_image.png" alt="Mould King MK3.8 module" height="180"> <img src="img/mk3_8_render.png" alt="Mould King MK3.8 module (own 3D render)" height="180">
+<img src="img/mk3_8_image.png" alt="Mould King MK3.8 module" height="180"> <img src="img/mk3_8_render.png" alt="Mould King MK3.8 module (own 3D render)" height="180"> <img src="img/mk3_8_render_iso.png" alt="Mould King MK3.8 module (own 3D render, 3/4 view)" height="180">
 
-*Images: left BrickController2 (`UI/Images/mk3_8_image.png`, MIT License), right own 3D render (`img/mk3_8_render.png`, parametric model, no vendor artwork).*
+*Images: first BrickController2 (`UI/Images/mk3_8_image.png`, MIT License), then own 3D renders (`img/mk3_8_render.png` top view, `img/mk3_8_render_iso.png` standard 3/4 view; parametric model, no vendor artwork).*
+
+[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#mk3_8)
 
 ## Overview
 

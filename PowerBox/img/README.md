@@ -14,12 +14,14 @@ Taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`Bric
 
 ## Device renders (PNG)
 
-Own 3D renders (parametric Blender models built from photos and LEGO grid dimensions, no vendor artwork), same pixel sizes as the BrickController2 device images, shown next to them.
+Own 3D renders (parametric Blender models built from photos and LEGO grid dimensions, no vendor artwork), `*_render.png`: top view with the same pixel size as the BrickController2 image; `*_render_iso.png`: standard 3/4 view, same camera and scale (8 px/mm) for all devices. 3D models: [../models/](../models/README.md).
 
 | File | Used in |
 |---|---|
 | `powerboxaseries_render.png` | [A-Series.md](../A-Series.md) |
+| `powerboxaseries_render_iso.png` | [A-Series.md](../A-Series.md) |
 | `powerboxmbattery_render.png` | [M-Battery.md](../M-Battery.md) |
+| `powerboxmbattery_render_iso.png` | [M-Battery.md](../M-Battery.md) |
 
 ## Frame diagrams (SVG)
 

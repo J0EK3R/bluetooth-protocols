@@ -17,15 +17,24 @@ Taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`Bric
 
 ## Device renders (PNG)
 
-Own 3D renders (parametric Blender models built from photos and LEGO grid dimensions, no vendor artwork), same pixel sizes as the BrickController2 device images, shown next to them.
+Own 3D renders (parametric Blender models built from photos and LEGO grid dimensions, no vendor artwork), `*_render.png`: top view with the same pixel size as the BrickController2 image; `*_render_iso.png`: standard 3/4 view, same camera and scale (8 px/mm) for all devices. 3D models: [../models/](../models/README.md).
 
 | File | Used in |
 |---|---|
 | `mk3_render.png` | [MK3.0.md](../MK3.0.md) |
+| `mk3_render_iso.png` | [MK3.0.md](../MK3.0.md) |
 | `mk3_8_render.png` | [MK3.8.md](../MK3.8.md) |
+| `mk3_8_render_iso.png` | [MK3.8.md](../MK3.8.md) |
 | `mk4_render.png` | [MK4.0.md](../MK4.0.md) |
+| `mk4_render_iso.png` | [MK4.0.md](../MK4.0.md) |
 | `mk5_render.png` | [MK5.0.md](../MK5.0.md) |
+| `mk5_render_iso.png` | [MK5.0.md](../MK5.0.md) |
 | `mk6_render.png` | [MK6.0.md](../MK6.0.md) |
+| `mk6_render_iso.png` | [MK6.0.md](../MK6.0.md) |
+| `mkh4_render.png` | [MKH4.0.md](../MKH4.0.md) |
+| `mkh4_render_iso.png` | [MKH4.0.md](../MKH4.0.md) |
+| `mk_diy_render.png` | [MK-DIY.md](../MK-DIY.md) |
+| `mk_diy_render_iso.png` | [MK-DIY.md](../MK-DIY.md) |
 
 ## Photos of the MKH4.0 (housing, board, battery)
 

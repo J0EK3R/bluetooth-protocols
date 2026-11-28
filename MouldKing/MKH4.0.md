@@ -7,6 +7,12 @@
 
 *Image: own photo (background removed). The BrickController2 image `UI/Images/mkh4_image.png` is identical to the MK4.0 image, so it is not used here.*
 
+<img src="img/mkh4_render.png" alt="Mould King MKH4.0 hub (own 3D render, top view)" height="140"> <img src="img/mkh4_render_iso.png" alt="Mould King MKH4.0 hub (own 3D render, 3/4 view)" height="140">
+
+*Own 3D renders (`img/mkh4_render.png` top view, `img/mkh4_render_iso.png` standard 3/4 view; parametric model, no vendor artwork).*
+
+[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#mkh4)
+
 ## Overview
 
 | Property | Value |

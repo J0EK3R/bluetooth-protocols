@@ -10,6 +10,12 @@
 
 *Own photos (cropped, background removed); see "Image credits" in the [main README](../README.md#image-credits).*
 
+<img src="img/mk_diy_render.png" alt="Mould King DIY module (own 3D render, top view)" height="140"> <img src="img/mk_diy_render_iso.png" alt="Mould King DIY module (own 3D render, 3/4 view)" height="140">
+
+*Own 3D renders (`img/mk_diy_render.png` top view, `img/mk_diy_render_iso.png` standard 3/4 view; parametric model, no vendor artwork).*
+
+[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#mk_diy)
+
 ## Overview
 
 | Property | Value |

@@ -3,9 +3,11 @@
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/JieStar/JieStarSCM4.cs`, `JieStarBase.cs`, `JieStar.cs`, `JieStarDeviceManager.cs`, `Protocols/JieStarProtocol.cs`, `Protocols/CryptTools.cs`, the platform `JieStarPlatformService.cs` files, `UI/Controls/Devices/JieStarSCM4ChannelSelectorView.xaml` and `JieStarSCM4DatagramTests.cs`.
 > Last updated: 2026-11-15
 
-<img src="img/jiestarscm4_image.png" alt="JIESTAR SCM4 module" height="180"> <img src="img/jiestarscm4_render.png" alt="JIESTAR SCM4 module (own 3D render)" height="180">
+<img src="img/jiestarscm4_image.png" alt="JIESTAR SCM4 module" height="180"> <img src="img/jiestarscm4_render.png" alt="JIESTAR SCM4 module (own 3D render)" height="180"> <img src="img/jiestarscm4_render_iso.png" alt="JIESTAR SCM4 module (own 3D render, 3/4 view)" height="180">
 
-*Images: left BrickController2 (`UI/Images/jiestarscm4_image.png`, MIT License), right own 3D render (`img/jiestarscm4_render.png`, parametric model, no vendor artwork).*
+*Images: first BrickController2 (`UI/Images/jiestarscm4_image.png`, MIT License), then own 3D renders (`img/jiestarscm4_render.png` top view, `img/jiestarscm4_render_iso.png` standard 3/4 view; parametric model, no vendor artwork).*
+
+[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#jiestarscm4)
 
 ## Overview
 
