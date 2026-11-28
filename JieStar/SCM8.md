@@ -3,9 +3,9 @@
 > Source: own photos of the receiver and board (section 8); [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/JieStar/JieStarSCM8.cs`, `JieStarBase.cs`, `JieStar.cs`, `JieStarDeviceManager.cs`, `Protocols/JieStarProtocol.cs`, `Protocols/CryptTools.cs`, the platform `JieStarPlatformService.cs` files, `UI/Controls/Devices/JieStarSCM8ChannelSelectorView.xaml` and `JieStarSCM8DatagramTests.cs`.
 > Last updated: 2026-11-17
 
-<img src="img/jiestarscm8_image.png" alt="JIESTAR SCM8 module" height="180">
+<img src="img/jiestarscm8_image.png" alt="JIESTAR SCM8 module" height="180"> <img src="img/jiestarscm8_render.png" alt="JIESTAR SCM8 module (own 3D render)" height="180">
 
-*Image: own 3D render (parametric model, no vendor artwork).*
+*Images: left BrickController2 (`UI/Images/jiestarscm8_image.png`, MIT License), right own 3D render (`img/jiestarscm8_render.png`, parametric model, no vendor artwork).*
 
 ## Overview
 

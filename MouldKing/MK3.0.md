@@ -3,9 +3,9 @@
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/MouldKing/MK3.cs`, `MKBaseByte.cs`, `MouldKing.cs`, `Protocols/MKProtocol.cs`, `Protocols/CryptTools.cs`, `UI/Controls/Devices/MK3ChannelSelectorView.xaml` and `MouldKingMK3DatagramTests.cs`.
 > Last updated: 2026-11-15
 
-<img src="img/mk3_image.png" alt="Mould King MK3.0 module" height="180">
+<img src="img/mk3_image.png" alt="Mould King MK3.0 module" height="180"> <img src="img/mk3_render.png" alt="Mould King MK3.0 module (own 3D render)" height="180">
 
-*Image: own 3D render (parametric model, no vendor artwork).*
+*Images: left BrickController2 (`UI/Images/mk3_image.png`, MIT License), right own 3D render (`img/mk3_render.png`, parametric model, no vendor artwork).*
 
 ## Overview
 

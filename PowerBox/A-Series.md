@@ -3,9 +3,9 @@
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/PowerBox/PowerBoxASeries.cs`, `PowerBoxBaseNibble.cs`, `PowerBox.cs`, `PowerBoxDeviceManager.cs`, `Protocols/PowerBoxProtocol.cs`, `Protocols/CryptTools.cs`, the platform `PowerBoxPlatformService.cs` files, `UI/Controls/Devices/PowerBoxASeriesChannelSelectorView.xaml` and `PowerBoxASeriesDatagramTests.cs`.
 > Last updated: 2026-11-27
 
-<img src="img/powerboxaseries_image.png" alt="PowerBox A Series module" height="160">
+<img src="img/powerboxaseries_image.png" alt="PowerBox A Series module" height="160"> <img src="img/powerboxaseries_render.png" alt="PowerBox A Series module (own 3D render)" height="160">
 
-*Image: own 3D render (parametric model, no vendor artwork).*
+*Images: left BrickController2 (`UI/Images/powerboxaseries_image.png`, MIT License), right own 3D render (`img/powerboxaseries_render.png`, parametric model, no vendor artwork).*
 
 ## Overview
 

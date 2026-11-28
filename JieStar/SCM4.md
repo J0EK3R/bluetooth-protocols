@@ -3,9 +3,9 @@
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/JieStar/JieStarSCM4.cs`, `JieStarBase.cs`, `JieStar.cs`, `JieStarDeviceManager.cs`, `Protocols/JieStarProtocol.cs`, `Protocols/CryptTools.cs`, the platform `JieStarPlatformService.cs` files, `UI/Controls/Devices/JieStarSCM4ChannelSelectorView.xaml` and `JieStarSCM4DatagramTests.cs`.
 > Last updated: 2026-11-15
 
-<img src="img/jiestarscm4_image.png" alt="JIESTAR SCM4 module" height="180">
+<img src="img/jiestarscm4_image.png" alt="JIESTAR SCM4 module" height="180"> <img src="img/jiestarscm4_render.png" alt="JIESTAR SCM4 module (own 3D render)" height="180">
 
-*Image: own 3D render (parametric model, no vendor artwork).*
+*Images: left BrickController2 (`UI/Images/jiestarscm4_image.png`, MIT License), right own 3D render (`img/jiestarscm4_render.png`, parametric model, no vendor artwork).*
 
 ## Overview
 

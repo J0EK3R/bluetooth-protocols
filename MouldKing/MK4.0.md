@@ -4,9 +4,9 @@
 > Last updated: 2026-11-27
 > AppId behaviour (sections 1, 4, 9): own test with two phones (2026-11-15) and [discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6) by pink0D.
 
-<img src="img/mk4_image.png" alt="Mould King MK4.0 module" height="180">
+<img src="img/mk4_image.png" alt="Mould King MK4.0 module" height="180"> <img src="img/mk4_render.png" alt="Mould King MK4.0 module (own 3D render)" height="180">
 
-*Image: own 3D render (parametric model, no vendor artwork).*
+*Images: left BrickController2 (`UI/Images/mk4_image.png`, MIT License), right own 3D render (`img/mk4_render.png`, parametric model, no vendor artwork).*
 
 ## Overview
 

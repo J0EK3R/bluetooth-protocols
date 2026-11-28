@@ -3,9 +3,9 @@
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/PowerBox/PowerBoxMBattery.cs`, `PowerBoxBaseByte.cs`, `PowerBox.cs`, `PowerBoxDeviceManager.cs`, `Protocols/PowerBoxProtocol.cs`, `Protocols/CryptTools.cs`, the platform `PowerBoxPlatformService.cs` files, `UI/Controls/Devices/PowerBoxMBatteryChannelSelectorView.xaml` and `PowerBoxMBatteryDatagramTests.cs`.
 > Last updated: 2026-11-27
 
-<img src="img/powerboxmbattery_image.png" alt="PowerBox M Battery" height="120">
+<img src="img/powerboxmbattery_image.png" alt="PowerBox M Battery" height="120"> <img src="img/powerboxmbattery_render.png" alt="PowerBox M Battery (own 3D render)" height="120">
 
-*Image: own 3D render (parametric model, no vendor artwork).*
+*Images: left BrickController2 (`UI/Images/powerboxmbattery_image.png`, MIT License), right own 3D render (`img/powerboxmbattery_render.png`, parametric model, no vendor artwork).*
 
 ## Overview
 

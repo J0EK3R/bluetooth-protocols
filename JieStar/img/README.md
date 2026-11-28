@@ -5,12 +5,21 @@ Images used by the documents in [../](../README.md). Credits: see "Image credits
 
 ## Device images (PNG)
 
-Own 3D renders (parametric Blender models built from photos and LEGO grid dimensions, no vendor artwork), same file names and pixel sizes as the BrickController2 device images.
+Taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`BrickController2/UI/Images`, MIT License).
 
 | File | Used in |
 |---|---|
 | `jiestarscm4_image.png` | [SCM4.md](../SCM4.md) |
 | `jiestarscm8_image.png` | [SCM8.md](../SCM8.md) |
+
+## Device renders (PNG)
+
+Own 3D renders (parametric Blender models built from photos and LEGO grid dimensions, no vendor artwork), same pixel sizes as the BrickController2 device images, shown next to them.
+
+| File | Used in |
+|---|---|
+| `jiestarscm4_render.png` | [SCM4.md](../SCM4.md) |
+| `jiestarscm8_render.png` | [SCM8.md](../SCM8.md) |
 
 ## Frame diagrams (SVG)
 

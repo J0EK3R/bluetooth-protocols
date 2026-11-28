@@ -5,7 +5,7 @@ Images used by the documents in [../](../README.md). Credits: see "Image credits
 
 ## Device images (PNG)
 
-Own 3D renders (parametric Blender models built from photos and LEGO grid dimensions, no vendor artwork), same file names and pixel sizes as the BrickController2 device images.
+Taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`BrickController2/UI/Images`, MIT License).
 
 | File | Used in |
 |---|---|
@@ -14,6 +14,18 @@ Own 3D renders (parametric Blender models built from photos and LEGO grid dimens
 | `mk4_image.png` | [MK4.0.md](../MK4.0.md) |
 | `mk5_image.png` | [MK5.0.md](../MK5.0.md) |
 | `mk6_image.png` | [MK6.0.md](../MK6.0.md) |
+
+## Device renders (PNG)
+
+Own 3D renders (parametric Blender models built from photos and LEGO grid dimensions, no vendor artwork), same pixel sizes as the BrickController2 device images, shown next to them.
+
+| File | Used in |
+|---|---|
+| `mk3_render.png` | [MK3.0.md](../MK3.0.md) |
+| `mk3_8_render.png` | [MK3.8.md](../MK3.8.md) |
+| `mk4_render.png` | [MK4.0.md](../MK4.0.md) |
+| `mk5_render.png` | [MK5.0.md](../MK5.0.md) |
+| `mk6_render.png` | [MK6.0.md](../MK6.0.md) |
 
 ## Photos of the MKH4.0 (housing, board, battery)
 

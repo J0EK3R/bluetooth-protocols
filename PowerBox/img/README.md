@@ -5,12 +5,21 @@ Images used by the documents in [../](../README.md). Credits: see "Image credits
 
 ## Device images (PNG)
 
-Own 3D renders (parametric Blender models built from photos and LEGO grid dimensions, no vendor artwork), same file names and pixel sizes as the BrickController2 device images.
+Taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`BrickController2/UI/Images`, MIT License).
 
 | File | Used in |
 |---|---|
 | `powerboxaseries_image.png` | [A-Series.md](../A-Series.md) |
 | `powerboxmbattery_image.png` | [M-Battery.md](../M-Battery.md) |
+
+## Device renders (PNG)
+
+Own 3D renders (parametric Blender models built from photos and LEGO grid dimensions, no vendor artwork), same pixel sizes as the BrickController2 device images, shown next to them.
+
+| File | Used in |
+|---|---|
+| `powerboxaseries_render.png` | [A-Series.md](../A-Series.md) |
+| `powerboxmbattery_render.png` | [M-Battery.md](../M-Battery.md) |
 
 ## Frame diagrams (SVG)
 
