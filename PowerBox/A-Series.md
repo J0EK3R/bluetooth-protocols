@@ -5,7 +5,7 @@
 
 <img src="img/powerboxaseries_image.png" alt="PowerBox A Series module" height="160">
 
-*Image: BrickController2 (`UI/Images/powerboxaseries_image.png`, MIT License).*
+*Image: own 3D render (parametric model, no vendor artwork).*
 
 ## Overview
 

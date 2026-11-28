@@ -5,7 +5,7 @@
 
 <img src="img/powerboxmbattery_image.png" alt="PowerBox M Battery" height="120">
 
-*Image: BrickController2 (`UI/Images/powerboxmbattery_image.png`, MIT License).*
+*Image: own 3D render (parametric model, no vendor artwork).*
 
 ## Overview
 

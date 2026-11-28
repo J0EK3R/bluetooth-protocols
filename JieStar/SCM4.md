@@ -5,7 +5,7 @@
 
 <img src="img/jiestarscm4_image.png" alt="JIESTAR SCM4 module" height="180">
 
-*Image: BrickController2 (`UI/Images/jiestarscm4_image.png`, MIT License).*
+*Image: own 3D render (parametric model, no vendor artwork).*
 
 ## Overview
 

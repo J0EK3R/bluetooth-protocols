@@ -5,7 +5,7 @@ Images used by the documents in [../](../README.md). Credits: see "Image credits
 
 ## Device images (PNG)
 
-Taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`BrickController2/UI/Images`, MIT License).
+Own 3D renders (parametric Blender models built from photos and LEGO grid dimensions, no vendor artwork), same file names and pixel sizes as the BrickController2 device images.
 
 | File | Used in |
 |---|---|

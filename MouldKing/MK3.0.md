@@ -5,7 +5,7 @@
 
 <img src="img/mk3_image.png" alt="Mould King MK3.0 module" height="180">
 
-*Image: BrickController2 (`UI/Images/mk3_image.png`, MIT License).*
+*Image: own 3D render (parametric model, no vendor artwork).*
 
 ## Overview
 
