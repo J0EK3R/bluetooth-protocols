@@ -46,14 +46,7 @@ and are approximate.
 
 Port assignment of `A` … `D` to the wheels (front/rear, left/right) and the motor direction per port have not been determined yet.
 
-## 3. Remote control (open)
+## 3. Remote control
 
-The chassis comes with its own remote control. Planned measurements:
-
-1. Identify the radio type: check with the [nRF Sniffer for Bluetooth LE](../Tools/nrf-sniffer-ble/README.md) whether the
-   remote or the chassis sends BLE advertising; otherwise search the 2.4 GHz band with the
-   [XN297L sniffer](../Tools/xn297l-sniffer/README.md).
-2. Record binding / power-on of the remote and the chassis.
-3. Record each control element on its own (sticks, buttons) to map telegram bytes to functions and to ports `A` … `D`.
-
-Results will be added here (or in a separate `Mecanum-Remote.md`), following the [reverse engineering guide](../Tools/Reverse-Engineering-Guide.md).
+The chassis comes with its own 2.4 GHz handset (board `JF-LK03T-2.4G`, 2 x AAA, two cross pads for ports `A` … `D`).
+Hardware and the plan for the captures: [Mecanum-Remote.md](Mecanum-Remote.md).

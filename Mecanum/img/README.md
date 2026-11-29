@@ -5,7 +5,7 @@ Images used by the documents in [../](../README.md). Credits: see "Image credits
 
 ## Photos
 
-Own photos of the Mecanum chassis (closed housing). Cropped JPEGs, scaled down and stripped of metadata.
+Own photos of the Mecanum chassis (closed housing) and of its remote control (closed and opened). Cropped JPEGs, scaled down and stripped of metadata.
 
 | File | Content | Used in |
 |---|---|---|
@@ -14,3 +14,11 @@ Own photos of the Mecanum chassis (closed housing). Cropped JPEGs, scaled down a
 | `mecanum_housing_bottom.jpg` | bottom with port marks `A` … `D`, ON/OFF switch, CE / WEEE marks | [Mecanum.md](../Mecanum.md) |
 | `mecanum_housing_end.jpg` | end face with cross-shaped Technic block | [Mecanum.md](../Mecanum.md) |
 | `mecanum_housing_end2.jpg` | end face, second photo | [Mecanum.md](../Mecanum.md) |
+| `mecanum_remote_front.jpg` | remote control, front (two cross pads, two square buttons, ON/OFF) | [Mecanum-Remote.md](../Mecanum-Remote.md), [README](../README.md), [main README](../../README.md) |
+| `mecanum_remote_back.jpg` | remote control, back | [Mecanum-Remote.md](../Mecanum-Remote.md) |
+| `mecanum_remote_battery.jpg` | remote control, battery compartment (2 x AAA) | [Mecanum-Remote.md](../Mecanum-Remote.md) |
+| `mecanum_remote_side.jpg` | remote control, long side 1 | [Mecanum-Remote.md](../Mecanum-Remote.md) |
+| `mecanum_remote_side2.jpg` | remote control, long side 2 | [Mecanum-Remote.md](../Mecanum-Remote.md) |
+| `mecanum_remote_shell_inside.jpg` | remote control, inside of the front shell with the button caps | [Mecanum-Remote.md](../Mecanum-Remote.md) |
+| `mecanum_remote_board_front.jpg` | remote board `JF-LK03T-2.4G`, component side | [Mecanum-Remote.md](../Mecanum-Remote.md) |
+| `mecanum_remote_chip.jpg` | close-up: SOP-16 IC, 24 MHz crystal, `C1` … `C4`, LED, antenna feed | [Mecanum-Remote.md](../Mecanum-Remote.md) |
