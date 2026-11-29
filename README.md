@@ -82,8 +82,8 @@ Radio protocol not known yet; so far the hardware of the Mecanum chassis and its
 
 | Image | Document | Device | Channels | Notes |
 |---|---|---|---|---|
-| <img src="Mecanum/img/mecanum_housing_top.jpg" alt="" height="48"> | [Mecanum/Mecanum.md](Mecanum/Mecanum.md) | Mecanum chassis (4 built-in motors for mecanum wheels, own remote control) | 4 motor outputs `A` … `D` | hardware only: main board `JF-LK03R-2.4G` (unmarked SOP-16 radio chip, 24 MHz crystal, 2 x `SA8302` motor drivers, `TC4056A` charger), 4 motors, Li-ion cell; radio protocol still open |
-| <img src="Mecanum/img/mecanum_remote_front.jpg" alt="" height="48"> | [Mecanum/Mecanum-Remote.md](Mecanum/Mecanum-Remote.md) | Mecanum original 2.4 GHz remote control (board `JF-LK03T-2.4G`) | 2 cross pads (`A`/`B`, `C`/`D`) + 2 buttons | hardware only: unmarked SOP-16, 24 MHz crystal, PCB antenna; [capture plan](Mecanum/Mecanum-Capture-Plan.md) |
+| <img src="Mecanum/img/mecanum_housing_top.png" alt="" height="48"> | [Mecanum/Mecanum.md](Mecanum/Mecanum.md) | Mecanum chassis (4 built-in motors for mecanum wheels, own remote control) | 4 motor outputs `A` … `D` | hardware only: main board `JF-LK03R-2.4G` (unmarked SOP-16 radio chip, 24 MHz crystal, 2 x `SA8302` motor drivers, `TC4056A` charger), 4 motors, Li-ion cell; radio protocol still open |
+| <img src="Mecanum/img/mecanum_remote_front.png" alt="" height="48"> | [Mecanum/Mecanum-Remote.md](Mecanum/Mecanum-Remote.md) | Mecanum original 2.4 GHz remote control (board `JF-LK03T-2.4G`) | 2 cross pads (`A`/`B`, `C`/`D`) + 2 buttons | hardware only: unmarked SOP-16, 24 MHz crystal, PCB antenna; [capture plan](Mecanum/Mecanum-Capture-Plan.md) |
 
 ### CaDA
 
@@ -142,7 +142,8 @@ Radio chips the protocols build on, and the other ICs found on the device boards
 │   ├── CJV1010.md
 │   ├── CJV8011.md
 │   ├── CJV8011-Capture-Plan.md
-│   └── img/
+│   ├── img/
+│   └── models/          # own 3D models (glTF binary) for the 3D viewer
 ├── Chips/
 │   └── XN297L.md
 ├── JieStar/
@@ -150,22 +151,28 @@ Radio chips the protocols build on, and the other ICs found on the device boards
 │   ├── SCM8.md
 │   ├── SCM8-Remote.md
 │   ├── SCM8-Capture-Plan.md
-│   └── img/
+│   ├── img/
+│   └── models/          # own 3D models (glTF binary) for the 3D viewer
 ├── LEGO/
 │   ├── TechnicHub.md
-│   └── img/
+│   ├── img/
+│   └── models/          # own 3D models (glTF binary) for the 3D viewer
 ├── PowerBox/
 │   ├── A-Series.md
 │   ├── M-Battery.md
-│   └── img/
+│   ├── img/
+│   └── models/          # own 3D models (glTF binary) for the 3D viewer
 ├── XPBlock/
 │   ├── XC5.md
-│   └── img/
+│   ├── img/
+│   └── models/          # own 3D models (glTF binary) for the 3D viewer
 ├── Mecanum/
 │   ├── Mecanum.md
 │   ├── Mecanum-Remote.md
 │   ├── Mecanum-Capture-Plan.md
-│   └── img/
+│   ├── img/
+│   └── models/          # own 3D models (glTF binary) for the 3D viewer
+├── viewer/              # interactive 3D viewer (GitHub Pages) of the models in */models/
 ├── Tools/
 │   ├── nRF52840-MDK-USB-Dongle.md   # the USB stick both tools run on
 │   ├── Reverse-Engineering-Guide.md # how to decode a new device together with an AI
@@ -184,6 +191,7 @@ Radio chips the protocols build on, and the other ICs found on the device boards
     ├── MKH4.0.md
     ├── MKH6.0.md
     ├── MK-DIY.md
+    ├── models/         # own 3D models (glTF binary) for the 3D viewer
     └── img/            # device images (PNG), board photos (JPEG) and SVG comparison tables (BLE packet vs. XN297L frame)
 ```
 
@@ -197,13 +205,13 @@ Radio chips the protocols build on, and the other ICs found on the device boards
 
 ## Image credits
 
-The device images in `*/img/*_image.png` (Mould King, JIESTAR, PowerBox, CaDA) are taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`BrickController2/UI/Images`), © István Murvai, Vít Německý and Contributors, MIT License. The device renders `*/img/*_render.png` / `*_render_iso.png` and the 3D models `*/models/*.glb` (Mould King, JIESTAR, PowerBox, LEGO, XPBlock) are own parametric models and renders (no vendor artwork); interactive [3D viewer](https://j0ek3r.github.io/bluetooth-protocols/viewer/).
+The device images in `*/img/*_image.png` (Mould King, JIESTAR, PowerBox, CaDA) are taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`BrickController2/UI/Images`), © István Murvai, Vít Německý and Contributors, MIT License. The device renders `*/img/*_render.png` / `*_render_iso.png` and the 3D models `*/models/*.glb` (Mould King, JIESTAR, PowerBox, LEGO, XPBlock, Mecanum) are own parametric models and renders (no vendor artwork); interactive [3D viewer](https://j0ek3r.github.io/bluetooth-protocols/viewer/).
 
 The set images in `MouldKing/img/mkh4_set_*.png` are product photos from the Mould King online store ([mouldkingcorp.com](https://mouldkingcorp.com)), © Mould King, scaled down to 240 × 240 px. The image of 17025 is taken from the Mould King MK+ app.
 
 The image `MouldKing/img/mk4_remote_front.png` is cut out of a product photo on the [amazon.de product page](https://www.amazon.de/Mould-King-wiederaufladbarer-Fernbedienung-programmierbar/dp/B09KY8LL3Y) (MK4.0 handset with receiver), © Mould King / seller, background removed and scaled down.
 
-The board photos `MouldKing/img/mk4_board_*.jpg` and `MouldKing/img/mk4_chip_*.jpg`, the housing photos `MouldKing/img/mk4_housing_*`, the MK6.0 housing photos `MouldKing/img/mk6_housing_*`, the MK6.0 board photos `MouldKing/img/mk6_board_*.png` and `MouldKing/img/mk6_chip_*.jpg`, the Mould King DIY module photos `MouldKing/img/mkdiy_*`, the MKH4.0 housing, board and battery photos `MouldKing/img/mkh4_{housing,board,chip}_*` and `MouldKing/img/mkh4_battery.png`, the CaDA CJV1010 / CJV8011 photos `CaDA/img/cjv1010_{housing,board,chip}_*`, `CaDA/img/cjv1010_battery.png` and `CaDA/img/cjv8011_{housing,board,chip}_*`, the CaDA RaceCar chassis photos `CaDA/img/racecar_chassis_*`, the PowerBox M Battery housing photos `PowerBox/img/powerboxmbattery_housing_*`, the LEGO WeDo 2.0 housing photos `LEGO/img/wedo2_housing_*`, the LEGO Technic Hub housing and battery photos `LEGO/img/technichub_{housing,base,battery}_*`, and the JIESTAR SCM8 photos `JieStar/img/scm8_{receiver,remote,housing,board,chip,battery}_*`, the XPBlock XC5 photos `XPBlock/img/xc5_{housing,board,chip}_*`, the Mecanum chassis and remote control photos `Mecanum/img/mecanum_{housing,remote}_*`, `Mecanum/img/mecanum_{board,chip}_*`, `Mecanum/img/mecanum_battery.jpg` are own photos of the repository author (cropped, scaled down, metadata removed; free-standing objects with the background removed).
+The board photos `MouldKing/img/mk4_board_*.jpg` and `MouldKing/img/mk4_chip_*.jpg`, the housing photos `MouldKing/img/mk4_housing_*`, the MK6.0 housing photos `MouldKing/img/mk6_housing_*`, the MK6.0 board photos `MouldKing/img/mk6_board_*.png` and `MouldKing/img/mk6_chip_*.jpg`, the Mould King DIY module photos `MouldKing/img/mkdiy_*`, the MKH4.0 housing, board and battery photos `MouldKing/img/mkh4_{housing,board,chip}_*` and `MouldKing/img/mkh4_battery.png`, the CaDA CJV1010 / CJV8011 photos `CaDA/img/cjv1010_{housing,board,chip}_*`, `CaDA/img/cjv1010_battery.png` and `CaDA/img/cjv8011_{housing,board,chip}_*`, the CaDA RaceCar chassis photos `CaDA/img/racecar_chassis_*`, the PowerBox M Battery housing photos `PowerBox/img/powerboxmbattery_housing_*`, the LEGO WeDo 2.0 housing photos `LEGO/img/wedo2_housing_*`, the LEGO Technic Hub housing and battery photos `LEGO/img/technichub_{housing,base,battery}_*`, and the JIESTAR SCM8 photos `JieStar/img/scm8_{receiver,remote,housing,board,chip,battery}_*`, the XPBlock XC5 photos `XPBlock/img/xc5_{housing,board,chip}_*`, the Mecanum chassis and remote control photos `Mecanum/img/mecanum_{housing,remote}_*`, `Mecanum/img/mecanum_{board,chip}_*`, `Mecanum/img/mecanum_battery.jpg` are own photos of the repository author (cropped, scaled down, metadata removed; free-standing objects with the background removed; the Mecanum housing, board and remote control photos are PNGs with transparent background, only the close-ups `mecanum_chip_*`, `mecanum_remote_chip` and `mecanum_battery` are plain cropped JPEGs).
 
 The product photos `CaDA/img/cjv1010_receiver_*.png` and `CaDA/img/cjv8011_remote_*.png` are taken from the klemmshop.de product pages ([CJV1010](https://www.klemmshop.de/CaDA-CJV1010-Klemmbaustein-4-Kanal-Empfaenger-/-Akkubox-24-GHz), [CJV8011](https://www.klemmshop.de/CaDA-CJV8011-Klemmbaustein-4-Kanal-Fernsteuerung-24-GHz_2?lang=eng)), © CaDA / klemmshop.de, scaled down to 400 × 400 px (background removed and cropped).
 

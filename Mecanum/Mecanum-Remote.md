@@ -3,7 +3,7 @@
 > Source: own photos of the closed and opened remote control. No capture exists yet; everything below is read from the housing and the board markings, part functions are interpretations unless stated otherwise.
 > Last updated: 2026-11-29
 
-<img src="img/mecanum_remote_front.jpg" alt="Mecanum remote control, front" height="180">
+<img src="img/mecanum_remote_front.png" alt="Mecanum remote control, front" height="180">
 
 *Image: own photo.*
 
@@ -19,8 +19,8 @@ is **not known yet** (see section 5).
 ## 2. Housing
 
 <table>
-<tr><td align="center" valign="top"><img src="img/mecanum_remote_front.jpg" alt="Front with two cross pads, two square buttons and ON/OFF switch" width="250"></td><td align="center" valign="top"><img src="img/mecanum_remote_back.jpg" alt="Back with two rows of round recesses and the battery cover screw" width="250"></td><td align="center" valign="top"><img src="img/mecanum_remote_battery.jpg" alt="Back with the battery cover removed: 2 x AAA" width="250"></td></tr>
-<tr><td align="center" valign="top"><img src="img/mecanum_remote_side.jpg" alt="Long side 1" width="150"></td><td align="center" valign="top"><img src="img/mecanum_remote_side2.jpg" alt="Long side 2" width="150"></td><td align="center" valign="top"><img src="img/mecanum_remote_shell_inside.jpg" alt="Inside of the front shell with the orange button caps" width="250"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mecanum_remote_front.png" alt="Front with two cross pads, two square buttons and ON/OFF switch" width="250"></td><td align="center" valign="top"><img src="img/mecanum_remote_back.png" alt="Back with two rows of round recesses and the battery cover screw" width="250"></td><td align="center" valign="top"><img src="img/mecanum_remote_battery.png" alt="Back with the battery cover removed: 2 x AAA" width="250"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mecanum_remote_side.png" alt="Long side 1" width="150"></td><td align="center" valign="top"><img src="img/mecanum_remote_side2.png" alt="Long side 2" width="150"></td><td align="center" valign="top"><img src="img/mecanum_remote_shell_inside.png" alt="Inside of the front shell with the orange button caps" width="250"></td></tr>
 </table>
 
 *Front, back, battery compartment (top row); the two long sides and the inside of the front shell (bottom row). Own photos, cropped.*
@@ -39,7 +39,7 @@ is **not known yet** (see section 5).
 ## 3. Board
 
 <table>
-<tr><td align="center" valign="top"><img src="img/mecanum_remote_board_front.jpg" alt="Board JF-LK03T-2.4G, component side" width="350"></td><td align="center" valign="top"><img src="img/mecanum_remote_chip.jpg" alt="Close-up: 16-pin IC, 24 MHz crystal, C1 to C4, LED, antenna feed" width="350"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mecanum_remote_board_front.png" alt="Board JF-LK03T-2.4G, component side" width="350"></td><td align="center" valign="top"><img src="img/mecanum_remote_chip.jpg" alt="Close-up: 16-pin IC, 24 MHz crystal, C1 to C4, LED, antenna feed" width="350"></td></tr>
 </table>
 
 *Board, component side, and close-up of the RF area. Own photos.*

@@ -3,9 +3,15 @@
 > Source: own photos of the closed and the opened housing (sections 2 and 3). There is no radio documentation, no BrickController2 support and no capture for this device yet; part functions are interpretations of what is visible unless stated otherwise.
 > Last updated: 2026-11-29
 
-<img src="img/mecanum_housing_top.jpg" alt="Mecanum chassis, top view" height="180">
+<img src="img/mecanum_housing_top.png" alt="Mecanum chassis, top view" height="180">
 
-*Image: own photo.*
+*Image: own photo (background removed).*
+
+<img src="img/mecanum_render.png" alt="Mecanum chassis (own 3D render, top view)" height="160"> <img src="img/mecanum_render_iso.png" alt="Mecanum chassis (own 3D render, 3/4 view)" height="160">
+
+*Own 3D renders (`img/mecanum_render.png` top view, `img/mecanum_render_iso.png` standard 3/4 view; parametric model of the closed housing built from the housing photos below, no wheels, no vendor artwork).*
+
+[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#mecanum)
 
 ## 1. Overview
 
@@ -23,26 +29,27 @@ Own photos; the description is an interpretation of what is visible. Dimensions 
 and are approximate.
 
 <table>
-<tr><td align="center" valign="top" colspan="2"><img src="img/mecanum_housing_top.jpg" alt="Top view of the Mecanum chassis" width="600"></td></tr>
-<tr><td align="center" valign="top" colspan="2"><img src="img/mecanum_housing_side.jpg" alt="Long side of the Mecanum chassis with USB-C socket and two orange axle outputs" width="600"></td></tr>
-<tr><td align="center" valign="top" colspan="2"><img src="img/mecanum_housing_bottom.jpg" alt="Bottom of the Mecanum chassis with port letters A to D and ON/OFF switch" width="600"></td></tr>
-<tr><td align="center" valign="top"><img src="img/mecanum_housing_end.jpg" alt="End face of the Mecanum chassis" width="300"></td><td align="center" valign="top"><img src="img/mecanum_housing_end2.jpg" alt="End face of the Mecanum chassis (second photo)" width="300"></td></tr>
+<tr><td align="center" valign="top" colspan="2"><img src="img/mecanum_housing_top.png" alt="Top view of the Mecanum chassis" width="600"></td></tr>
+<tr><td align="center" valign="top" colspan="2"><img src="img/mecanum_housing_side.png" alt="Long side of the Mecanum chassis with USB-C socket and two orange axle outputs" width="600"></td></tr>
+<tr><td align="center" valign="top" colspan="2"><img src="img/mecanum_housing_bottom.png" alt="Bottom of the Mecanum chassis with port letters A to D and ON/OFF switch" width="600"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mecanum_housing_end.png" alt="End face of the Mecanum chassis" width="300"></td><td align="center" valign="top"><img src="img/mecanum_housing_end2.png" alt="End face of the Mecanum chassis (second photo)" width="300"></td></tr>
 </table>
 
-*Top view, long side, bottom and end faces. Own photos, cropped.*
+*Top view, long side, bottom and end faces. Own photos, background removed.*
 
 | Property | Value |
 |---|---|
-| Footprint | about 15 x 8 studs (≈ 120 x 64 mm), counted on the top view |
-| Top | stepped stud surface: a raised centre plate (10 x 2 studs front and back, 11 x 4 studs in the middle), lower corner plates with 3 x 2 studs each |
+| Footprint | 16 x 8 studs (≈ 128 x 64 mm), counted on the top view (3 + 10 + 3 stud columns, 8 rows); the two dark end blocks protrude about 2.5 mm, so the silhouette on the long-side photo is about 16.5 studs |
+| Height | about 40 mm including studs: corner plates 9 plates (28.8 mm), middle level 11 plates, centre plate one brick higher (38.4 mm), counted on the long-side photo |
+| Top | stepped stud surface with three levels: a raised centre plate (10 studs wide, 8 rows, with a 1 x 4 stud notch at the connector end), a middle level (15 x 4 studs along the middle: the connector area at one end, 2 x 4 studs at the other) and lower corner plates with 3 x 2 studs each |
 | Connectors (top) | 2 rectangular sockets with metal contacts at one end, next to 4 flat round elements (buttons or plain antistuds – not determined); function unknown (probable: extension outputs, e.g. lights) |
 | Sound | a ring of small holes near the other end of the top (probable: speaker or buzzer opening) |
-| Motor outputs | 4 orange cross-axle outputs, one at each corner, in dark-grey Technic blocks (2 pin holes and 1 axle hole each); bottom marks `A`, `B` (one end) and `C`, `D` (other end) next to them |
+| Motor outputs | 4 orange cross-axle outputs, one at each corner, in dark-grey Technic blocks (2 x 2 pin holes and 1 axle hole each); bottom marks `A`, `B` (one end) and `C`, `D` (other end) next to them |
 | Charging | USB-C socket in the middle of one long side, moulded text `5V1A` and a symbol next to it |
 | Switch | slide switch on the bottom, marks `ON` / `OFF` |
 | Battery | large central cover on the bottom with 2 screws (probable: battery compartment or built-in pack) |
 | Marks | `CE` and WEEE (crossed-out wheelie bin) on the bottom |
-| Technic holes | long side: row of pin and axle holes; end faces: dark-grey cross-shaped Technic block (3 pin holes vertical, 2 axle holes horizontal) |
+| Technic holes | long side: upper row 3 pin holes between 2 axle holes, lower row 4 + 4 pin holes on both sides of the USB-C socket, a keyhole slot with a pin hole in the middle; end faces: dark-grey cross-shaped Technic block (3 pin holes vertical, 2 axle holes horizontal) |
 
 Port assignment of `A` … `D` to the wheels (front/rear, left/right) and the motor direction per port have not been determined yet.
 
@@ -52,10 +59,10 @@ The housing opens into a top shell and a bottom shell. Own photos; part function
 otherwise.
 
 <table>
-<tr><td align="center" valign="top"><img src="img/mecanum_housing_open.jpg" alt="Opened chassis: top shell with the small module JF-LK03B (left), bottom shell with four motors, main board and battery (right)" width="350"></td><td align="center" valign="top"><img src="img/mecanum_housing_bottom_open.jpg" alt="Bottom shell with the main board JF-LK03R-2.4G and the four motors lifted out" width="180"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mecanum_housing_open.png" alt="Opened chassis: top shell with the small module JF-LK03B (left), bottom shell with four motors, main board and battery (right)" width="350"></td><td align="center" valign="top"><img src="img/mecanum_housing_bottom_open.png" alt="Bottom shell with the main board JF-LK03R-2.4G and the four motors lifted out" width="180"></td></tr>
 </table>
 
-*Opened chassis (left: top shell, right: bottom shell) and the bottom shell with the motors lifted out. Own photos, cropped.*
+*Opened chassis (left: top shell, right: bottom shell) and the bottom shell with the motors lifted out. Own photos, background removed.*
 
 ### 3.1 Overview
 
@@ -73,7 +80,7 @@ Board family: remote `JF-LK03T-2.4G` (`T` = transmitter, [Mecanum-Remote.md](Mec
 ### 3.2 Main board `JF-LK03R-2.4G`
 
 <table>
-<tr><td align="center" valign="top" rowspan="2"><img src="img/mecanum_board_front.jpg" alt="Main board JF-LK03R-2.4G, component side" width="350"></td><td align="center" valign="top"><img src="img/mecanum_chip_drivers.jpg" alt="Close-up: TC4056A, two SA8302, slide switch, HT33" width="250"></td></tr>
+<tr><td align="center" valign="top" rowspan="2"><img src="img/mecanum_board_front.png" alt="Main board JF-LK03R-2.4G, component side" width="350"></td><td align="center" valign="top"><img src="img/mecanum_chip_drivers.jpg" alt="Close-up: TC4056A, two SA8302, slide switch, HT33" width="250"></td></tr>
 <tr><td align="center" valign="top"><img src="img/mecanum_chip_rf.jpg" alt="Close-up: unmarked SOP-16, 24 MHz crystal, USB-C socket" width="250"></td></tr>
 </table>
 
