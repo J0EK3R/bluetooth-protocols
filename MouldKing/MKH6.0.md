@@ -5,7 +5,13 @@
 
 > **Not to be confused with the [MK6.0](MK6.0.md) module.** The MKH6.0 is a hub with a **GATT connection**, an ASCII text protocol, service `0xAE3A` and the device name prefix `YX-02` / `YX-06`. The MK6.0 is controlled via **BLE advertising** (XN297L-style telegrams, 6 channels × 3 devices). The names "H6.0" and "MK6.0" refer to different products.
 
-No photos or images of this hub exist in this repository yet.
+<img src="img/mkh6_render.png" alt="Mould King MKH6.0 hub (own 3D render, top view)" height="140"> <img src="img/mkh6_render_iso.png" alt="Mould King MKH6.0 hub (own 3D render, 3/4 view)" height="140">
+
+*Images: own 3D renders (`img/mkh6_render.png` top view, `img/mkh6_render_iso.png` standard 3/4 view; parametric model, no vendor artwork).*
+
+[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#mkh6)
+
+No photos of this hub exist in this repository yet.
 
 ## Overview
 

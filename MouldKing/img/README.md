@@ -33,6 +33,8 @@ Own 3D renders (parametric Blender models built from photos and LEGO grid dimens
 | `mk6_render_iso.png` | [MK6.0.md](../MK6.0.md) |
 | `mkh4_render.png` | [MKH4.0.md](../MKH4.0.md) |
 | `mkh4_render_iso.png` | [MKH4.0.md](../MKH4.0.md) |
+| `mkh6_render.png` | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_render_iso.png` | [MKH6.0.md](../MKH6.0.md) |
 | `mk_diy_render.png` | [MK-DIY.md](../MK-DIY.md) |
 | `mk_diy_render_iso.png` | [MK-DIY.md](../MK-DIY.md) |
 
