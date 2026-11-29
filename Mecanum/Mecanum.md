@@ -1,6 +1,6 @@
 # Mecanum Chassis – Hardware
 
-> Source: own photos of the closed housing (section 2). There is no radio documentation, no BrickController2 support and no capture for this device yet; part functions are interpretations of what is visible unless stated otherwise.
+> Source: own photos of the closed and the opened housing (sections 2 and 3). There is no radio documentation, no BrickController2 support and no capture for this device yet; part functions are interpretations of what is visible unless stated otherwise.
 > Last updated: 2026-11-29
 
 <img src="img/mecanum_housing_top.jpg" alt="Mecanum chassis, top view" height="180">
@@ -46,7 +46,36 @@ and are approximate.
 
 Port assignment of `A` … `D` to the wheels (front/rear, left/right) and the motor direction per port have not been determined yet.
 
-## 3. Remote control
+## 3. Inside
 
-The chassis comes with its own 2.4 GHz handset (board `JF-LK03T-2.4G`, 2 x AAA, two cross pads for ports `A` … `D`).
+The housing opens into a top shell and a bottom shell. Own photo of the opened chassis and close-ups; the
+description is an interpretation of what is visible.
+
+<table>
+<tr><td align="center" valign="top" rowspan="2"><img src="img/mecanum_housing_open.jpg" alt="Opened chassis: top shell with receiver module (left), bottom shell with four motors, main board and battery (right)" width="350"></td><td align="center" valign="top"><img src="img/mecanum_rx_module.jpg" alt="Receiver module JF-LK03B with pads VIN, GND, DAT" width="250"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mecanum_board_main.jpg" alt="Main board with four 2-pin motor connectors" width="250"></td></tr>
+</table>
+
+*Opened chassis (left: top shell, right: bottom shell), receiver module and main board. Own photos, cropped.*
+
+<img src="img/mecanum_battery.jpg" alt="Cylindrical Li-ion cell" height="200">
+
+*Battery cell. Own photo, cropped.*
+
+| Part | Observation |
+|---|---|
+| Receiver module | separate small board **`JF-LK03B`** screwed into the top shell, 3 wired pads `VIN`, `GND`, `DAT` (red / black / white wires to the main board); a short bent wire across the board (probable: antenna); the IC sits on the hidden side. The name matches the remote board `JF-LK03T-2.4G` ([Mecanum-Remote.md](Mecanum-Remote.md)) – probable: `T` = transmitter, `B` = receiver of the same set |
+| Main board | in the middle of the bottom shell between the motors, held by 2 screws; partly readable silkscreen `…K…2.4G…` and the letters `B`, `A`; 4 white 2-pin connectors, one per motor (red / black wires), an electrolytic capacitor; the IC side is covered by the wires and has not been inspected |
+| Motors | 4 small DC motors, one per corner, each in a black gearbox housing that ends in the orange axle output |
+| Battery | 1 cylindrical Li-ion cell, held by a foam ring; label partly readable: `Cylindrical Lithium-ion`, `Model:18500 900mAh` (probable reading), the rest is covered |
+| Switch | orange part next to the lower-left gearbox (probable: the ON/OFF slide switch seen from inside) |
+| Top shell | round mount with a ring of holes under the sound holes of the top (probable: speaker mount; no speaker visible in it) |
+
+**Consequence for the analysis:** the radio part is a separate module that hands its result to the main board over a
+single data line `DAT`. Besides the radio capture, this line can be recorded with a logic analyzer (`DAT` against
+`GND`) to see what the receiver delivers per button press – see [Mecanum-Remote.md §5](Mecanum-Remote.md#5-planned-measurements).
+
+## 4. Remote control
+
+The chassis comes with its own 2.4 GHz handset (board `JF-LK03T-2.4G`, 2 x AAA, two cross pads for ports `A` … `D`); the matching receiver module `JF-LK03B` sits in the chassis (section 3).
 Hardware and the plan for the captures: [Mecanum-Remote.md](Mecanum-Remote.md).

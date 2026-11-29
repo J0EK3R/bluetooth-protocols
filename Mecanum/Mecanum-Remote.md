@@ -46,7 +46,7 @@ is **not known yet** (see section 5).
 
 | Property | Value |
 |---|---|
-| Board name | `JF-LK03T-2.4G` (silkscreen) |
+| Board name | `JF-LK03T-2.4G` (silkscreen); the receiver module in the chassis is `JF-LK03B` ([Mecanum.md §3](Mecanum.md#3-inside)) |
 | Controller / RF | 1 x SOP-16 IC, **no readable marking** (see 3.1) |
 | Crystal | 24.000 MHz (SMD, marking `24.000` / `MHZ`, silkscreen `Y`) |
 | Antenna | PCB meander antenna along one long edge, fed via the matching parts `C1` … `C3` |
@@ -84,6 +84,8 @@ values per port. To be checked by the capture.
    otherwise search the 2.4 GHz band with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md)
    (the 24 MHz crystal and the single-chip layout point towards an XN297L-type link).
 2. Record power-on and binding of the remote and the chassis (frequency, address).
+   In parallel, record the `DAT` line of the receiver module `JF-LK03B` in the chassis with a logic analyzer
+   ([Mecanum.md §3](Mecanum.md#3-inside)): it shows what the receiver delivers to the main board.
 3. Record each of the 10 buttons on its own, then combinations (two pads at the same time).
 4. Map telegram bytes to ports `A` … `D` and to the wheels of the [chassis](Mecanum.md).
 

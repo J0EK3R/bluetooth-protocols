@@ -22,3 +22,7 @@ Own photos of the Mecanum chassis (closed housing) and of its remote control (cl
 | `mecanum_remote_shell_inside.jpg` | remote control, inside of the front shell with the button caps | [Mecanum-Remote.md](../Mecanum-Remote.md) |
 | `mecanum_remote_board_front.jpg` | remote board `JF-LK03T-2.4G`, component side | [Mecanum-Remote.md](../Mecanum-Remote.md) |
 | `mecanum_remote_chip.jpg` | close-up: SOP-16 IC, 24 MHz crystal, `C1` … `C4`, LED, antenna feed | [Mecanum-Remote.md](../Mecanum-Remote.md) |
+| `mecanum_housing_open.jpg` | opened chassis: top shell with receiver module, bottom shell with 4 motors, main board, battery | [Mecanum.md](../Mecanum.md) |
+| `mecanum_rx_module.jpg` | receiver module `JF-LK03B` (`VIN`, `GND`, `DAT`) | [Mecanum.md](../Mecanum.md) |
+| `mecanum_board_main.jpg` | main board with 4 motor connectors | [Mecanum.md](../Mecanum.md) |
+| `mecanum_battery.jpg` | cylindrical Li-ion cell | [Mecanum.md](../Mecanum.md) |
