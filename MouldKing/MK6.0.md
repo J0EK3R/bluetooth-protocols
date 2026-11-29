@@ -10,7 +10,7 @@
 
 *Images: first BrickController2 (`UI/Images/mk6_image.png`, MIT License), then own 3D renders (`img/mk6_render.png` top view, `img/mk6_render_iso.png` standard 3/4 view; parametric model, no vendor artwork).*
 
-[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#mk6)
+<a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#mk6" target="_blank" rel="noopener">3D view</a>
 
 ## Overview
 

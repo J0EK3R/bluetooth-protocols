@@ -9,7 +9,7 @@
 
 <img src="img/cada_racecar_render.png" alt="CaDA RaceCar chassis (own 3D render, top view)" height="160"> <img src="img/cada_racecar_render_iso.png" alt="CaDA RaceCar chassis (own 3D render, 3/4 view)" height="160">
 
-[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#cada_racecar)
+<a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#cada_racecar" target="_blank" rel="noopener">3D view</a>
 
 ## Overview
 

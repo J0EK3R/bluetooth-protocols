@@ -7,7 +7,7 @@
 
 *Images: first BrickController2 (`UI/Images/powerboxaseries_image.png`, MIT License), then own 3D renders (`img/powerboxaseries_render.png` top view, `img/powerboxaseries_render_iso.png` standard 3/4 view; parametric model, no vendor artwork).*
 
-[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#powerboxaseries)
+<a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#powerboxaseries" target="_blank" rel="noopener">3D view</a>
 
 ## Overview
 

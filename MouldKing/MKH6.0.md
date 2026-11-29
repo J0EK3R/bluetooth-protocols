@@ -9,7 +9,7 @@
 
 *Images: own 3D renders (`img/mkh6_render.png` top view, `img/mkh6_render_iso.png` standard 3/4 view; parametric model, no vendor artwork).*
 
-[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#mkh6)
+<a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#mkh6" target="_blank" rel="noopener">3D view</a>
 
 No photos of this hub exist in this repository yet.
 

@@ -11,7 +11,7 @@
 
 *Own 3D renders (`img/xc5_render.png` top view, `img/xc5_render_iso.png` standard 3/4 view; parametric model built from the housing photos below, simplified board layout, no vendor artwork).*
 
-[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#xc5)
+<a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#xc5" target="_blank" rel="noopener">3D view</a>
 
 ## 1. Overview
 

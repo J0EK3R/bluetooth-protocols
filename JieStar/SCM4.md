@@ -7,7 +7,7 @@
 
 *Images: first BrickController2 (`UI/Images/jiestarscm4_image.png`, MIT License), then own 3D renders (`img/jiestarscm4_render.png` top view, `img/jiestarscm4_render_iso.png` standard 3/4 view; parametric model, no vendor artwork).*
 
-[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#jiestarscm4)
+<a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#jiestarscm4" target="_blank" rel="noopener">3D view</a>
 
 ## Overview
 
