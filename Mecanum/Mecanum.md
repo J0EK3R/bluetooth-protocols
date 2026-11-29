@@ -11,7 +11,7 @@
 
 *Own 3D renders (`img/mecanum_render.png` top view, `img/mecanum_render_iso.png` standard 3/4 view; parametric model of the closed housing built from the housing photos below, no wheels, no vendor artwork).*
 
-[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#mecanum)
+<a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#mecanum" target="_blank" rel="noopener">3D view</a>
 
 ## 1. Overview
 
@@ -42,7 +42,7 @@ and are approximate.
 | Footprint | 16 x 8 studs (≈ 128 x 64 mm), counted on the top view (3 + 10 + 3 stud columns, 8 rows); the two dark end blocks protrude about 2.5 mm, so the silhouette on the long-side photo is about 16.5 studs |
 | Height | about 40 mm including studs: corner plates 9 plates (28.8 mm), middle level 11 plates, centre plate one brick higher (38.4 mm), counted on the long-side photo |
 | Top | stepped stud surface with three levels: a raised centre plate (10 studs wide, 8 rows, with a 1 x 4 stud notch at the connector end), a middle level (15 x 4 studs along the middle: the connector area at one end, 2 x 4 studs at the other) and lower corner plates with 3 x 2 studs each |
-| Connectors (top) | 2 rectangular sockets with metal contacts at one end, next to 4 flat round elements (buttons or plain antistuds – not determined); function unknown (probable: extension outputs, e.g. lights) |
+| Power Functions outputs (top) | 2 LEGO Power Functions (PF) outputs: two PF sockets with metal contacts on the middle level at one end, next to 4 flat round elements (buttons or plain antistuds – not determined); the wiring behind them is not documented yet |
 | Sound | a ring of small holes near the other end of the top (probable: speaker or buzzer opening) |
 | Motor outputs | 4 orange cross-axle outputs, one at each corner, in dark-grey Technic blocks (2 x 2 pin holes and 1 axle hole each); bottom marks `A`, `B` (one end) and `C`, `D` (other end) next to them |
 | Charging | USB-C socket in the middle of one long side, moulded text `5V1A` and a symbol next to it |

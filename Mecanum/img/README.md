@@ -9,7 +9,7 @@ Own photos of the Mecanum chassis (closed housing) and of its remote control (cl
 
 | File | Content | Used in |
 |---|---|---|
-| `mecanum_housing_top.png` | top view (studs, 2 connectors, sound holes) | [Mecanum.md](../Mecanum.md), [README](../README.md), [main README](../../README.md) |
+| `mecanum_housing_top.png` | top view (studs, 2 Power Functions sockets, sound holes) | [Mecanum.md](../Mecanum.md), [README](../README.md), [main README](../../README.md) |
 | `mecanum_housing_side.png` | long side with USB-C socket (`5V1A`) and two orange axle outputs | [Mecanum.md](../Mecanum.md) |
 | `mecanum_housing_bottom.png` | bottom with port marks `A` … `D`, ON/OFF switch, CE / WEEE marks | [Mecanum.md](../Mecanum.md) |
 | `mecanum_housing_end.png` | end face with cross-shaped Technic block | [Mecanum.md](../Mecanum.md) |
@@ -31,9 +31,11 @@ Own photos of the Mecanum chassis (closed housing) and of its remote control (cl
 
 ## Device renders (PNG)
 
-Own 3D renders (parametric Blender model of the closed housing built from the housing photos, no wheels, no vendor artwork): `mecanum_render.png` top view (8 px/mm), `mecanum_render_iso.png` standard 3/4 view (same camera and scale, 8 px/mm, as the other devices). 3D model: [../models/](../models/README.md).
+Own 3D renders (parametric Blender models of the closed chassis housing, without wheels, and of the closed remote control, built from the photos, no vendor artwork): `mecanum_render.png` / `mecanum_remote_render.png` top view (8 px/mm; for the remote the front face), `mecanum_render_iso.png` / `mecanum_remote_render_iso.png` standard 3/4 view (same camera and scale, 8 px/mm, as the other devices). 3D models: [../models/](../models/README.md).
 
 | File | Used in |
 |---|---|
 | `mecanum_render.png` | [Mecanum.md](../Mecanum.md) |
 | `mecanum_render_iso.png` | [Mecanum.md](../Mecanum.md) |
+| `mecanum_remote_render.png` | [Mecanum-Remote.md](../Mecanum-Remote.md) |
+| `mecanum_remote_render_iso.png` | [Mecanum-Remote.md](../Mecanum-Remote.md) |

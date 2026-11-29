@@ -5,7 +5,13 @@
 
 <img src="img/mecanum_remote_front.png" alt="Mecanum remote control, front" height="180">
 
-*Image: own photo.*
+*Image: own photo (background removed).*
+
+<img src="img/mecanum_remote_render.png" alt="Mecanum remote control (own 3D render, front)" height="160"> <img src="img/mecanum_remote_render_iso.png" alt="Mecanum remote control (own 3D render, 3/4 view)" height="160">
+
+*Own 3D renders (`img/mecanum_remote_render.png` front, `img/mecanum_remote_render_iso.png` standard 3/4 view; parametric model of the closed housing built from the remote photos below, no vendor artwork).*
+
+<a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#mecanum_remote" target="_blank" rel="noopener">3D view</a>
 
 Chassis: [Mecanum.md](Mecanum.md).
 

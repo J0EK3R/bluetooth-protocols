@@ -14,4 +14,4 @@ The next step is a capture of the remote control.
 | <img src="img/mecanum_remote_front.png" alt="" height="48"> | [Mecanum-Remote.md](Mecanum-Remote.md) | original 2.4 GHz remote control – housing, board `JF-LK03T-2.4G` (unmarked SOP-16, 24 MHz crystal, PCB antenna), controls; capture planned |
 |  | [Mecanum-Capture-Plan.md](Mecanum-Capture-Plan.md) | capture plan for the remote control: BLE check, channel search, lock on, binding, button mapping |
 |  | [img/](img/README.md) | photos and own 3D renders used by these documents |
-|  | [models/](models/README.md) | own 3D model of the chassis (glTF binary, shown in the [3D viewer](https://j0ek3r.github.io/bluetooth-protocols/viewer/#mecanum)) |
+|  | [models/](models/README.md) | own 3D models of the chassis and of the remote control (glTF binary `mecanum.glb`, `mecanum_remote.glb`, shown in the <a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#mecanum" target="_blank" rel="noopener">3D viewer</a>) |
