@@ -7,6 +7,12 @@
 
 *Image: own photo (background removed).*
 
+<img src="img/xc5_render.png" alt="XPBlock XC5 (own 3D render, top view)" height="160"> <img src="img/xc5_render_iso.png" alt="XPBlock XC5 (own 3D render, 3/4 view)" height="160">
+
+*Own 3D renders (`img/xc5_render.png` top view, `img/xc5_render_iso.png` standard 3/4 view; parametric model built from the housing photos below, simplified board layout, no vendor artwork).*
+
+[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#xc5)
+
 ## 1. Overview
 
 The XPBlock XC5 is a battery-powered receiver for building bricks with six motor outputs (`A` … `F`), a push button, a Micro-USB charging socket and a small LiPo pack. **The radio protocol is not known yet** (BLE advertising, GATT or a proprietary 2.4 GHz link such as XN297L is all possible); this document only records the hardware so that a later analysis can start from it.
@@ -19,10 +25,11 @@ The receiver has a two-part housing: a dark-grey lower shell and a transparent s
 
 <table>
 <tr><td align="center" valign="top"><img src="img/xc5_housing_perspective.png" alt="Angled view of the XC5 housing" width="344"></td><td align="center" valign="top"><img src="img/xc5_housing_top.png" alt="Top view of the XC5 housing through the transparent lid" width="533"></td></tr>
-<tr><td align="center" valign="top"><img src="img/xc5_housing_side.png" alt="Long side of the XC5 housing" width="521"></td><td align="center" valign="top"><img src="img/xc5_housing_end.png" alt="End face of the XC5 housing" width="307"></td></tr>
+<tr><td align="center" valign="top"><img src="img/xc5_housing_side.png" alt="First long side of the XC5 housing" width="521"></td><td align="center" valign="top"><img src="img/xc5_housing_side2.png" alt="Second long side of the XC5 housing" width="521"></td></tr>
+<tr><td align="center" valign="top"><img src="img/xc5_housing_end.png" alt="End face of the XC5 housing" width="307"></td><td align="center" valign="top"><img src="img/xc5_housing_bottom.png" alt="Bottom of the XC5 housing with 4 x 6 hollow tubes and four corner recesses" width="533"></td></tr>
 </table>
 
-*Angled view and top view (top row), long side and end face (bottom row). Own photos, background removed.*
+*Angled view and top view (top row), the two long sides (middle row), end face and bottom (bottom row). Own photos, background removed.*
 
 - **Lower shell** (dark grey): a Technic cross-axle hole near each corner of the long side, plain closed long walls, and three round pin holes in the end face.
 - **Lid** (transparent, smoke-grey): about a dozen hollow round brick studs over the board, the port letters `E`, `C`, `A` (top row) and `F`, `D`, `B` (bottom row) moulded into the lid next to the six pin-header pairs, round openings in the end face (three, matching the holes in the shell), small screw recesses near the four corners, and a partly readable moulded mark `DC5V` at the Micro-USB end.

@@ -5,7 +5,11 @@
 
 <img src="img/cada_racecar_image.png" alt="CaDA RaceCar" height="160">
 
-*Image: BrickController2 (`UI/Images/cada_racecar_image.png`, MIT License).*
+*Images: BrickController2 (`UI/Images/cada_racecar_image.png`, MIT License), then own 3D renders of the chassis (`img/cada_racecar_render.png` top view, `img/cada_racecar_render_iso.png` standard 3/4 view; parametric model, no vendor artwork).*
+
+<img src="img/cada_racecar_render.png" alt="CaDA RaceCar chassis (own 3D render, top view)" height="160"> <img src="img/cada_racecar_render_iso.png" alt="CaDA RaceCar chassis (own 3D render, 3/4 view)" height="160">
+
+[3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#cada_racecar)
 
 ## Overview
 
@@ -608,6 +612,17 @@ Rev2 telegrams are sent unchanged (Android/Windows), see section 5.4 for vectors
 No board analysis yet. The BC2 image shows the assembled red race car (brick set with remote-controlled drive, steering and lights).
 
 <img src="img/cada_racecar_image.png" alt="CaDA RaceCar" height="220">
+
+### 8.1 Hardware (chassis)
+
+<table>
+<tr><td align="center" valign="top"><img src="img/racecar_chassis_top.png" alt="Top view of the CaDA RaceCar chassis with studs, steering knuckles and axle stubs" width="130"></td><td align="center" valign="top"><img src="img/racecar_chassis_bottom.png" alt="Bottom of the chassis with steering servo cover and dial, battery cover, ON/OFF switch and 2.4GHz label" width="130"></td><td align="center" valign="top"><img src="img/racecar_chassis_front.png" alt="Front of the chassis with three Technic holes and the front axle" width="170"></td><td align="center" valign="top"><img src="img/racecar_chassis_rear.png" alt="Rear of the chassis with two Technic holes" width="170"></td></tr>
+<tr><td colspan="2" align="center" valign="top"><img src="img/racecar_chassis_side_left.png" alt="Left side of the CaDA RaceCar chassis" width="400"></td><td colspan="2" align="center" valign="top"><img src="img/racecar_chassis_side_right.png" alt="Right side of the CaDA RaceCar chassis" width="400"></td></tr>
+</table>
+
+*Own photos (cropped, background removed); see "Image credits" in the [main README](../README.md#image-credits).*
+
+The chassis is the black, LEGO-compatible base of the car without the body: a narrow front block 4 studs wide, a wide middle section with chamfered front corners and a rear section, all with studs on top and rows of side studs. The front axle with its grey steering knuckles and axle stubs sits behind the front block; the front face has three and the rear face two Technic holes, and an orange pin hole is on each side near the rear. The underside shows the steering servo cover with a steering-angle dial and a grey pointer, a battery cover with an embossed "CaDA" logo, an ON/OFF slide switch, a numbered sticker and an oval "2.4GHz" label, several screws and rows of pin holes along the outer strips.
 
 ---
 

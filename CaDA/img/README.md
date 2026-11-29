@@ -9,6 +9,15 @@ Images used by the documents in [../](../README.md). Credits: see "Image credits
 |---|---|---|
 | `cada_racecar_image.png` | device image, taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`BrickController2/UI/Images`, MIT License) | [RaceCar.md](../RaceCar.md), [main README](../../README.md) |
 
+## Device renders (PNG)
+
+Own 3D renders of the CaDA RaceCar chassis (parametric Blender model built from photos and LEGO grid dimensions, no vendor artwork): `cada_racecar_render.png` top view, `cada_racecar_render_iso.png` standard 3/4 view (8 px/mm, same camera as all devices). 3D model: [../models/](../models/README.md).
+
+| File | Used in |
+|---|---|
+| `cada_racecar_render.png` | [RaceCar.md](../RaceCar.md) |
+| `cada_racecar_render_iso.png` | [RaceCar.md](../RaceCar.md) |
+
 ## Frame diagrams (SVG)
 
 | File | Content | Used in |
@@ -52,3 +61,16 @@ except `cjv1010_board_power.png` and `cjv8011_board_main.png` (background remove
 | `cjv8011_board_main.png` | CJV8011 opened, green main board and switch board | [CJV8011.md](../CJV8011.md) |
 | `cjv8011_board_switches.png` | CJV8011 switch board `SY-JV8011T-2.4G` | [CJV8011.md](../CJV8011.md) |
 | `cjv8011_chip_sop16.jpg` | close-up of the unmarked SOP-16 on the CJV8011 main board | [CJV8011.md](../CJV8011.md) |
+
+## Photos of the RaceCar chassis (PNG)
+
+Own photos of the CaDA RaceCar chassis (black base without the body), cropped, scaled down, metadata removed, background removed. The side photos show the top of the chassis up and the nose at the left (`side_left`, left side of the car) or at the right (`side_right`, right side of the car).
+
+| File | Content | Used in |
+|---|---|---|
+| `racecar_chassis_top.png` | top view: studs, steering knuckles, axle stubs | [RaceCar.md](../RaceCar.md) |
+| `racecar_chassis_bottom.png` | bottom: steering servo cover with dial, battery cover, ON/OFF switch, `2.4GHz` label | [RaceCar.md](../RaceCar.md) |
+| `racecar_chassis_side_left.png` | left side with the steering link and the orange pin hole | [RaceCar.md](../RaceCar.md) |
+| `racecar_chassis_side_right.png` | right side | [RaceCar.md](../RaceCar.md) |
+| `racecar_chassis_front.png` | front with 3 Technic holes and the front axle | [RaceCar.md](../RaceCar.md) |
+| `racecar_chassis_rear.png` | rear with 2 Technic holes | [RaceCar.md](../RaceCar.md) |
