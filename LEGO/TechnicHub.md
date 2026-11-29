@@ -17,7 +17,7 @@
 | Transport | **BLE GATT connection** (the hub is a BLE peripheral), LEGO Wireless Protocol 3.0 (LWP3) |
 | GATT | service `00001623-1212-EFDE-1623-785FEABCD123`, one characteristic `00001624-1212-EFDE-1623-785FEABCD123` (write + notify) |
 | Scan identification | manufacturer data with LEGO company ID `0x0397`, system type / device number byte `0x80` |
-| Size | 9 modules (71.8 mm) long, 28.8 mm (9 plates) high: light-grey shell with a 5 × 5 module lobe (buttons, ports) and a raised 7 × 4 module block, dark-grey lower body 5 plates; four dark ears (8 modules / about 66 mm wide in total) with two pin holes and one Technic hole each; counted on own photos |
+| Size | about 71 × 56 mm body (7 × 9 modules), 40 mm high (light-grey shell 16 mm, dark-grey lower body 24 mm); a raised block over the full width at one end, the port end with two recessed shoulders carrying the four LPF2 sockets (two per side); four dark ears (8 mm thick, at mid-height) with two vertical pin holes and one horizontal Technic hole each, about 72 mm across the ears; dimensions cross-checked against the LDraw part 22127 "Control+ Hub" |
 | External ports | 4 LPF2 (Powered Up) ports **A**, **B**, **C**, **D** (port IDs `0x00` … `0x03`) |
 | Internal ports | RGB status LED, current, voltage, 2 × temperature, accelerometer, gyro, tilt, gesture (port IDs `0x32` … `0x64`, see section 5) |
 | Power | 6 × AA batteries (not included, according to the LEGO product page) |
