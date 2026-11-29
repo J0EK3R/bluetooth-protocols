@@ -407,6 +407,13 @@ two main parts, so their function is partly inferred.
 
 *Own photos (straightened, background removed).*
 
+<table>
+<tr><td align="center" valign="top"><img src="img/scm8_housing_top.png" alt="Top view of the JIESTAR SCM8 housing: USB-C socket with 5V 2A marking, square button, six vertical sockets A to F, two horizontal sockets G and H, two columns of Technic pin holes and a row of four" width="190"></td><td align="center" valign="top"><img src="img/scm8_housing_bottom.png" alt="Bottom of the JIESTAR SCM8 housing with 4 x 7 hollow tubes, four round corner recesses and a recessed panel" width="190"></td><td align="center" valign="top"><img src="img/scm8_housing_end.png" alt="End face of the JIESTAR SCM8 housing with two groups of three Technic pin holes on raised panels and a vertical seam" width="300"></td></tr>
+<tr><td align="center" valign="top" colspan="3"><img src="img/scm8_housing_side.png" alt="Long side of the JIESTAR SCM8 housing, plain with rounded corners and a seam line; the socket edges show at the top" width="600"></td></tr>
+</table>
+
+*Own photos (cropped, background removed); see "Image credits" in the [main README](../README.md#image-credits). Top view with the USB-C end up (as in the image at the top), bottom as photographed, long side and end face with the top of the housing up (USB-C end of the side view on the left). The black housing has a seam between a lower and an upper (about 10 mm high) shell. The vertical sockets A … F show two gold contacts and one dark square per wall.*
+
 | Item | Observation |
 |---|---|
 | Outputs | 8 sockets **A … H**: lower row `A`, `C`, `E`, `G`, upper row `B`, `D`, `F`, `H` (the upper labels are printed upside down); `G` and `H` sit turned by 90° at the right end |

@@ -322,6 +322,16 @@ No board analysis yet. The BC2 image shows a white and grey box whose front face
 
 <img src="img/powerboxmbattery_image.png" alt="PowerBox M Battery" height="200">
 
+### 8.1 Housing
+
+<table>
+<tr><td align="center" valign="top"><img src="img/powerboxmbattery_housing_top.png" alt="Top of the PowerBox M Battery: grey cap at the left, white body with two grey latch windows and five small speaker holes in a cross" width="400"></td><td align="center" valign="top"><img src="img/powerboxmbattery_housing_bottom.png" alt="Bottom of the PowerBox M Battery: grey frame with two rows of six small pin holes, a centre rib with a slot and a screw at one end" width="400"></td></tr>
+<tr><td align="center" valign="top"><img src="img/powerboxmbattery_housing_side_left.png" alt="First long side of the PowerBox M Battery: grey cap and white body interlock in an L shape, Technic hole in the grey part, hole in the white part" width="400"></td><td align="center" valign="top"><img src="img/powerboxmbattery_housing_side_right.png" alt="Second long side of the PowerBox M Battery, mirror image of the first side" width="400"></td></tr>
+<tr><td align="center" valign="top"><img src="img/powerboxmbattery_housing_end_cap.png" alt="Cap end face of the PowerBox M Battery with four Technic pin holes around an orange cross-axle hub" width="300"></td><td align="center" valign="top"><img src="img/powerboxmbattery_housing_end_usb.png" alt="USB-C end face of the PowerBox M Battery with USB-C socket in a raised oval bezel and a round grey button" width="300"></td></tr>
+</table>
+
+*Own photos (cropped, background removed); see "Image credits" in the [main README](../README.md#image-credits). The long axis is horizontal with the grey cap on the left, as in the image above (the second long side is shown with the housing bottom down, so its cap is on the right). Top and bottom view, the two long sides (octagonal housing with chamfered long edges), the cap end with four Technic pin holes around an orange cross-axle hub, and the opposite end with USB-C socket in an oval bezel and a round grey button. The grey cap and the white body interlock in an L shape; two small grey latch windows sit at the joint.*
+
 ---
 
 ## 9. Open questions

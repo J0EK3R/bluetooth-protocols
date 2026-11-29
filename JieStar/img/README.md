@@ -46,6 +46,10 @@ files next to them are the same photos in JPEG format and are not referenced. Th
 | `scm8_remote_front.png` / `.jpg` | SCM8 handset, front | [SCM8-Remote.md](../SCM8-Remote.md), [main README](../../README.md) |
 | `scm8_remote_top.png` / `.jpg` | SCM8 handset, top edge with shoulder buttons | [SCM8-Remote.md](../SCM8-Remote.md) |
 | `scm8_housing_perspective.png` | SCM8 housing at an angle | [SCM8.md](../SCM8.md) |
+| `scm8_housing_top.png` | SCM8 housing, top view (USB-C end up) | [SCM8.md](../SCM8.md) |
+| `scm8_housing_bottom.png` | SCM8 housing, bottom with 4 x 7 tubes | [SCM8.md](../SCM8.md) |
+| `scm8_housing_side.png` | SCM8 housing, long side (top of the housing up) | [SCM8.md](../SCM8.md) |
+| `scm8_housing_end.png` | SCM8 housing, end face with two groups of three pin holes | [SCM8.md](../SCM8.md) |
 | `scm8_board_front.png` | SCM8 board `HF-JX021RX`, front (component side) | [SCM8.md](../SCM8.md) |
 | `scm8_board_back.png` | SCM8 board, back in the case | [SCM8.md](../SCM8.md) |
 | `scm8_board_back_battery.png` | SCM8 board, back with battery in the case | [SCM8.md](../SCM8.md) |

@@ -15,9 +15,9 @@ Example – the Mould King MK4.0 Command telegram `7D 7B A7 88 88 88 88 88 88 82
 
 Step-by-step explanation of every row: [MK4.0 §5.5](MouldKing/MK4.0.md#55-byte-by-byte-comparison-ble-packet-vs-xn297l-frame-android) (table) and [MK4.0 §5.6](MouldKing/MK4.0.md#56-step-by-step-how-the-ble-manufacturer-data-is-computed) (how row ① is computed).
 
-All documents are written in Markdown and in English. Protocol details are derived from the BrickController2 source code and unit tests, datasheets and own analysis; derived (not documented) interpretations are marked as such in the documents.
+All documents are written in Markdown and in English. Protocol details are derived from the BrickController2 source code and unit tests, the official [LEGO Wireless Protocol documentation](https://lego.github.io/lego-ble-wireless-protocol-docs/) (LEGO hubs), datasheets and own analysis; derived (not documented) interpretations are marked as such in the documents.
 
-All devices described here except the Mould King **MKH4.0**, **MKH6.0** and the **DIY module** are controlled via BLE advertising (the MK4.0 handset is the radio source, not a controlled device); the MKH4.0 / MKH6.0 use a GATT connection with an ASCII command protocol and the DIY module a GATT connection with a binary command frame. The Mould King, JIESTAR and PowerBox telegrams contain a 2-byte app identifier, which the **MK4.0 evaluates (verified by own test)** and the **MK6.0 reportedly evaluates** ([discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6)): after power-on the receiver latches the app identifier of the first Connect telegram and then reacts only to Command telegrams with that identifier (no real pairing, see [MK4.0 §4](MouldKing/MK4.0.md#4-app-identifier)). For the other Mould King, JIESTAR and PowerBox modules this is not verified. The **CaDA** RaceCar is the exception: it is paired with the app identifier during discovery.
+All devices described here except the Mould King **MKH4.0**, **MKH6.0**, the **DIY module** and the **LEGO** hubs are controlled via BLE advertising (the MK4.0 handset is the radio source, not a controlled device); the MKH4.0 / MKH6.0 use a GATT connection with an ASCII command protocol, the DIY module a GATT connection with a binary command frame and the LEGO Technic Hub a GATT connection with the documented LEGO Wireless Protocol 3.0 (LWP3). The Mould King, JIESTAR and PowerBox telegrams contain a 2-byte app identifier, which the **MK4.0 evaluates (verified by own test)** and the **MK6.0 reportedly evaluates** ([discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6)): after power-on the receiver latches the app identifier of the first Connect telegram and then reacts only to Command telegrams with that identifier (no real pairing, see [MK4.0 §4](MouldKing/MK4.0.md#4-app-identifier)). For the other Mould King, JIESTAR and PowerBox modules this is not verified. The **CaDA** RaceCar is the exception: it is paired with the app identifier during discovery.
 
 ## Contents
 
@@ -84,6 +84,14 @@ Radio protocol not known yet; so far only the hardware of the XC5 receiver is do
 | <img src="CaDA/img/cjv1010_receiver_top.png" alt="" height="48"> | [CaDA/CJV1010.md](CaDA/CJV1010.md) | CJV1010 4-channel 2.4 GHz receiver / battery box | 4 ports (1 red, 2 blue, 3 black, 4 yellow), three states each: neutral / plus / minus | original 2.4 GHz handset CJV8011 only; accepts any CaDA handset without explicit pairing |
 | <img src="CaDA/img/cjv8011_remote_front.png" alt="" height="48"> | [CaDA/CJV8011.md](CaDA/CJV8011.md) | CJV8011 original 4-channel 2.4 GHz handset | 4 channels (2 levers + 2 pairs of shoulder buttons), three states each, direction-reversal switch per channel; steering-wheel variant | not BLE, not XN297L: DSSS-like frames, 64-chip codewords = 4 bits, 1 Mchip/s, 2406 / 2427 / 2446 / 2462 MHz; control = two direction masks; no smartphone emulation possible, own transmitter feasible; [capture plan](CaDA/CJV8011-Capture-Plan.md) |
 
+### LEGO
+
+The LEGO hubs are real BLE peripherals and are controlled via a **GATT connection**; recognised by the LEGO company ID `0x0397` in the advertising manufacturer data. Overview in [LEGO/README.md](LEGO/README.md).
+
+| Image | Document | Device | Channels | Transport / commands |
+|---|---|---|---|---|
+| | [LEGO/TechnicHub.md](LEGO/TechnicHub.md) | Technic Hub 88012 (Powered Up / Technic CONTROL+) | 4 LPF2 ports A–D: motor (power), servo (absolute position), stepper; internal LED, current, voltage, temperature, IMU | GATT service `00001623-1212-EFDE-1623-785FEABCD123` (characteristic `…1624…`, write + notify), LWP3 messages `len 00 type …`; device byte `0x80` |
+
 ### Chips
 
 Radio chips the protocols build on, and the other ICs found on the device boards; overview in [Chips/README.md](Chips/README.md).
@@ -132,6 +140,9 @@ Radio chips the protocols build on, and the other ICs found on the device boards
 │   ├── SCM8-Remote.md
 │   ├── SCM8-Capture-Plan.md
 │   └── img/
+├── LEGO/
+│   ├── TechnicHub.md
+│   └── img/
 ├── PowerBox/
 │   ├── A-Series.md
 │   ├── M-Battery.md
@@ -170,7 +181,7 @@ Radio chips the protocols build on, and the other ICs found on the device boards
 
 ## Image credits
 
-The device images in `*/img/*_image.png` (Mould King, JIESTAR, PowerBox, CaDA) are taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`BrickController2/UI/Images`), © István Murvai, Vít Německý and Contributors, MIT License. The device renders `*/img/*_render.png` / `*_render_iso.png` and the 3D models `*/models/*.glb` (Mould King, JIESTAR, PowerBox) are own parametric models and renders (no vendor artwork); interactive [3D viewer](https://j0ek3r.github.io/bluetooth-protocols/viewer/).
+The device images in `*/img/*_image.png` (Mould King, JIESTAR, PowerBox, CaDA) are taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`BrickController2/UI/Images`), © István Murvai, Vít Německý and Contributors, MIT License. The device renders `*/img/*_render.png` / `*_render_iso.png` and the 3D models `*/models/*.glb` (Mould King, JIESTAR, PowerBox, LEGO) are own parametric models and renders (no vendor artwork); interactive [3D viewer](https://j0ek3r.github.io/bluetooth-protocols/viewer/).
 
 The set images in `MouldKing/img/mkh4_set_*.png` are product photos from the Mould King online store ([mouldkingcorp.com](https://mouldkingcorp.com)), © Mould King, scaled down to 240 × 240 px. The image of 17025 is taken from the Mould King MK+ app.
 

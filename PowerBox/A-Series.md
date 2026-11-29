@@ -389,6 +389,16 @@ No board analysis yet. The BC2 image shows a flat module with four output connec
 
 <img src="img/powerboxaseries_image.png" alt="PowerBox A Series module" height="200">
 
+### 8.1 Housing
+
+<table>
+<tr><td align="center" valign="top"><img src="img/powerboxaseries_housing_top.png" alt="Top of the PowerBox A Series: dark grey plate with four closed PF sockets labelled A, C (top, upside down) and B, D (bottom), 12 studs, Micro-USB in an oval bezel, orange button and two slots" width="260"></td><td align="center" valign="top"><img src="img/powerboxaseries_housing_bottom.png" alt="Bottom of the PowerBox A Series: 3 x 7 hollow tubes (the two middle ones missing in the inner rows) and four round corner recesses" width="260"></td></tr>
+<tr><td align="center" valign="top" colspan="2"><img src="img/powerboxaseries_housing_side.png" alt="Long side of the PowerBox A Series: all dark grey, studs on top, seam line between the upper part and the lower body with two diagonal steps" width="520"></td></tr>
+<tr><td align="center" valign="top" colspan="2"><img src="img/powerboxaseries_housing_end.png" alt="End face of the PowerBox A Series: three Technic pin holes in the upper part, seam to the lower body" width="400"></td></tr>
+</table>
+
+*Own photos (cropped, background removed); see "Image credits" in the [main README](../README.md#image-credits). Top: four closed Power Functions style sockets (outer tabs, 2 + 2 contacts) labelled A / C (top, printed upside down) and B / D (bottom), 12 solid studs (two with a small centre hole), Micro-USB in an oval bezel, orange round button with two vertical slots. Bottom: 3 x 7 tube positions (16 hollow tubes) and four corner recesses. Long side and end face (studs at the top): all dark grey, the upper part is one brick (9.6 mm) high at the ends and steps down diagonally to a lower seam in the middle of the long side; three Technic pin holes in the end face. The housing is 4 x 8 studs in plan, 9 plates high.*
+
 ---
 
 ## 9. Open questions
