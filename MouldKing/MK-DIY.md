@@ -39,10 +39,12 @@ calculation), **likely** (marking scheme or circuit context), **unknown**.
 
 ### 1.1 Housing
 
-<img src="img/mkdiy_housing_perspective.png" alt="Mould King DIY housing at an angle" height="300">
+<table>
+<tr><td align="center" valign="top"><img src="img/mkdiy_housing_perspective.png" alt="Mould King DIY housing at an angle" width="260"></td><td align="center" valign="top"><img src="img/mkdiy_housing_top.png" alt="Top view of the DIY housing with port labels A to D, Micro-USB socket and red button with the Mould King logo" width="140"></td><td align="center" valign="top"><img src="img/mkdiy_housing_bottom.png" alt="Bottom of the DIY housing with 3 x 7 hollow tubes and four round recesses" width="140"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mkdiy_housing_side_left.png" alt="Left long side of the DIY housing with two pin holes with slots and the 2 x 2 hole panel" width="260"></td><td align="center" valign="top"><img src="img/mkdiy_housing_side_right.png" alt="Right long side of the DIY housing, mirror image of the left side" width="260"></td><td align="center" valign="top"><img src="img/mkdiy_housing_end.png" alt="End face of the DIY housing with three pin holes in the upper part and one pin hole with a slot in the lower part" width="140"></td></tr>
+</table>
 
-*Own photo. Housing with a red window showing the Mould King logo, a Micro-USB socket labelled
-`DC5V` and the four ports labelled A to D.*
+*Own photos (black housing, colour cast of the lighting corrected). Housing at an angle, top view with the four ports labelled A to D, a Micro-USB socket labelled `DC5V` and a red window with the Mould King logo, and the bottom with 3 x 7 hollow tubes. Second row: the two long sides (top of the housing up, the end face with the three pin holes at the left on the left side and at the right on the right side) and that end face. Each long side has two pin holes with slots at the end face and a rounded panel with 2 x 2 holes at the other end.*
 
 ### 1.2 Board
 

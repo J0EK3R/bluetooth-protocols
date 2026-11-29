@@ -53,6 +53,18 @@ Own photos of the MKH4.0 hub (closed and opened), cropped, scaled down, metadata
 | `mkh4_chip_bp2a835.jpg` | close-up: `BP2A835-28A2` (JL), 24.000 MHz crystal, Micro-USB, `SA8321` | [MKH4.0.md](../MKH4.0.md) |
 | `mkh4_battery.png` | battery pack `ZN 802540`, 7.4 V 600 mAh | [MKH4.0.md](../MKH4.0.md) |
 
+## Photos of the MK4.0 housing (PNG)
+
+Own photos of the MK4.0 housing, cropped, scaled down, metadata removed, background removed. The long sides are shown with the top of the housing up: `side_left` has the three-hole end face (A/B end) on the left, `side_right` has it on the right (in the top view with A/B at the top this is the left / right long side).
+
+| File | Content | Used in |
+|---|---|---|
+| `mk4_housing_top.png` | top view: ports A to D, Micro-USB, light pipe | [MK4.0.md](../MK4.0.md) |
+| `mk4_housing_bottom.png` | bottom with 3 x 7 hollow tubes and 4 round recesses | [MK4.0.md](../MK4.0.md) |
+| `mk4_housing_side_left.png` | long side, pin hole and slot at the left end | [MK4.0.md](../MK4.0.md) |
+| `mk4_housing_side_right.png` | opposite long side, pin hole and slot at the right end | [MK4.0.md](../MK4.0.md) |
+| `mk4_housing_end.png` | end face with 3 pin holes | [MK4.0.md](../MK4.0.md) |
+
 ## Product photos (PNG)
 
 | File | Content | Used in |
@@ -66,6 +78,11 @@ Own photos of the Mould King DIY module, cropped, scaled down, metadata removed,
 | File | Content | Used in |
 |---|---|---|
 | `mkdiy_housing_perspective.png` | DIY module housing, angled view | [MK-DIY.md](../MK-DIY.md), [main README](../../README.md) |
+| `mkdiy_housing_top.png` | DIY module housing, top view: ports A to D, Micro-USB, red button | [MK-DIY.md](../MK-DIY.md) |
+| `mkdiy_housing_bottom.png` | DIY module housing, bottom with 3 x 7 hollow tubes and round recesses | [MK-DIY.md](../MK-DIY.md) |
+| `mkdiy_housing_side_left.png` | DIY module housing, long side (end face with 3 holes at the left) | [MK-DIY.md](../MK-DIY.md) |
+| `mkdiy_housing_side_right.png` | DIY module housing, opposite long side (end face with 3 holes at the right) | [MK-DIY.md](../MK-DIY.md) |
+| `mkdiy_housing_end.png` | DIY module housing, end face with 4 pin holes | [MK-DIY.md](../MK-DIY.md) |
 | `mkdiy_battery.png` | LiPo battery pack ZN 802540, 7.4 V 600 mAh | [MK-DIY.md](../MK-DIY.md) |
 | `mkdiy_board_front.png` | board HF-DL4.0RX, front | [MK-DIY.md](../MK-DIY.md) |
 | `mkdiy_board_back.png` | board HF-DL4.0RX, back, in the housing part | [MK-DIY.md](../MK-DIY.md) |
@@ -106,13 +123,15 @@ Own photos of the repository author (cropped, scaled down, metadata removed).
 
 | File | Content | Used in |
 |---|---|---|
-| `mk4_housing_top.jpg` | MK4.0 housing, top view with port labels | [MK4.0.md](../MK4.0.md) |
 | `mk4_housing_perspective.jpg` | MK4.0 housing, angled view | [MK4.0.md](../MK4.0.md) |
 | `mk4_board_front.jpg` | MK4.0 receiver board HF-XKL4.0RX, front | [MK4.0.md](../MK4.0.md) |
 | `mk4_board_back.jpg` | MK4.0 receiver board HF-XKL4.0RX, back | [MK4.0.md](../MK4.0.md) |
 | `mk4_chip_2148dmc.jpg` | close-up of the SOP-16 marked 2148dMC | [MK4.0.md](../MK4.0.md) |
 | `mk4_chip_cc1130t.jpg` | close-up of the SOP-14 marked CC1130T | [MK4.0.md](../MK4.0.md) |
-| `mk6_housing_top.jpg` | MK6.0 module, top view through the transparent lid | [MK6.0.md](../MK6.0.md) |
+| `mk6_housing_top.png` | MK6.0 module, top view through the transparent lid | [MK6.0.md](../MK6.0.md) |
+| `mk6_housing_side.png` | MK6.0 module, long side (dark lower body with cross axle holes, transparent lid strip) | [MK6.0.md](../MK6.0.md) |
+| `mk6_housing_end.png` | MK6.0 module, end face (3 Technic holes in the lower body and 3 in the lid) | [MK6.0.md](../MK6.0.md) |
+| `mk6_housing_bottom.png` | MK6.0 module, bottom (4 x 6 tubes, corner recesses, end tabs) | [MK6.0.md](../MK6.0.md) |
 | `mk6_housing_perspective.jpg` | MK6.0 module, angled view | [MK6.0.md](../MK6.0.md) |
 | `mk6_chip_rf.jpg` | MK6.0 board, close-up of the right half: Panchip RF chip, crystal, antenna, LDO, LEDs | [MK6.0.md](../MK6.0.md) |
 | `mk6_chip_left.jpg` | MK6.0 board, close-up of the left half: CC1130T, push button, Micro-USB, battery pads | [MK6.0.md](../MK6.0.md) |

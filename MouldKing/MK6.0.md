@@ -441,10 +441,12 @@ The BC2 image shows the board in a transparent housing with six output connector
 ### 8.1 Housing (lid on)
 
 <table>
-<tr><td align="center" valign="top"><img src="img/mk6_housing_top.jpg" alt="Top view of the MK6.0 module through the transparent lid" width="203"></td><td align="center" valign="top"><img src="img/mk6_housing_perspective.jpg" alt="Angled view of the MK6.0 module showing the housing shape" width="325"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mk6_housing_top.png" alt="Top view of the MK6.0 module through the smoky transparent lid, with the Mould King logo button and the ports A to F" width="190"></td><td align="center" valign="top"><img src="img/mk6_housing_perspective.jpg" alt="Angled view of the MK6.0 module showing the housing shape" width="325"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mk6_housing_side.png" alt="Long side of the MK6.0 module: dark lower body with two cross-shaped axle holes, transparent lid strip on top" width="340"></td><td align="center" valign="top"><img src="img/mk6_housing_end.png" alt="End face of the MK6.0 module: three Technic holes in the dark lower body and three in the transparent lid" width="270"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mk6_housing_bottom.png" alt="Bottom of the MK6.0 module with 4 x 6 hollow tubes, corner recesses and end tabs" width="190"></td><td></td></tr>
 </table>
 
-*Top view (left) and angled view (right) of the module with the lid on. Top view: Mould King logo at the top end, six output sockets (three per long side, each with two rows of 3 pins), push button and Micro-USB socket at the bottom edge, board label `JM6.0R` printed twice, `B+` / `B-` marks next to the USB socket. Angled view: housing shape, round brick-stud openings on the lid and round openings in the end wall. Own photos.*
+*Top row: top view through the lid (left) and angled view (right). Top view: transparent Mould King logo button at the top end, six output sockets (three per long side, each with two rows of 3 pins) labelled F / E, D / C and B / A from top to bottom (letters moulded into the lid sides), 12 rings in the lid, push button and Micro-USB socket `HF-XN6.0RX` at the bottom edge, board label `JM6.0R` printed twice. Middle row: long side (dark lower body with a cross-shaped axle hole near each end and the transparent lid strip on top, lid at the top of the picture) and end face (three Technic holes in the lower body, three more in the lid). Bottom row: underside with 4 x 6 hollow tubes, four round corner recesses and a notched tab at each end. The housing is 5 x 9 studs in plan (counted from the tube grid) and about 4 bricks high. Own photos.*
 
 The lid carries round openings (brick-stud style) above the board and the end walls have round openings, so the module can be mounted on bricks. Interpretation, not confirmed: the six sockets are the six motor/light outputs A-F.
 

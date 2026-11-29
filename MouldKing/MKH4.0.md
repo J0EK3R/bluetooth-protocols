@@ -518,8 +518,8 @@ Own photos of the closed hub; part functions are interpretations unless stated o
 - **Housing**: white lid with light-grey lower shell. The lid carries 12 hollow round studs (4 + 2 + 2 + 4 in the top view) like a brick.
 - **Ports**: four 6-pin sockets (two rows of 3 pins each), two at each end of the lid. The letters `A` and `B` (one end) and `D` and `C` (other end) are moulded into the lid next to them.
 - **Micro-USB and button**: a Micro-USB socket in an oval opening in the middle of the lid with the marking `DC5V` next to it (partly mirrored in the photo), below it a square light-grey button (probably also the light pipe) with the marking `ON/OFF` and a power symbol. Small dots next to both are probably openings for LEDs or the button; not confirmed.
-- **Sides**: the long side shows the grey shell and the white lid with a round pin hole and a rectangular slot; the end face has three round pin holes in the white part and a plain grey part.
-- **Bottom**: grey plate with 3 x 7 anti-studs (tubes), four round holes at the corners (probably screw holes) and a tiny hole in one anti-stud.
+- **Sides**: the long side shows the grey shell and the white lid with a round pin hole and a rectangular slot near the end face. The boundary between white and grey is stepped: a diagonal step near the pin hole end and a rounded bump at the other end. The end face has three round pin holes in the white part and a plain grey part below a straight split.
+- **Bottom**: grey plate with 3 x 7 anti-studs (tubes), two round recesses in the corners at one end and two at the opposite end wall (probably screw or ejector positions) and a tiny hole in one anti-stud.
 - Observation only: the overall layout (brick-style lid with studs, six-pin sockets, Micro-USB and button in the middle) is similar to the other Mould King modules, e.g. the [MK6.0](MK6.0.md#81-housing-lid-on).
 
 ### 7.2 Board
