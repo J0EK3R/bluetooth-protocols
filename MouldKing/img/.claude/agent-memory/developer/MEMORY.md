@@ -1,0 +1,1 @@
+- [Photo review workflow](device_renders_photo_review.md) — compare tool, finals script, photo pitfalls
