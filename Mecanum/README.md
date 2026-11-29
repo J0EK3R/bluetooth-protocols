@@ -10,6 +10,6 @@ The next step is a capture of the remote control.
 
 | Image | File | Content |
 |---|---|---|
-| <img src="img/mecanum_housing_top.jpg" alt="" height="48"> | [Mecanum.md](Mecanum.md) | Mecanum chassis – housing, ports `A` … `D`, USB-C, ON/OFF switch; inside: receiver module `JF-LK03B` (`VIN` / `GND` / `DAT`), main board, 4 motors, Li-ion cell; radio protocol still open |
+| <img src="img/mecanum_housing_top.jpg" alt="" height="48"> | [Mecanum.md](Mecanum.md) | Mecanum chassis – housing, ports `A` … `D`, USB-C, ON/OFF switch; inside: main board `JF-LK03R-2.4G` (unmarked SOP-16 radio chip, 24 MHz crystal, 2 x `SA8302`, `TC4056A`), module `JF-LK03B`, 4 motors, Li-ion cell; radio protocol still open |
 | <img src="img/mecanum_remote_front.jpg" alt="" height="48"> | [Mecanum-Remote.md](Mecanum-Remote.md) | original 2.4 GHz remote control – housing, board `JF-LK03T-2.4G` (unmarked SOP-16, 24 MHz crystal, PCB antenna), controls; capture planned |
 |  | [img/](img/README.md) | photos used by these documents |

@@ -46,7 +46,7 @@ is **not known yet** (see section 5).
 
 | Property | Value |
 |---|---|
-| Board name | `JF-LK03T-2.4G` (silkscreen); the receiver module in the chassis is `JF-LK03B` ([Mecanum.md §3](Mecanum.md#3-inside)) |
+| Board name | `JF-LK03T-2.4G` (silkscreen); the receiver in the chassis is the main board `JF-LK03R-2.4G` ([Mecanum.md §3.2](Mecanum.md#32-main-board-jf-lk03r-24g)) |
 | Controller / RF | 1 x SOP-16 IC, **no readable marking** (see 3.1) |
 | Crystal | 24.000 MHz (SMD, marking `24.000` / `MHZ`, silkscreen `Y`) |
 | Antenna | PCB meander antenna along one long edge, fed via the matching parts `C1` … `C3` |
@@ -63,7 +63,8 @@ The only IC is an unmarked SOP-16 (pin 1 dot visible, no laser marking). Togethe
 matching network and the PCB antenna this looks like a single-chip 2.4 GHz transmitter with integrated MCU. The
 [XN297L](../Chips/XN297L.md)-compatible chips of the [MK4.0 handset](../MouldKing/MK4.0-Remote.md) and the
 [SCM8 handset](../JieStar/SCM8-Remote.md) are a possible match, but this is **not confirmed**; the capture
-(section 5) has to show the frame format.
+(section 5) has to show the frame format. The chassis main board `JF-LK03R-2.4G` carries the same kind of unmarked
+SOP-16 with a 24 MHz crystal and PCB antenna.
 
 ## 4. Controls → ports (interpretation)
 
@@ -84,8 +85,8 @@ values per port. To be checked by the capture.
    otherwise search the 2.4 GHz band with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md)
    (the 24 MHz crystal and the single-chip layout point towards an XN297L-type link).
 2. Record power-on and binding of the remote and the chassis (frequency, address).
-   In parallel, record the `DAT` line of the receiver module `JF-LK03B` in the chassis with a logic analyzer
-   ([Mecanum.md §3](Mecanum.md#3-inside)): it shows what the receiver delivers to the main board.
+   Optionally record the `DAT` line from the main board to the module `JF-LK03B` with a logic analyzer
+   ([Mecanum.md §3](Mecanum.md#3-inside)) as a side channel (probable: sound / light commands).
 3. Record each of the 10 buttons on its own, then combinations (two pads at the same time).
 4. Map telegram bytes to ports `A` … `D` and to the wheels of the [chassis](Mecanum.md).
 

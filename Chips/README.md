@@ -24,6 +24,7 @@ Overview: [../README.md](../README.md).
 |---|---|---|
 | <img src="img/sa8321_chip.jpg" alt="" height="48"> | [SA8321.md](SA8321.md) | Sytatek SA8321 single-channel H-bridge (SOP-8) – MK6.0, MKH4.0, DIY module |
 | <img src="img/sa8317e_chip.jpg" alt="" height="48"> | [SA8317E.md](SA8317E.md) | Sytatek SA8317E single-channel H-bridge (SOP-8) – SCM8 |
+| <img src="img/sa8302_chip.jpg" alt="" height="48"> | [SA8302.md](SA8302.md) | Sytatek SA8302 motor driver (SOP-16) – Mecanum chassis |
 | <img src="img/mx616_chip.jpg" alt="" height="48"> | [MX616.md](MX616.md) | `MX616` motor driver (SOP-16) – CaDA CJV1010 |
 | <img src="img/mx6208_chip.jpg" alt="" height="48"> | [MX6208.md](MX6208.md) | `MX6208` motor driver (SOP-8) – XPBlock XC5 |
 

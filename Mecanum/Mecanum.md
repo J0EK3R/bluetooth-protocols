@@ -48,34 +48,58 @@ Port assignment of `A` … `D` to the wheels (front/rear, left/right) and the mo
 
 ## 3. Inside
 
-The housing opens into a top shell and a bottom shell. Own photo of the opened chassis and close-ups; the
-description is an interpretation of what is visible.
+The housing opens into a top shell and a bottom shell. Own photos; part functions are interpretations unless stated
+otherwise.
 
 <table>
-<tr><td align="center" valign="top" rowspan="2"><img src="img/mecanum_housing_open.jpg" alt="Opened chassis: top shell with receiver module (left), bottom shell with four motors, main board and battery (right)" width="350"></td><td align="center" valign="top"><img src="img/mecanum_rx_module.jpg" alt="Receiver module JF-LK03B with pads VIN, GND, DAT" width="250"></td></tr>
-<tr><td align="center" valign="top"><img src="img/mecanum_board_main.jpg" alt="Main board with four 2-pin motor connectors" width="250"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mecanum_housing_open.jpg" alt="Opened chassis: top shell with the small module JF-LK03B (left), bottom shell with four motors, main board and battery (right)" width="350"></td><td align="center" valign="top"><img src="img/mecanum_housing_bottom_open.jpg" alt="Bottom shell with the main board JF-LK03R-2.4G and the four motors lifted out" width="180"></td></tr>
 </table>
 
-*Opened chassis (left: top shell, right: bottom shell), receiver module and main board. Own photos, cropped.*
+*Opened chassis (left: top shell, right: bottom shell) and the bottom shell with the motors lifted out. Own photos, cropped.*
 
-<img src="img/mecanum_battery.jpg" alt="Cylindrical Li-ion cell" height="200">
-
-*Battery cell. Own photo, cropped.*
+### 3.1 Overview
 
 | Part | Observation |
 |---|---|
-| Receiver module | separate small board **`JF-LK03B`** screwed into the top shell, 3 wired pads `VIN`, `GND`, `DAT` (red / black / white wires to the main board); a short bent wire across the board (probable: antenna); the IC sits on the hidden side. The name matches the remote board `JF-LK03T-2.4G` ([Mecanum-Remote.md](Mecanum-Remote.md)) – probable: `T` = transmitter, `B` = receiver of the same set |
-| Main board | in the middle of the bottom shell between the motors, held by 2 screws; partly readable silkscreen `…K…2.4G…` and the letters `B`, `A`; 4 white 2-pin connectors, one per motor (red / black wires), an electrolytic capacitor; the IC side is covered by the wires and has not been inspected |
-| Motors | 4 small DC motors, one per corner, each in a black gearbox housing that ends in the orange axle output |
-| Battery | 1 cylindrical Li-ion cell, held by a foam ring; label partly readable: `Cylindrical Lithium-ion`, `Model:18500 900mAh` (probable reading), the rest is covered |
-| Switch | orange part next to the lower-left gearbox (probable: the ON/OFF slide switch seen from inside) |
-| Top shell | round mount with a ring of holes under the sound holes of the top (probable: speaker mount; no speaker visible in it) |
+| Main board | **`JF-LK03R-2.4G`**, date `2025.04.23` (silkscreen), in the middle of the bottom shell, 2 screws; carries the radio, the motor drivers, the charger and the USB-C socket (see 3.2) |
+| Second module | small board **`JF-LK03B`** screwed into the top shell under the sound holes, pads `VIN`, `GND`, `DAT`, connected with red / black / white wires to a 3-pin connector of the main board; a short bent wire across the board; IC on the hidden side (not inspected). Function unknown – probable: sound or light module driven by the main board over `DAT` (it sits at the speaker mount) |
+| Motors | 4 small DC motors, one per corner, each in a black gearbox housing ending in the orange axle output; each motor has an orange ceramic capacitor `104` (100 nF) soldered across its terminals (interference suppression); 2-pin connectors on the main board |
+| Battery | 1 cylindrical Li-ion cell, held by a foam ring; label partly readable: `Cylindrical Lithium-ion`, `Model:18500 900mAh` (probable reading) |
+| Top shell | round mount with a ring of holes under the sound holes of the top (probable: speaker mount; no speaker visible) |
 
-**Consequence for the analysis:** the radio part is a separate module that hands its result to the main board over a
-single data line `DAT`. Besides the radio capture, this line can be recorded with a logic analyzer (`DAT` against
-`GND`) to see what the receiver delivers per button press – see [Mecanum-Remote.md §5](Mecanum-Remote.md#5-planned-measurements).
+Board family: remote `JF-LK03T-2.4G` (`T` = transmitter, [Mecanum-Remote.md](Mecanum-Remote.md)), chassis main board
+`JF-LK03R-2.4G` (`R` = receiver), plus the module `JF-LK03B` – probable reading of the suffixes, not confirmed.
+
+### 3.2 Main board `JF-LK03R-2.4G`
+
+<table>
+<tr><td align="center" valign="top" rowspan="2"><img src="img/mecanum_board_front.jpg" alt="Main board JF-LK03R-2.4G, component side" width="350"></td><td align="center" valign="top"><img src="img/mecanum_chip_drivers.jpg" alt="Close-up: TC4056A, two SA8302, slide switch, HT33" width="250"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mecanum_chip_rf.jpg" alt="Close-up: unmarked SOP-16, 24 MHz crystal, USB-C socket" width="250"></td></tr>
+</table>
+
+*Main board, component side, and two close-ups. Own photos.*
+
+| Marking | Package | Function (interpretation) |
+|---|---|---|
+| none (unmarked) | SOP-16 | **radio receiver + controller** (probable): next to the 24 MHz crystal and fed to the PCB meander antenna – the same arrangement as the unmarked SOP-16 on the remote board; not identified |
+| `24.000` / `HG.68D` | SMD crystal, 4 pads | 24 MHz reference for the radio chip |
+| – | PCB meander antenna | at the board edge next to the USB-C socket |
+| [`SA8302`](../Chips/SA8302.md) / `6012` | SOP-16, 2 x | motor drivers (probable: two channels each → 4 motors); Sytatek hexagon logo |
+| `TC4056A` / `26077310` | SOP-8 | Li-ion linear charger (TC4056A family); the `122` resistor next to it (1.2 kΩ) is probably the charge-current setting, which fits the `5V1A` mark on the housing |
+| `HT33` | SOT-23 | probable: 3.3 V LDO regulator for the radio chip |
+| – | USB-C socket | charging input (`5V1A`) |
+| – | slide switch | ON/OFF |
+| `LED1`, `LED` | SMD LEDs with `101` / `102` series resistors | probable: charge status and power / link indicator |
+| `104`, `473`, `472` x 2, `2R2` | SMD resistors | around the radio chip and the USB-C socket (CC pull-downs probable for the `472`s at the USB-C pins) |
+| `GND`, `+5V`, `B+` | pads | supply pads; `B+` at the battery side |
+| `A`, `B` | silkscreen | next to two of the motor connectors (port assignment of the connectors still to be checked) |
+
+**Consequence for the analysis:** the chassis receives the remote directly on its main board (RF chip + 24 MHz
+crystal + PCB antenna), mirroring the remote board. The `DAT` line to the module `JF-LK03B` carries something the
+main board sends out (sound / light commands probable), not the radio data. It can still be recorded with a logic
+analyzer as a side channel.
 
 ## 4. Remote control
 
-The chassis comes with its own 2.4 GHz handset (board `JF-LK03T-2.4G`, 2 x AAA, two cross pads for ports `A` … `D`); the matching receiver module `JF-LK03B` sits in the chassis (section 3).
+The chassis comes with its own 2.4 GHz handset (board `JF-LK03T-2.4G`, 2 x AAA, two cross pads for ports `A` … `D`); the matching receiver is the chassis main board `JF-LK03R-2.4G` (section 3.2).
 Hardware and the plan for the captures: [Mecanum-Remote.md](Mecanum-Remote.md).
