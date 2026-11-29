@@ -76,6 +76,14 @@ Radio protocol not known yet; so far only the hardware of the XC5 receiver is do
 |---|---|---|---|---|
 | <img src="XPBlock/img/xc5_housing_perspective.png" alt="" height="48"> | [XPBlock/XC5.md](XPBlock/XC5.md) | XC5 receiver (board `JM060RX V2.1`) | 6 motor outputs `A` … `F` (6 pins each) | hardware only: components, battery; radio protocol and controller chip still open |
 
+### Mecanum
+
+Radio protocol not known yet; so far only the housing of the Mecanum chassis is documented (own photos). Captures of its original remote control are planned.
+
+| Image | Document | Device | Channels | Notes |
+|---|---|---|---|---|
+| <img src="Mecanum/img/mecanum_housing_top.jpg" alt="" height="48"> | [Mecanum/Mecanum.md](Mecanum/Mecanum.md) | Mecanum chassis (4 built-in motors for mecanum wheels, own remote control) | 4 motor outputs `A` … `D` | housing only; radio protocol and remote control still open |
+
 ### CaDA
 
 | Image | Document | Device | Channels | Notes |
@@ -151,6 +159,9 @@ Radio chips the protocols build on, and the other ICs found on the device boards
 ├── XPBlock/
 │   ├── XC5.md
 │   └── img/
+├── Mecanum/
+│   ├── Mecanum.md
+│   └── img/
 ├── Tools/
 │   ├── nRF52840-MDK-USB-Dongle.md   # the USB stick both tools run on
 │   ├── Reverse-Engineering-Guide.md # how to decode a new device together with an AI
@@ -188,7 +199,7 @@ The set images in `MouldKing/img/mkh4_set_*.png` are product photos from the Mou
 
 The image `MouldKing/img/mk4_remote_front.png` is cut out of a product photo on the [amazon.de product page](https://www.amazon.de/Mould-King-wiederaufladbarer-Fernbedienung-programmierbar/dp/B09KY8LL3Y) (MK4.0 handset with receiver), © Mould King / seller, background removed and scaled down.
 
-The board photos `MouldKing/img/mk4_board_*.jpg` and `MouldKing/img/mk4_chip_*.jpg`, the housing photos `MouldKing/img/mk4_housing_*`, the MK6.0 housing photos `MouldKing/img/mk6_housing_*`, the MK6.0 board photos `MouldKing/img/mk6_board_*.png` and `MouldKing/img/mk6_chip_*.jpg`, the Mould King DIY module photos `MouldKing/img/mkdiy_*`, the MKH4.0 housing, board and battery photos `MouldKing/img/mkh4_{housing,board,chip}_*` and `MouldKing/img/mkh4_battery.png`, the CaDA CJV1010 / CJV8011 photos `CaDA/img/cjv1010_{housing,board,chip}_*`, `CaDA/img/cjv1010_battery.png` and `CaDA/img/cjv8011_{housing,board,chip}_*`, the CaDA RaceCar chassis photos `CaDA/img/racecar_chassis_*`, the PowerBox M Battery housing photos `PowerBox/img/powerboxmbattery_housing_*`, the LEGO WeDo 2.0 housing photos `LEGO/img/wedo2_housing_*`, the LEGO Technic Hub housing and battery photos `LEGO/img/technichub_{housing,base,battery}_*`, and the JIESTAR SCM8 photos `JieStar/img/scm8_{receiver,remote,housing,board,chip,battery}_*`, the XPBlock XC5 photos `XPBlock/img/xc5_{housing,board,chip}_*` are own photos of the repository author (cropped, scaled down, metadata removed; free-standing objects with the background removed).
+The board photos `MouldKing/img/mk4_board_*.jpg` and `MouldKing/img/mk4_chip_*.jpg`, the housing photos `MouldKing/img/mk4_housing_*`, the MK6.0 housing photos `MouldKing/img/mk6_housing_*`, the MK6.0 board photos `MouldKing/img/mk6_board_*.png` and `MouldKing/img/mk6_chip_*.jpg`, the Mould King DIY module photos `MouldKing/img/mkdiy_*`, the MKH4.0 housing, board and battery photos `MouldKing/img/mkh4_{housing,board,chip}_*` and `MouldKing/img/mkh4_battery.png`, the CaDA CJV1010 / CJV8011 photos `CaDA/img/cjv1010_{housing,board,chip}_*`, `CaDA/img/cjv1010_battery.png` and `CaDA/img/cjv8011_{housing,board,chip}_*`, the CaDA RaceCar chassis photos `CaDA/img/racecar_chassis_*`, the PowerBox M Battery housing photos `PowerBox/img/powerboxmbattery_housing_*`, the LEGO WeDo 2.0 housing photos `LEGO/img/wedo2_housing_*`, the LEGO Technic Hub housing and battery photos `LEGO/img/technichub_{housing,base,battery}_*`, and the JIESTAR SCM8 photos `JieStar/img/scm8_{receiver,remote,housing,board,chip,battery}_*`, the XPBlock XC5 photos `XPBlock/img/xc5_{housing,board,chip}_*`, the Mecanum chassis photos `Mecanum/img/mecanum_housing_*` are own photos of the repository author (cropped, scaled down, metadata removed; free-standing objects with the background removed).
 
 The product photos `CaDA/img/cjv1010_receiver_*.png` and `CaDA/img/cjv8011_remote_*.png` are taken from the klemmshop.de product pages ([CJV1010](https://www.klemmshop.de/CaDA-CJV1010-Klemmbaustein-4-Kanal-Empfaenger-/-Akkubox-24-GHz), [CJV8011](https://www.klemmshop.de/CaDA-CJV8011-Klemmbaustein-4-Kanal-Fernsteuerung-24-GHz_2?lang=eng)), © CaDA / klemmshop.de, scaled down to 400 × 400 px (background removed and cropped).
 
