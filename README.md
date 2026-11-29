@@ -83,7 +83,7 @@ Radio protocol not known yet; so far the hardware of the Mecanum chassis and its
 | Image | Document | Device | Channels | Notes |
 |---|---|---|---|---|
 | <img src="Mecanum/img/mecanum_housing_top.jpg" alt="" height="48"> | [Mecanum/Mecanum.md](Mecanum/Mecanum.md) | Mecanum chassis (4 built-in motors for mecanum wheels, own remote control) | 4 motor outputs `A` … `D` | hardware only: main board `JF-LK03R-2.4G` (unmarked SOP-16 radio chip, 24 MHz crystal, 2 x `SA8302` motor drivers, `TC4056A` charger), 4 motors, Li-ion cell; radio protocol still open |
-| <img src="Mecanum/img/mecanum_remote_front.jpg" alt="" height="48"> | [Mecanum/Mecanum-Remote.md](Mecanum/Mecanum-Remote.md) | Mecanum original 2.4 GHz remote control (board `JF-LK03T-2.4G`) | 2 cross pads (`A`/`B`, `C`/`D`) + 2 buttons | hardware only: unmarked SOP-16, 24 MHz crystal, PCB antenna; capture planned |
+| <img src="Mecanum/img/mecanum_remote_front.jpg" alt="" height="48"> | [Mecanum/Mecanum-Remote.md](Mecanum/Mecanum-Remote.md) | Mecanum original 2.4 GHz remote control (board `JF-LK03T-2.4G`) | 2 cross pads (`A`/`B`, `C`/`D`) + 2 buttons | hardware only: unmarked SOP-16, 24 MHz crystal, PCB antenna; [capture plan](Mecanum/Mecanum-Capture-Plan.md) |
 
 ### CaDA
 
@@ -164,6 +164,7 @@ Radio chips the protocols build on, and the other ICs found on the device boards
 ├── Mecanum/
 │   ├── Mecanum.md
 │   ├── Mecanum-Remote.md
+│   ├── Mecanum-Capture-Plan.md
 │   └── img/
 ├── Tools/
 │   ├── nRF52840-MDK-USB-Dongle.md   # the USB stick both tools run on

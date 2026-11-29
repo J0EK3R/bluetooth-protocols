@@ -90,4 +90,4 @@ values per port. To be checked by the capture.
 3. Record each of the 10 buttons on its own, then combinations (two pads at the same time).
 4. Map telegram bytes to ports `A` … `D` and to the wheels of the [chassis](Mecanum.md).
 
-Results will be added here following the [reverse engineering guide](../Tools/Reverse-Engineering-Guide.md).
+Detailed runs with all sniffer settings: [Mecanum-Capture-Plan.md](Mecanum-Capture-Plan.md). Results will be added here following the [reverse engineering guide](../Tools/Reverse-Engineering-Guide.md).
