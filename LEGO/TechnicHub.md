@@ -3,7 +3,10 @@
 > Source: official [LEGO Wireless Protocol 3.0.00 documentation](https://lego.github.io/lego-ble-wireless-protocol-docs/) (LWP3); [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) (branch `main`, LEGO code identical to upstream `vicocz/default`) – `DeviceManagement/TechnicHubDevice.cs`, `ControlPlusDevice.cs`, `Lego/WirelessProtocolBasedDevice.cs`, `Lego/LegoDeviceManager.cs`, `Lego/Lego.cs`, `Protocols/LegoWirelessProtocol.cs`, `UI/Controls/Devices/TechnicHubChannelSelectorView.xaml` and `BrickController2.Tests/DeviceManagement/Lego/LegoDeviceManagerTests.cs`; hub-specific port and IO type IDs that the LWP3 document does not list: [sharpbrick/docs](https://github.com/sharpbrick/docs) (`hubs/technicmediumhub.md`, `README.md`, `devices/*.md`) and [node-poweredup](https://github.com/nathankellenicki/node-poweredup) (`src/hubs/technicmediumhub.ts`, `src/consts.ts`); hardware: [LEGO product page 88012](https://www.lego.com/product/technic-hub-88012), [Brickset 88012-1](https://brickset.com/sets/88012-1/Technic-Hub), [Pybricks Technic Hub API](https://docs.pybricks.com/en/latest/hubs/technichub.html).
 > Last updated: 2026-11-29
 
-<!-- images: own renders and photos are added by the render team -->
+<img src="img/technichub_render.png" alt="LEGO Technic Hub (own 3D render, top view)" height="180"> <img src="img/technichub_render_iso.png" alt="LEGO Technic Hub (own 3D render, 3/4 view)" height="180">
+
+*Images: own 3D renders (`img/technichub_render.png` top view, `img/technichub_render_iso.png` standard 3/4 view; parametric model, no vendor artwork). The 3D model contains the detachable battery block as a separate part.*
+
 [3D view](https://j0ek3r.github.io/bluetooth-protocols/viewer/#technichub)
 
 ## Overview
@@ -14,6 +17,7 @@
 | Transport | **BLE GATT connection** (the hub is a BLE peripheral), LEGO Wireless Protocol 3.0 (LWP3) |
 | GATT | service `00001623-1212-EFDE-1623-785FEABCD123`, one characteristic `00001624-1212-EFDE-1623-785FEABCD123` (write + notify) |
 | Scan identification | manufacturer data with LEGO company ID `0x0397`, system type / device number byte `0x80` |
+| Size | 9 modules (71.8 mm) long, 28.8 mm (9 plates) high: light-grey shell with a 5 × 5 module lobe (buttons, ports) and a raised 7 × 4 module block, dark-grey lower body 5 plates; four dark ears (8 modules / about 66 mm wide in total) with two pin holes and one Technic hole each; counted on own photos |
 | External ports | 4 LPF2 (Powered Up) ports **A**, **B**, **C**, **D** (port IDs `0x00` … `0x03`) |
 | Internal ports | RGB status LED, current, voltage, 2 × temperature, accelerometer, gyro, tilt, gesture (port IDs `0x32` … `0x64`, see section 5) |
 | Power | 6 × AA batteries (not included, according to the LEGO product page) |
@@ -28,6 +32,25 @@ nothing has to be reverse engineered at the frame layer. This document therefore
 like BrickController2 actually uses, with the exact bytes it sends.
 
 Sold separately as 88012 since 2020 ([Brickset](https://brickset.com/sets/88012-1/Technic-Hub): theme Powered Up, LEGO item numbers NA 6395069 / EU 6318493); the same hub is part of the Technic CONTROL+ sets. According to the LEGO product page it works with the Technic CONTROL+ app and the Powered Up app.
+
+## Housing
+
+<table>
+<tr><td align="center" valign="top"><img src="img/technichub_housing_top.png" alt="Top of the Technic Hub: stepped light-grey shell, port markings C A / D B, green button, light pipe, LEGO logo frame, four dark ears" width="320"></td><td align="center" valign="top"><img src="img/technichub_housing_bottom.png" alt="Bottom of the Technic Hub: battery cover with four screws and three rows of five slots, four ears with pin holes" width="320"></td></tr>
+<tr><td align="center" valign="top"><img src="img/technichub_housing_end_a.png" alt="Port side of the Technic Hub with two LPF2 sockets, ears with Technic holes and the ribbed battery latch" width="320"></td><td align="center" valign="top"><img src="img/technichub_housing_end_b.png" alt="Opposite port side of the Technic Hub with two LPF2 sockets" width="320"></td></tr>
+<tr><td align="center" valign="top"><img src="img/technichub_housing_side_left.png" alt="First long side of the Technic Hub with stepped dark-grey lower body and light-grey shell" width="320"></td><td align="center" valign="top"><img src="img/technichub_housing_side_right.png" alt="Second long side of the Technic Hub" width="320"></td></tr>
+</table>
+
+*Own photos (cropped, background removed); see "Image credits" in the [main README](../README.md#image-credits). Top and bottom view as photographed, side faces with the top of the housing up. The four ports A, C (one side) and B, D (other side) are LPF2 (Powered Up) sockets with six contacts, marked with moulded frames on the lobe; the button is green and square, the light pipe is a grey slot at the lobe end.*
+
+### Battery block
+
+<table>
+<tr><td align="center" valign="top"><img src="img/technichub_base_open.png" alt="Technic Hub base without the battery block: battery bay with screw bosses, spring contacts and moulded markings" width="260"></td><td align="center" valign="top"><img src="img/technichub_battery_inside.png" alt="Battery block, inner side: three channels with springs and contact plates, AA 1.5V and plus / minus markings" width="260"></td><td align="center" valign="top"><img src="img/technichub_battery_cover_outside.png" alt="Battery cover, outside: four screws, three rows of five slots" width="200"></td><td align="center" valign="top"><img src="img/technichub_battery_cover_inside.png" alt="Battery cover, inside: ribs and slots" width="200"></td></tr>
+<tr><td align="center" valign="top" colspan="2"><img src="img/technichub_battery_side.png" alt="Battery block, long side with the ribbed latch tab" width="420"></td><td align="center" valign="top"><img src="img/technichub_battery_end.png" alt="Battery block, end face with contact windows" width="200"></td><td align="center" valign="top"><img src="img/technichub_battery_end2.png" alt="Battery block, other end face with latch" width="200"></td></tr>
+</table>
+
+*Own photos (cropped, background removed). The hub takes 6 × AA (LR06) cells in a detachable battery block that is clipped to the bottom of the hub; the cells sit in three channels with springs and contact plates, the cover is held by four screws and has 3 × 5 slots. Visible in the empty battery bay: model `Hub No. 2`, `IC: 3072A-22127`, `FCC ID: NPI-22127`.*
 
 ---
 
@@ -521,7 +544,6 @@ LWP3 hubs in `ControlPlusDevice` / `WirelessProtocolBasedDevice`.
 
 ## 10. Open questions
 
-- Dimensions of the hub in studs / modules (no reliable public source found; to be measured on the real hub by the render team).
 - Exact advertising data of a real Technic Hub (bytes after the system type, default device name), and whether the hub answers
   property `0x0B` with `0x80`.
 - Byte order and bit meaning of the uint16 pointer in *Port Value (CombinedMode)* – BC2 evaluates only byte 5 (section 4.3).

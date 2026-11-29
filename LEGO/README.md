@@ -11,5 +11,5 @@ documented [LEGO Wireless Protocol 3.0](https://lego.github.io/lego-ble-wireless
 
 | Image | File | Content |
 |---|---|---|
-|  | [TechnicHub.md](TechnicHub.md) | Technic Hub 88012 – LWP3 over GATT, 4 LPF2 ports A–D, internal LED / current / voltage / temperature / IMU ports; advertising (`0x0397`, device byte `0x80`), message format, motor, servo and stepper commands as BrickController2 sends them |
+| <img src="img/technichub_render.png" alt="" height="48"> | [TechnicHub.md](TechnicHub.md) | Technic Hub 88012 – LWP3 over GATT, 4 LPF2 ports A–D, internal LED / current / voltage / temperature / IMU ports; advertising (`0x0397`, device byte `0x80`), message format, motor, servo and stepper commands as BrickController2 sends them |
 | <img src="img/wedo2_render.png" alt="" height="48"> | [WeDo2.md](WeDo2.md) | WeDo 2.0 Smarthub – hardware page (housing, photos, dimensions); the BLE GATT protocol is not documented here yet |
