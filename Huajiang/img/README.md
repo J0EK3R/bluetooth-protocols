@@ -1,4 +1,4 @@
-# Mecanum – Images
+# Huajiang – Images
 
 Images used by the documents in [../](../README.md). Credits: see "Image credits" in the
 [main README](../../README.md#image-credits).

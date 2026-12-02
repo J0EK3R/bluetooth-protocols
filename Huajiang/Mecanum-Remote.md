@@ -1,6 +1,6 @@
-# Mecanum Chassis – Remote Control (Hardware and radio parameters)
+# Huajiang Mecanum Chassis – Remote Control (Hardware and radio parameters)
 
-> Source: own photos of the closed and opened remote control (sections 1 … 4); captures of 2026-12-01 / 2026-12-02 with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md) (firmware 2.1, XN297L and BLE interface) for section 5. Part functions are interpretations unless stated otherwise.
+> Source: own photos of the closed and opened remote control (sections 1 … 4); button labels and meanings of the assembly and operation manual ([Mecanum-Manual.md](Mecanum-Manual.md)) in sections 2 and 4, marked "per manual"; captures of 2026-12-01 / 2026-12-02 with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md) (firmware 2.1, XN297L and BLE interface) for section 5. Part functions are interpretations unless stated otherwise.
 > Status: **analysis closed** – radio parameters partly measured, frame format not decodable with the available tools (section 6).
 > Last updated: 2026-12-02
 
@@ -18,8 +18,8 @@ Chassis: [Mecanum.md](Mecanum.md).
 
 ## 1. Overview
 
-A brick-styled handset in white with orange buttons: two cross-shaped button pads (ports `A` / `B` and `C` / `D`),
-two square buttons, an ON/OFF slide switch and two AAA cells. The board is labelled **`JF-LK03T-2.4G`** and carries a
+A brick-styled handset in white with orange buttons: two cross-shaped button pads (marks `A` / `B` and `C` / `D`;
+per the manual motion commands, not ports – section 4), two square buttons, an ON/OFF slide switch and two AAA cells. The board is labelled **`JF-LK03T-2.4G`** and carries a
 single 16-pin IC, a **24.000 MHz** crystal and a PCB meander antenna, i.e. a 2.4 GHz transmitter. The remote does **not** use BLE: it transmits a proprietary 2.4 GHz signal on four
 channels (2408 / 2424 / 2440 / 2456 MHz), most likely at 250 kbps, which the nRF52840-based sniffer cannot
 demodulate (section 5). The analysis is closed (section 6).
@@ -35,8 +35,8 @@ demodulate (section 5). The analysis is closed (section 6).
 
 | Property | Value |
 |---|---|
-| Front | 2 cross-shaped pads with 4 orange buttons each, arrow marks: upper pad `A` (left / right) and `B` (up / down), lower pad `C` (left / right) and `D` (up / down) – one forward / backward pair per port |
-| Extra buttons | 2 square orange buttons left of the switch, unlabelled (function unknown) |
+| Front | 2 cross-shaped pads with 4 orange buttons each, triangle marks with a letter (no digits), seen in the portrait view of the photo (pads above and below the switch): upper pad `A` (left / right) and `B` (up / down), lower pad `C` (left / right) and `D` (up / down). **Per manual** (not verified by capture) the remote is held in landscape orientation with the switch at the top, the pads then sit left and right and carry the labels `A1` / `A2`, `B1` / `B2`, `C1` / `C2`, `D1` / `D2`; they are motion commands, not one button pair per port (section 4) |
+| Extra buttons | 2 square orange buttons left of the switch (portrait view; below the switch in landscape orientation), unlabelled; not explained in the manual either (function unknown) |
 | Switch | orange slide switch, marks `ON` / `OFF`; next to it a white square window (probable: LED window) and a small hole on the edge |
 | Back | 2 rows of 5 round recesses, a single screw for the battery cover |
 | Battery | 2 x AAA 1.5 V (marked in the compartment), i.e. 3 V; 4 screws hold the two shell halves together |
@@ -74,18 +74,39 @@ matching network and the PCB antenna this looks like a single-chip 2.4 GHz trans
 XN297L / nRF24 frame at 1 or 2 Mbps and point to a slower data rate, so the chip is **not identified**. The chassis main board `JF-LK03R-2.4G` carries the same kind of unmarked
 SOP-16 with a 24 MHz crystal and PCB antenna.
 
-## 4. Controls → ports (interpretation)
+## 4. Controls
 
-| Control | Port | Probable meaning |
-|---|---|---|
-| upper pad left / right | `A` | motor `A` forward / backward |
-| upper pad up / down | `B` | motor `B` forward / backward |
-| lower pad left / right | `C` | motor `C` forward / backward |
-| lower pad up / down | `D` | motor `D` forward / backward |
-| 2 square buttons | – | unknown (e.g. speed step, mode or light) |
+**Own observation (photo, portrait view as in section 2):** upper pad with the marks `A` (left / right) and `B`
+(up / down), lower pad with `C` (left / right) and `D` (up / down), two unlabelled square buttons. The buttons are
+digital (no stick, no potentiometer). An earlier interpretation of this document assumed one forward / backward button
+pair per motor port (`A` … `D`); the manual contradicts it.
 
-The buttons are digital (no stick, no potentiometer), so the telegram probably carries on/off bits or fixed speed
-values per port. Not verified – the telegram content could not be decoded (section 6).
+**Per manual, not verified by capture** ([Mecanum-Manual.md §3](Mecanum-Manual.md#3-remote-control-page-8)): the
+remote is shown in landscape orientation with the switch at the top; the pads are labelled with a digit, and every
+pair is a **motion command** of the whole chassis (mecanum mixing), not a motor port:
+
+| Pad (landscape, switch at the top) | Label | Button | Meaning per manual (symbol) |
+|---|---|---|---|
+| left pad | `A1` / `A2` | up / down | forward / backward (vertical arrow) |
+| left pad | `B1` / `B2` | left / right | sideways left / right (horizontal arrow) |
+| right pad | `C1` / `C2` | up / down | diagonal (V-shaped arrows) |
+| right pad | `D1` / `D2` | left / right | rotate (circle) |
+| – | 2 square buttons | – | not explained in the manual |
+
+Tip of the manual (quote): *"Simultaneously press and hold two buttons of the same label for more than 3 seconds to
+switch the direction of movement"*.
+
+The two views agree: turning the photo by 90° counter-clockwise (switch to the top) moves the upper pad to the left
+with `A` on up / down and `B` on left / right, and the lower pad to the right with `C` on up / down and `D` on left /
+right – exactly the layout of the manual. Which physical button carries digit 1 or 2 follows from the manual drawing
+only (photo: digits are not moulded on the caps); probable: `A1` / `C1` = the right-hand `A` / `C` button of the
+photo, `B1` / `D1` = the upper `B` / `D` button of the photo.
+
+Consequence: the mixing of the four wheels is done either in the remote (telegram carries wheel values) or in the
+chassis (telegram carries the pressed buttons) – which one is unknown, because the telegram could not be decoded
+(section 6). The marks `A` … `D` on the chassis bottom are the motor outputs ([Mecanum.md §1.2](Mecanum.md#12-motion-control-per-manual)),
+not these buttons. What "switch the direction of movement" changes (reversing the pair, or the motor directions) is
+not described further.
 
 ## 5. Radio parameters (measured)
 

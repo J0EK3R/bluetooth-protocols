@@ -1,7 +1,7 @@
-# Mecanum Chassis – Capture plan for the original remote control
+# Huajiang Mecanum Chassis – Capture plan for the original remote control
 
 > Purpose: step-by-step measurement guide for the original 2.4 GHz remote control ([Mecanum-Remote.md](Mecanum-Remote.md), board `JF-LK03T-2.4G`) and the chassis receiver ([Mecanum.md](Mecanum.md), main board `JF-LK03R-2.4G`) with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md) (firmware 2.1, XN297L **and** BLE interface on the same dongle).
-> Status: **closed** (2026-12-02) – Q1 and Q4 answered, Q2 and Q5 partly, Q3, Q6, Q7 open. The remote transmits a
+> Status: **closed** (2026-12-02) – Q1 and Q4 answered, Q2 and Q5 partly, Q6 meaning known from the manual (telegram open), Q3, Q7 open. The remote transmits a
 > proprietary signal, most likely at 250 kbps, which the nRF52840 cannot demodulate; see the
 > [result](Mecanum-Remote.md#5-radio-parameters-measured), the [conclusion](Mecanum-Remote.md#6-conclusion) and the
 > [runs actually done](#11-runs-done).
@@ -36,8 +36,8 @@ and the [SCM8](../JieStar/SCM8-Remote.md). This plan therefore starts with the s
 | Q3 | Address (on-air bytes), payload length, framing (XN297L scrambler + CRC?) | open – no valid XN297L / nRF24 frame at 1 or 2 Mbps (C1 / C2) |
 | Q4 | Does the remote transmit continuously when switched on, or only while a button is pressed? | **answered:** continuously, with or without key press (E1) |
 | Q5 | Bind phase (fixed channel / address) and operation phase (hopping)? Identity fixed or generated at power-on? | **partly:** no separate bind channel; linked state visible as a period change 19.05 → ~19.9 ms (F1); identity fixed or generated: open |
-| Q6 | Telegram layout: which bit / byte is which of the 10 buttons; mapping to ports `A` … `D` | open (not pursued) |
-| Q7 | Function of the 2 square buttons (speed step, mode, light, sound?) | open (not pursued) |
+| Q6 | Telegram layout: which bit / byte is which of the 10 buttons; mapping to ports `A` … `D` | **meaning per manual** (not verified by capture): the pads are motion commands, not ports – `A1` / `A2` forward / backward, `B1` / `B2` sideways left / right, `C1` / `C2` diagonal, `D1` / `D2` rotate; holding two buttons of the same label for > 3 s switches the direction of movement ([Mecanum-Remote.md §4](Mecanum-Remote.md#4-controls)). Telegram layout and whether the mixing is done in the remote or the chassis: open (not pursued) |
+| Q7 | Function of the 2 square buttons (speed step, mode, light, sound?) | open (not pursued; not explained in the manual) |
 
 Writing convention as in the [SCM8 capture plan](../JieStar/SCM8-Capture-Plan.md): only measured values go into the
 result document ([Mecanum-Remote.md](Mecanum-Remote.md)); interpretations are marked as such.
@@ -186,6 +186,10 @@ direction.
 | R4.1 | upper pad: `A` left, `A` right, `B` up, `B` down; lower pad: `C` left, `C` right, `D` up, `D` down | Q6: bit / byte per button, port → wheel |
 | R4.2 | the two square buttons, each 3 x; then hold each for 3 s | Q7 (also watch for sound / light on the chassis) |
 | R4.3 | combinations: `A` right + `C` right, `B` up + `D` up, all four forward buttons together | Q6: several ports at the same time, mecanum mixing in the remote or in the chassis? |
+
+Note (added after the plan was closed): per the manual the pads are motion commands `A1` … `D2` (forward / backward,
+sideways, diagonal, rotate), not one button pair per port, see [Mecanum-Remote.md §4](Mecanum-Remote.md#4-controls).
+In R4.1 / R4.3 note the motion of the whole chassis and the turning direction of each wheel.
 
 ---
 

@@ -1,6 +1,6 @@
-# Mecanum Chassis – Hardware
+# Huajiang Mecanum Chassis – Hardware
 
-> Source: own photos of the closed and the opened housing (sections 2 and 3); captures of the remote control 2026-12-01 / 2026-12-02 ([Mecanum-Remote.md §5](Mecanum-Remote.md#5-radio-parameters-measured)). There is no radio documentation and no BrickController2 support for this device; part functions are interpretations of what is visible unless stated otherwise.
+> Source: own reading of the label on the shipping box (section 1.1); the assembly and operation manual linked from the box ([Mecanum-Manual.md](Mecanum-Manual.md), section 1.2); own photos of the closed and the opened housing (sections 2 and 3); captures of the remote control 2026-12-01 / 2026-12-02 ([Mecanum-Remote.md §5](Mecanum-Remote.md#5-radio-parameters-measured)). There is no radio documentation and no BrickController2 support for this device; part functions are interpretations of what is visible unless stated otherwise.
 > Status: **analysis closed** (2026-12-02), see section 1.
 > Last updated: 2026-12-02
 
@@ -16,7 +16,7 @@
 
 ## 1. Overview
 
-The Mecanum chassis is a brick-built drive base: a light-grey housing with studs on top, four built-in motors with orange
+The Huajiang Mecanum chassis is a brick-built drive base: a light-grey housing with studs on top, four built-in motors with orange
 cross-axle outputs at the four corners (intended for mecanum wheels), a USB-C charging socket, an ON/OFF switch and a
 battery compartment on the bottom. It is controlled by its own 2.4 GHz remote control.
 
@@ -30,6 +30,37 @@ found, so address and telegram layout are unknown.
 250 kbps GFSK, the chassis appears to acknowledge and the frame format is unknown
 ([conclusion](Mecanum-Remote.md#6-conclusion)). The analysis could only be reopened with a 2.4 GHz SDR or an
 identification of the radio chip. This document records the hardware.
+
+### 1.1 Product label
+
+Own reading of the sticker on the shipping box (only the product data; contact data, representative addresses and
+barcode numbers are left out):
+
+| Field | Label text |
+|---|---|
+| Item | "Technical MOC EVA Mecanum Wheels 4WD electric building block RC Vehicle Universal everydirectional Tires EVA Educational Toys" |
+| Color | "RC Mecanum" |
+| Manufacturer | **Guangzhou Huajiang Technology Co., Ltd**, Nansha District, Guangzhou, Guangdong, China |
+| Product name | "BUILDING BLOCK" |
+| Model No. | `ZY-WM` (probable reading, the print is blurry) |
+| Applicable age | 14+ |
+| Manufacture date | 2025/01/01 |
+| Marks | CE; an EU representative (EC REP) and a US representative (US REP) are listed; "Made in China" |
+| Manual | a second sticker with a QR code labelled "PDF Manual" pointing to <https://share.hj-aiot.com/-rVKV4NatqN> (8-page PDF, mostly images; summary: [Mecanum-Manual.md](Mecanum-Manual.md)) |
+
+The folder name `Huajiang/` follows the manufacturer on this label; the board names `JF-LK0x` (section 3) carry no
+manufacturer name.
+
+### 1.2 Motion control (per manual)
+
+Per the manual ([Mecanum-Manual.md §3](Mecanum-Manual.md#3-remote-control-page-8)) the remote does **not** have one
+button pair per motor: its two pads send **motion commands** – forward / backward, sideways left / right, diagonal and
+rotate – and the four wheels are combined to that motion (mecanum mixing). The mixing is therefore done either in the
+chassis or in the remote; which of the two is unknown, because the telegram could not be decoded
+([Mecanum-Remote.md §6](Mecanum-Remote.md#6-conclusion)). Consequently the marks `A` … `D` on the bottom of the chassis
+(section 2) label the **four motor outputs**, not the buttons `A1` … `D2` of the remote. The letters "A wheel" /
+"B wheel" in the manual are a third, unrelated use: they name the two mirror-image mecanum wheel types
+([Mecanum-Manual.md §2](Mecanum-Manual.md#2-assembly-pages-4--6)). Not verified by capture.
 
 ## 2. Housing
 
@@ -59,7 +90,7 @@ and are approximate.
 | Marks | `CE` and WEEE (crossed-out wheelie bin) on the bottom |
 | Technic holes | long side: upper row 3 pin holes between 2 axle holes, lower row 4 + 4 pin holes on both sides of the USB-C socket, a keyhole slot with a pin hole in the middle; end faces: dark-grey cross-shaped Technic block (3 pin holes vertical, 2 axle holes horizontal) |
 
-Port assignment of `A` … `D` to the wheels (front/rear, left/right) and the motor direction per port have not been determined yet.
+Port assignment of the motor outputs `A` … `D` to the wheels (front/rear, left/right) and the motor direction per port have not been determined yet. The ports are motor outputs; they are not driven one by one from the remote, whose pads send motion commands per the manual (section 1.2).
 
 ## 3. Inside
 
@@ -116,6 +147,6 @@ analyzer as a side channel.
 
 ## 4. Remote control
 
-The chassis comes with its own 2.4 GHz handset (board `JF-LK03T-2.4G`, 2 x AAA, two cross pads for ports `A` … `D`); the matching receiver is the chassis main board `JF-LK03R-2.4G` (section 3.2).
+The chassis comes with its own 2.4 GHz handset (board `JF-LK03T-2.4G`, 2 x AAA, two cross pads with motion commands `A1` … `D2` per the manual, section 1.2); the matching receiver is the chassis main board `JF-LK03R-2.4G` (section 3.2).
 Hardware and measured radio parameters: [Mecanum-Remote.md](Mecanum-Remote.md); runs:
-[Mecanum-Capture-Plan.md](Mecanum-Capture-Plan.md).
+[Mecanum-Capture-Plan.md](Mecanum-Capture-Plan.md); manual: [Mecanum-Manual.md](Mecanum-Manual.md).

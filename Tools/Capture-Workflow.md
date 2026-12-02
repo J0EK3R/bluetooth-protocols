@@ -3,7 +3,7 @@
 > How measurement runs with the [XN297L sniffer](xn297l-sniffer/README.md) (XN297L and BLE interface) are done
 > when a person operates the hardware and an AI assistant plans and analyses: timed runs from a PowerShell console
 > instead of Wireshark captures. Complements the [reverse engineering guide](Reverse-Engineering-Guide.md).
-> Example of a complete programme: [Mecanum capture plan, runs done](../Mecanum/Mecanum-Capture-Plan.md#11-runs-done).
+> Example of a complete programme: [Mecanum capture plan, runs done](../Huajiang/Mecanum-Capture-Plan.md#11-runs-done).
 > Last updated: 2026-12-02
 
 ## Contents
