@@ -218,13 +218,13 @@ from the dongle, 2.4 GHz Wi-Fi off. Logs are not committed. Channel numbers are 
 | A1 | `--interface xn297l_ble` | remote off (reference) | BLE devices around only |
 | A2 | `--interface xn297l_ble` | remote on, every button pressed | no new advertiser → not BLE (Q1) |
 | B1 | `--mode raw --sync AAAAAA --channels 0-83 --dwell 30 --rate nrf1m` | remote off (reference) | nothing on 8 / 24 / 40 / 56 |
-| B2 | as B1 | remote on | hits on 8 / 24 / 40 / 56 (with B3) |
-| B3 | as B1, `--sync 555555` | remote on | |
-| C1 | `--mode promiscuous --channels 8,24,40,56 --rate nrf1m` | remote on | no frame with a valid CRC |
-| C2 | as C1, `--rate nrf2m` | remote on | no frame with a valid CRC |
+| B2 | as B1 | remote on | hits on 8 / 24 / 40 / 56 |
+| B3 | as B1, `--sync 555555` | remote on | hits / best RSSI: ch 8 41 / −72 dBm, ch 24 55 / −72 dBm, ch 40 64 / −71 dBm, ch 56 99 / −71 dBm |
+| C1 | `--mode promiscuous --show-bad --address-length 5 --channels 8,24,40,56 --dwell 30 --rate nrf1m` | remote on, 60 s | no frame with a valid CRC |
+| C2 | as C1, `--rate nrf2m` | remote on, 60 s | no frame with a valid CRC |
 | D1 … D4 | `--mode raw --raw-length 250 --dwell 0 --rate nrf1m`, `--channels 8` / `24` / `40` / `56` | remote on | one burst of ~1.4 … 1.5 ms every 19.05 ms on every channel; bit-pair patterns → rate below 1 Mbps |
-| E1 | fixed channel `--channels 40` | idle → key held → remote off → remote on | continuous transmission, independent of keys; resumes within ~0.5 s after power-on (Q4) |
-| F1 | as E1 | remote on, chassis switched on at 10 s | ~2 s later period 19.05 → ~19.9 ms and new burst structure, stays; LEDs steady green (Q5) |
+| E1 | `--mode raw --sync AAAAAA --raw-length 64 --channels 40 --dwell 0 --rate nrf1m` | 60 s: idle → key held → remote off → remote on | continuous transmission, independent of keys; resumes within ~0.5 s after power-on (Q4) |
+| F1 | as E1 | 60 s: remote on, chassis switched on at 10 s | ~2 s later period 19.05 → ~19.9 ms and new burst structure, stays; LEDs steady green (Q5) |
 
 Pitfall seen in an early scan: some hits on 2440 / 2456 MHz were Wi-Fi beacons (102.4 ms grid). Only the runs with
 Wi-Fi off and the reference runs B1 / A1 make the channel list reliable.
