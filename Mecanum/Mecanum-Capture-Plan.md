@@ -1,8 +1,11 @@
 # Mecanum Chassis – Capture plan for the original remote control
 
 > Purpose: step-by-step measurement guide for the original 2.4 GHz remote control ([Mecanum-Remote.md](Mecanum-Remote.md), board `JF-LK03T-2.4G`) and the chassis receiver ([Mecanum.md](Mecanum.md), main board `JF-LK03R-2.4G`) with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md) (firmware 2.1, XN297L **and** BLE interface on the same dongle).
-> Status: **not started** – all questions open.
-> Last updated: 2026-11-29
+> Status: **closed** (2026-12-02) – Q1 and Q4 answered, Q2 and Q5 partly, Q3, Q6, Q7 open. The remote transmits a
+> proprietary signal, most likely at 250 kbps, which the nRF52840 cannot demodulate; see the
+> [result](Mecanum-Remote.md#5-radio-parameters-measured), the [conclusion](Mecanum-Remote.md#6-conclusion) and the
+> [runs actually done](#11-runs-done).
+> Last updated: 2026-12-02
 
 ## Contents
 
@@ -16,6 +19,7 @@
 8. [Session 4 – Button mapping](#8-session-4--button-mapping)
 9. [Optional – `DAT` side channel](#9-optional--dat-side-channel)
 10. [Recording the results](#10-recording-the-results)
+11. [Runs done](#11-runs-done)
 
 ---
 
@@ -27,13 +31,13 @@ and the [SCM8](../JieStar/SCM8-Remote.md). This plan therefore starts with the s
 
 | # | Question | Status |
 |---|---|---|
-| Q1 | BLE (advertising) or proprietary 2.4 GHz frame? | open |
-| Q2 | Frequency / frequencies, data rate | open |
-| Q3 | Address (on-air bytes), payload length, framing (XN297L scrambler + CRC?) | open |
-| Q4 | Does the remote transmit continuously when switched on, or only while a button is pressed? | open |
-| Q5 | Bind phase (fixed channel / address) and operation phase (hopping)? Identity fixed or generated at power-on? | open |
-| Q6 | Telegram layout: which bit / byte is which of the 10 buttons; mapping to ports `A` … `D` | open |
-| Q7 | Function of the 2 square buttons (speed step, mode, light, sound?) | open |
+| Q1 | BLE (advertising) or proprietary 2.4 GHz frame? | **answered:** proprietary 2.4 GHz, no BLE advertiser (A1 / A2) |
+| Q2 | Frequency / frequencies, data rate | **partly:** 2408 / 2424 / 2440 / 2456 MHz measured; rate inferred (below 1 Mbps, most likely 250 kbps), not confirmed |
+| Q3 | Address (on-air bytes), payload length, framing (XN297L scrambler + CRC?) | open – no valid XN297L / nRF24 frame at 1 or 2 Mbps (C1 / C2) |
+| Q4 | Does the remote transmit continuously when switched on, or only while a button is pressed? | **answered:** continuously, with or without key press (E1) |
+| Q5 | Bind phase (fixed channel / address) and operation phase (hopping)? Identity fixed or generated at power-on? | **partly:** no separate bind channel; linked state visible as a period change 19.05 → ~19.9 ms (F1); identity fixed or generated: open |
+| Q6 | Telegram layout: which bit / byte is which of the 10 buttons; mapping to ports `A` … `D` | open (not pursued) |
+| Q7 | Function of the 2 square buttons (speed step, mode, light, sound?) | open (not pursued) |
 
 Writing convention as in the [SCM8 capture plan](../JieStar/SCM8-Capture-Plan.md): only measured values go into the
 result document ([Mecanum-Remote.md](Mecanum-Remote.md)); interpretations are marked as such.
@@ -61,6 +65,10 @@ Hints: dongle 0.5 … 1 m from the remote; 2.4 GHz Wi-Fi off if possible; keep e
 run note what you did and when (pressed buttons with times, LED state of remote and chassis). Raw logs are **not**
 committed; send them for the analysis.
 
+> In practice the runs were done with the timed PowerShell runner of the
+> [capture workflow](../Tools/Capture-Workflow.md) and with the remote only **5 … 10 cm** from the dongle (the
+> signal never exceeded −69 dBm even there); see [section 11](#11-runs-done).
+
 **Q4 first:** since the remote has only buttons, it may transmit only while a button is pressed. Unless a run says
 otherwise, **hold one button (upper pad, `A` right)** for the whole run, or press it repeatedly – then a silent
 remote is not mistaken for "nothing found".
@@ -71,13 +79,14 @@ remote is not mistaken for "nothing found".
 
 | Session | Device state | Runs | Questions | Time | Status |
 |---|---|---|---|---|---|
-| 0 BLE check | remote on, chassis off | R0.1, R0.2 | Q1 | 10 min | open |
-| 1 Find | remote on, chassis off | R1.a, R1.1 … R1.5 | Q1, Q2, Q3 | 15 … 30 min | open |
-| 2 Lock on | remote on, chassis off | R2.1 … R2.3 | Q3, Q4, Q5 | 20 min | open |
-| 3 Remote + chassis | chassis on, binding | R3.1 … R3.3 | Q2, Q5 | 30 min | open |
-| 4 Mapping | bound | R4.1 … R4.3 | Q6, Q7 | 30 min | open |
+| 0 BLE check | remote on, chassis off | R0.1, R0.2 | Q1 | 10 min | **done** as A1 / A2 |
+| 1 Find | remote on, chassis off | R1.a, R1.1 … R1.5 | Q1, Q2, Q3 | 15 … 30 min | **done** as B1 … B3 (raw scan) and C1 / C2 (promiscuous on the found channels) |
+| 2 Lock on | remote on, chassis off | R2.1 … R2.3 | Q3, Q4, Q5 | 20 min | **done** as D1 … D4 and E1 (R2.3 not possible: no address) |
+| 3 Remote + chassis | chassis on, binding | R3.1 … R3.3 | Q2, Q5 | 30 min | **partly done** as F1; rest not pursued |
+| 4 Mapping | bound | R4.1 … R4.3 | Q6, Q7 | 30 min | not pursued (frames cannot be decoded) |
 
-Stop session 1 as soon as a run finds the remote and go on with session 2.
+Stop session 1 as soon as a run finds the remote and go on with session 2. The runs actually done are listed in
+[section 11](#11-runs-done); the optional `DAT` side channel (section 9) was not pursued either.
 
 ---
 
@@ -195,3 +204,27 @@ whether it reacts to the square buttons.
   layout, capture settings); status per question → section 1 of this plan.
 - Port → wheel mapping → [Mecanum.md](Mecanum.md).
 - Logs / `.pcapng` are not committed.
+
+---
+
+## 11. Runs done
+
+The runs were done on 2026-12-01 / 2026-12-02 with the PowerShell runner of the
+[capture workflow](../Tools/Capture-Workflow.md) (one console log per run, run name = log name), remote 5 … 10 cm
+from the dongle, 2.4 GHz Wi-Fi off. Logs are not committed. Channel numbers are MHz − 2400.
+
+| Run | Interface / options | State / action | Result |
+|---|---|---|---|
+| A1 | `--interface xn297l_ble` | remote off (reference) | BLE devices around only |
+| A2 | `--interface xn297l_ble` | remote on, every button pressed | no new advertiser → not BLE (Q1) |
+| B1 | `--mode raw --sync AAAAAA --channels 0-83 --dwell 30 --rate nrf1m` | remote off (reference) | nothing on 8 / 24 / 40 / 56 |
+| B2 | as B1 | remote on | hits on 8 / 24 / 40 / 56 (with B3) |
+| B3 | as B1, `--sync 555555` | remote on | |
+| C1 | `--mode promiscuous --channels 8,24,40,56 --rate nrf1m` | remote on | no frame with a valid CRC |
+| C2 | as C1, `--rate nrf2m` | remote on | no frame with a valid CRC |
+| D1 … D4 | `--mode raw --raw-length 250 --dwell 0 --rate nrf1m`, `--channels 8` / `24` / `40` / `56` | remote on | one burst of ~1.4 … 1.5 ms every 19.05 ms on every channel; bit-pair patterns → rate below 1 Mbps |
+| E1 | fixed channel `--channels 40` | idle → key held → remote off → remote on | continuous transmission, independent of keys; resumes within ~0.5 s after power-on (Q4) |
+| F1 | as E1 | remote on, chassis switched on at 10 s | ~2 s later period 19.05 → ~19.9 ms and new burst structure, stays; LEDs steady green (Q5) |
+
+Pitfall seen in an early scan: some hits on 2440 / 2456 MHz were Wi-Fi beacons (102.4 ms grid). Only the runs with
+Wi-Fi off and the reference runs B1 / A1 make the channel list reliable.

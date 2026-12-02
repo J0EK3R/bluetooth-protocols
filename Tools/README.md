@@ -13,3 +13,4 @@ Overview: [../README.md](../README.md).
 |  | [xn297l-sniffer/](xn297l-sniffer/README.md) | XN297L sniffer: own Zephyr firmware, Wireshark extcap and Lua dissector – receives raw XN297L frames (e.g. from original remote controls) and decodes address, payload and CRC; raw mode for unknown chips |
 |  | [img/](img/README.md) | photos of the dongle |
 |  | [Reverse-Engineering-Guide.md](Reverse-Engineering-Guide.md) | how to decode the radio link of a new device together with an AI assistant: phases, use of the sniffer, analysis techniques, pitfalls, checklist |
+|  | [Capture-Workflow.md](Capture-Workflow.md) | capture workflow – human and AI: timed PowerShell runner for the sniffer console (exact run length, cues, one log per run, one ZIP for the analysis) instead of Wireshark |

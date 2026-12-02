@@ -1,7 +1,8 @@
 # Mecanum Chassis – Hardware
 
-> Source: own photos of the closed and the opened housing (sections 2 and 3). There is no radio documentation, no BrickController2 support and no capture for this device yet; part functions are interpretations of what is visible unless stated otherwise.
-> Last updated: 2026-11-29
+> Source: own photos of the closed and the opened housing (sections 2 and 3); captures of the remote control 2026-12-01 / 2026-12-02 ([Mecanum-Remote.md §5](Mecanum-Remote.md#5-radio-parameters-measured)). There is no radio documentation and no BrickController2 support for this device; part functions are interpretations of what is visible unless stated otherwise.
+> Status: **analysis closed** (2026-12-02), see section 1.
+> Last updated: 2026-12-02
 
 <img src="img/mecanum_housing_top.png" alt="Mecanum chassis, top view" height="180">
 
@@ -19,9 +20,16 @@ The Mecanum chassis is a brick-built drive base: a light-grey housing with studs
 cross-axle outputs at the four corners (intended for mecanum wheels), a USB-C charging socket, an ON/OFF switch and a
 battery compartment on the bottom. It is controlled by its own 2.4 GHz remote control.
 
-**The radio protocol is not known yet** (BLE advertising, GATT or a proprietary 2.4 GHz link such as
-[XN297L](../Chips/XN297L.md) are all possible). This document records the hardware; the remote control will be
-captured next (see section 3).
+**Radio link (measured, [Mecanum-Remote.md §5](Mecanum-Remote.md#5-radio-parameters-measured)):** not BLE, but a
+proprietary 2.4 GHz link on 2408 / 2424 / 2440 / 2456 MHz; the remote transmits continuously, most likely at
+250 kbps GFSK (inferred, not confirmed). About 2 s after the chassis is switched on remote and chassis link up (both
+LEDs steady green, changed burst timing); the link is probably bidirectional. No valid XN297L / nRF24 frame was
+found, so address and telegram layout are unknown.
+
+**Status: closed.** Control from BrickController2 / via BLE advertising is not feasible – BLE radios offer no
+250 kbps GFSK, the chassis appears to acknowledge and the frame format is unknown
+([conclusion](Mecanum-Remote.md#6-conclusion)). The analysis could only be reopened with a 2.4 GHz SDR or an
+identification of the radio chip. This document records the hardware.
 
 ## 2. Housing
 
@@ -109,4 +117,5 @@ analyzer as a side channel.
 ## 4. Remote control
 
 The chassis comes with its own 2.4 GHz handset (board `JF-LK03T-2.4G`, 2 x AAA, two cross pads for ports `A` … `D`); the matching receiver is the chassis main board `JF-LK03R-2.4G` (section 3.2).
-Hardware and the plan for the captures: [Mecanum-Remote.md](Mecanum-Remote.md).
+Hardware and measured radio parameters: [Mecanum-Remote.md](Mecanum-Remote.md); runs:
+[Mecanum-Capture-Plan.md](Mecanum-Capture-Plan.md).

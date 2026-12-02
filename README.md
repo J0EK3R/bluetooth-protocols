@@ -78,12 +78,12 @@ Radio protocol not known yet; so far only the hardware of the XC5 receiver is do
 
 ### Mecanum
 
-Radio protocol not known yet; so far the hardware of the Mecanum chassis and its remote control is documented (own photos). Captures of the remote control are planned.
+Hardware documented (own photos); the remote control uses a proprietary 2.4 GHz link (not BLE, most likely 250 kbps), which cannot be decoded with the nRF52840 sniffer or emulated via BLE advertising – **analysis closed**.
 
 | Image | Document | Device | Channels | Notes |
 |---|---|---|---|---|
-| <img src="Mecanum/img/mecanum_housing_top.png" alt="" height="48"> | [Mecanum/Mecanum.md](Mecanum/Mecanum.md) | Mecanum chassis (4 built-in motors for mecanum wheels, own remote control) | 4 motor outputs `A` … `D` | hardware only: main board `JF-LK03R-2.4G` (unmarked SOP-16 radio chip, 24 MHz crystal, 2 x `SA8302` motor drivers, `TC4056A` charger), 4 motors, Li-ion cell; radio protocol still open |
-| <img src="Mecanum/img/mecanum_remote_front.png" alt="" height="48"> | [Mecanum/Mecanum-Remote.md](Mecanum/Mecanum-Remote.md) | Mecanum original 2.4 GHz remote control (board `JF-LK03T-2.4G`) | 2 cross pads (`A`/`B`, `C`/`D`) + 2 buttons | hardware only: unmarked SOP-16, 24 MHz crystal, PCB antenna; [capture plan](Mecanum/Mecanum-Capture-Plan.md) |
+| <img src="Mecanum/img/mecanum_housing_top.png" alt="" height="48"> | [Mecanum/Mecanum.md](Mecanum/Mecanum.md) | Mecanum chassis (4 built-in motors for mecanum wheels, own remote control) | 4 motor outputs `A` … `D` | hardware only: main board `JF-LK03R-2.4G` (unmarked SOP-16 radio chip, 24 MHz crystal, 2 x `SA8302` motor drivers, `TC4056A` charger), 4 motors, Li-ion cell; radio: proprietary 2.4 GHz, analysis closed |
+| <img src="Mecanum/img/mecanum_remote_front.png" alt="" height="48"> | [Mecanum/Mecanum-Remote.md](Mecanum/Mecanum-Remote.md) | Mecanum original 2.4 GHz remote control (board `JF-LK03T-2.4G`) | 2 cross pads (`A`/`B`, `C`/`D`) + 2 buttons | not BLE: proprietary 2.4 GHz on 2408 / 2424 / 2440 / 2456 MHz, continuous, ~250 kbps (inferred), probably bidirectional; frame format unknown, no BLE emulation possible; [capture plan](Mecanum/Mecanum-Capture-Plan.md) (closed) |
 
 ### CaDA
 
@@ -131,6 +131,7 @@ Radio chips the protocols build on, and the other ICs found on the device boards
 | [Tools/nrf-sniffer-ble](Tools/nrf-sniffer-ble/README.md) | nRF Sniffer for Bluetooth LE on the nRF52840 MDK USB Dongle: firmware backup and installation of the Wireshark capture tool – for BLE advertising and GATT connections |
 | [Tools/xn297l-sniffer](Tools/xn297l-sniffer/README.md) | XN297L sniffer: firmware for the nRF52840 MDK USB Dongle, Wireshark extcap and Lua dissector – receives XN297L frames (e.g. from original remote controls) and decodes address, payload and CRC; raw mode for unknown chips |
 | [Tools/Reverse-Engineering-Guide.md](Tools/Reverse-Engineering-Guide.md) | Guide: decoding the radio link of a new device together with an AI assistant – phases, sniffer settings, analysis techniques, pitfalls, checklist |
+| [Tools/Capture-Workflow.md](Tools/Capture-Workflow.md) | Capture workflow – human and AI: timed PowerShell runner for the sniffer console, one log per run, one ZIP for the analysis |
 
 ## Repository layout
 
@@ -176,6 +177,7 @@ Radio chips the protocols build on, and the other ICs found on the device boards
 ├── Tools/
 │   ├── nRF52840-MDK-USB-Dongle.md   # the USB stick both tools run on
 │   ├── Reverse-Engineering-Guide.md # how to decode a new device together with an AI
+│   ├── Capture-Workflow.md          # timed PowerShell capture runs (human + AI)
 │   ├── img/             # photos of the dongle
 │   ├── nrf-sniffer-ble/ # nRF Sniffer for Bluetooth LE: firmware backup, installation notes
 │   └── xn297l-sniffer/  # nRF52840 dongle firmware, Wireshark extcap + Lua dissector

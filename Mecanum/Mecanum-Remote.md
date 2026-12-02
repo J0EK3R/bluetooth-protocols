@@ -1,7 +1,8 @@
-# Mecanum Chassis – Remote Control (Hardware)
+# Mecanum Chassis – Remote Control (Hardware and radio parameters)
 
-> Source: own photos of the closed and opened remote control. No capture exists yet; everything below is read from the housing and the board markings, part functions are interpretations unless stated otherwise.
-> Last updated: 2026-11-29
+> Source: own photos of the closed and opened remote control (sections 1 … 4); captures of 2026-12-01 / 2026-12-02 with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md) (firmware 2.1, XN297L and BLE interface) for section 5. Part functions are interpretations unless stated otherwise.
+> Status: **analysis closed** – radio parameters partly measured, frame format not decodable with the available tools (section 6).
+> Last updated: 2026-12-02
 
 <img src="img/mecanum_remote_front.png" alt="Mecanum remote control, front" height="180">
 
@@ -19,8 +20,9 @@ Chassis: [Mecanum.md](Mecanum.md).
 
 A brick-styled handset in white with orange buttons: two cross-shaped button pads (ports `A` / `B` and `C` / `D`),
 two square buttons, an ON/OFF slide switch and two AAA cells. The board is labelled **`JF-LK03T-2.4G`** and carries a
-single 16-pin IC, a **24.000 MHz** crystal and a PCB meander antenna, i.e. a 2.4 GHz transmitter. The radio protocol
-is **not known yet** (see section 5).
+single 16-pin IC, a **24.000 MHz** crystal and a PCB meander antenna, i.e. a 2.4 GHz transmitter. The remote does **not** use BLE: it transmits a proprietary 2.4 GHz signal on four
+channels (2408 / 2424 / 2440 / 2456 MHz), most likely at 250 kbps, which the nRF52840-based sniffer cannot
+demodulate (section 5). The analysis is closed (section 6).
 
 ## 2. Housing
 
@@ -68,8 +70,8 @@ is **not known yet** (see section 5).
 The only IC is an unmarked SOP-16 (pin 1 dot visible, no laser marking). Together with the 24 MHz crystal, the
 matching network and the PCB antenna this looks like a single-chip 2.4 GHz transmitter with integrated MCU. The
 [XN297L](../Chips/XN297L.md)-compatible chips of the [MK4.0 handset](../MouldKing/MK4.0-Remote.md) and the
-[SCM8 handset](../JieStar/SCM8-Remote.md) are a possible match, but this is **not confirmed**; the capture
-(section 5) has to show the frame format. The chassis main board `JF-LK03R-2.4G` carries the same kind of unmarked
+[SCM8 handset](../JieStar/SCM8-Remote.md) were a possible match; the captures (section 5) found no valid
+XN297L / nRF24 frame at 1 or 2 Mbps and point to a slower data rate, so the chip is **not identified**. The chassis main board `JF-LK03R-2.4G` carries the same kind of unmarked
 SOP-16 with a 24 MHz crystal and PCB antenna.
 
 ## 4. Controls → ports (interpretation)
@@ -83,17 +85,42 @@ SOP-16 with a 24 MHz crystal and PCB antenna.
 | 2 square buttons | – | unknown (e.g. speed step, mode or light) |
 
 The buttons are digital (no stick, no potentiometer), so the telegram probably carries on/off bits or fixed speed
-values per port. To be checked by the capture.
+values per port. Not verified – the telegram content could not be decoded (section 6).
 
-## 5. Planned measurements
+## 5. Radio parameters (measured)
 
-1. Identify the radio type: [nRF Sniffer for Bluetooth LE](../Tools/nrf-sniffer-ble/README.md) (BLE advertising?),
-   otherwise search the 2.4 GHz band with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md)
-   (the 24 MHz crystal and the single-chip layout point towards an XN297L-type link).
-2. Record power-on and binding of the remote and the chassis (frequency, address).
-   Optionally record the `DAT` line from the main board to the module `JF-LK03B` with a logic analyzer
-   ([Mecanum.md §3](Mecanum.md#3-inside)) as a side channel (probable: sound / light commands).
-3. Record each of the 10 buttons on its own, then combinations (two pads at the same time).
-4. Map telegram bytes to ports `A` … `D` and to the wheels of the [chassis](Mecanum.md).
+Captures 2026-12-01 / 2026-12-02: nRF52840 dongle with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md)
+firmware 2.1, console mode, remote 5 … 10 cm from the dongle, 2.4 GHz Wi-Fi off, always with a reference run with the
+remote switched off. Runs and settings: [capture plan §11](Mecanum-Capture-Plan.md#11-runs-done). Channel numbers are
+MHz − 2400.
 
-Detailed runs with all sniffer settings: [Mecanum-Capture-Plan.md](Mecanum-Capture-Plan.md). Results will be added here following the [reverse engineering guide](../Tools/Reverse-Engineering-Guide.md).
+| Parameter | Value | Basis |
+|---|---|---|
+| BLE | **no** – no advertiser of the remote on the BLE interface (remote on, every button pressed) | runs A1 / A2 |
+| Radio | proprietary 2.4 GHz link | runs B1 … B3 |
+| Channels | **2408 / 2424 / 2440 / 2456 MHz** (channels 8 / 24 / 40 / 56, 16 MHz spacing); the reference run with the remote off shows nothing there | raw scan B1 … B3, fixed channels D1 … D4 |
+| Transmission per channel | one burst of ~1.4 … 1.5 ms every **19.05 ms** on average (jitter about ±2 ms, single intervals 16.5 … 22 ms) | D1 … D4, E1 |
+| Hop order, slot length | not measured. Interpretation: if every hop carries one burst, the slot is 19.05 ms / 4 ≈ 4.8 ms | – |
+| Data rate | **below 1 Mbps, most likely 250 kbps GFSK** (interpretation): at 1 Mbps sampling the captured bytes show bit-pair patterns (every second sample constant) and run lengths of about 4 … 5 samples; RSSI never above −69 dBm even at 5 … 10 cm. Not confirmed – would need an SDR | B2 / B3, D1 … D4 |
+| XN297L / nRF24 framing | promiscuous decoding at 1 and 2 Mbps on all four channels: **no frame with a valid CRC** | C1 / C2 |
+| Transmit behaviour | **continuous** while the remote is on, with or without a key press; transmission resumes within ~0.5 s after power-on | E1 |
+| Bind channel | none seen – the unbound remote uses the same four channels | B2 / B3, E1 |
+| Linking | ~2 s after the chassis is switched on the per-channel period changes from 19.05 ms to **~19.9 ms** and the burst structure changes; it stays so while both are on | F1 |
+| LEDs | unbound: remote green LED blinks ~1 / s, chassis green LED blinks ≥ 5 / s; linked: both steady green | F1 (notes) |
+| Direction | probable **bidirectional** link (interpretation): the chassis evidently acknowledges (both LEDs change to steady), but no separate transmitter of the chassis was seen – a reply would sit inside the same burst | F1 |
+| Address, payload, telegram layout, button mapping | **not known** | – |
+
+**Pitfall:** in one raw scan hits on 2440 / 2456 MHz were partly Wi-Fi beacons (bursts locked to a 102.4 ms grid);
+only the runs with Wi-Fi off and the remote-off reference separate the remote from Wi-Fi.
+
+## 6. Conclusion
+
+- An emulation with BrickController2 / BLE advertising – as for the XN297L devices, where the on-air bits of the
+  wanted frame are sent inside a BLE 1M advertising packet ([XN297L](../Chips/XN297L.md)) – is **not feasible**:
+  BLE radios only offer the 1M, 2M and Coded PHYs, no 250 kbps GFSK. In addition the link appears to be
+  bidirectional (the chassis acknowledges) and the frame format is unknown.
+- The analysis of this device is **closed**. It can only be reopened with a 2.4 GHz SDR (e.g. HackRF, ADALM-Pluto,
+  LimeSDR) to demodulate the 250 kbps signal, or with an identification of the radio chip.
+
+Status of the questions: [capture plan §1](Mecanum-Capture-Plan.md#1-purpose-and-open-questions). Capture workflow
+used: [Capture workflow – human and AI](../Tools/Capture-Workflow.md).
