@@ -29,30 +29,6 @@
 
 The protocol is a plain ASCII command protocol on top of a "serial port" style GATT service. All numbers inside a message are hexadecimal digits.
 
-### Sets with the MKH4.0
-
-The following models can be selected in the **MK+ app** (Mould King app for the MKH motors) and contain the MKH4.0. Names and piece counts come from the Mould King online store and from the [Merlins Bricks SetDB](https://www.merlinsbricks.com/setdb/eol/brand/mouldking/) (as of 2026-11). Images: Mould King online store (product photos, © Mould King); 17025: MK+ app.
-
-| Model | Image | Name | Pieces | Mould King | SetDB / other |
-|---|---|---|---|---|---|
-| 10159 | <img src="img/mkh4_set_10159.png" alt="Mould King 10159" width="80"> | Cyberpunk Mechanical Clock | 3,181 | [mouldkingcorp.com](https://mouldkingcorp.com/products/10159-cyberpunk-mechanical-clock) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-10159/) |
-| 10160 | <img src="img/mkh4_set_10160.png" alt="Mould King 10160" width="80"> | Motorized Mechanical Gear Clock | 3,675 | [mouldkingcorp.com](https://mouldkingcorp.com/products/10160-motorized-mechanical-gear-clock-building-set) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-10160) |
-| 17007 | <img src="img/mkh4_set_17007.png" alt="Mould King 17007" width="80"> | Liebherr LTM 11200 mobile crane (white) | 8,506 | [mouldkingcorp.com](https://mouldkingcorp.com/products/mould-king-17007-liebherr-11200-mobile-crane) | – |
-| 17008 | <img src="img/mkh4_set_17008.png" alt="Mould King 17008" width="80"> | Liebherr LTM 11200 mobile crane (red) | 8,506 | [mouldkingcorp.com](https://mouldkingcorp.com/products/mould-king-17007-liebherr-11200-mobile-crane) (same page as 17007) | – |
-| 17025 | <img src="img/mkh4_set_17025.png" alt="Mould King 17025" width="80"> | Excavator (white, name and image as listed in the MK+ app) | – | listed only in the [FAQ](https://mouldkingcorp.com/pages/help) as a model that requires MK Plus | – |
-| 17047 | <img src="img/mkh4_set_17047.png" alt="Mould King 17047" width="80"> | Mechanical Crane C+ (mobile crane) | 2,688 | [mouldkingcorp.com](https://mouldkingcorp.com/products/17047-mechanical-crane) | [brickmo](https://www.brickmo.com/en/thematic-world/vehicles/64164/mould-king-remote-control-crane-c-17047?c=6089) |
-| 17048 | <img src="img/mkh4_set_17048.png" alt="Mould King 17048" width="80"> | Liebherr R 9800 mining excavator (white), 2023 | 4,468 | [mouldkingcorp.com](https://mouldkingcorp.com/products/liebherr-r-9800-mining-excavator) (the 17048 page redirects to the 17070 page) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-17048/) |
-| 17049 | <img src="img/mkh4_set_17049.png" alt="Mould King 17049" width="80"> | Liebherr PR766 bulldozer | 3,568 | [mouldkingcorp.com](https://mouldkingcorp.com/products/mould-king-17049-ultimate-edition-bulldozer) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-17049/) |
-| 17062 | <img src="img/mkh4_set_17062.png" alt="Mould King 17062" width="80"> | Demolition excavator | 4,195 | [mouldkingcorp.com](https://mouldkingcorp.com/products/17062-rc-demolition-excavator-building-set) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-17062) |
-| 17070 | <img src="img/mkh4_set_17070.png" alt="Mould King 17070" width="80"> | Liebherr R 9800 mining excavator (yellow), 2024 (variant of 17048) | 4,767 | [mouldkingcorp.com](https://mouldkingcorp.com/products/liebherr-r-9800-mining-excavator) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-17070/) |
-| 17071 | <img src="img/mkh4_set_17071.png" alt="Mould King 17071" width="80"> | Liebherr R 9800 mining excavator (red), 2024 (variant of 17048 / 17070) | 4,767 | [mouldkingcorp.com](https://mouldkingcorp.com/products/liebherr-r-9800-mining-excavator) (same page as 17070) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-17071/) |
-| 17075 | <img src="img/mkh4_set_17075.png" alt="Mould King 17075" width="80"> | LTM 1110 crane truck (white) | 3,248 | [mouldkingcorp.com](https://mouldkingcorp.com/products/17075-remote-controlled-ltm-1110-crane-truck-building-set) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-17075/) |
-
-Notes:
-
-- The Mould King [FAQ](https://mouldkingcorp.com/pages/help) lists the models that require the MK Plus app as 17007, 17008, 17025, 17036, 17044, 17047, 17048, 17049 and 13181. 17036 (backhoe loader), 17044 (forklift) and 13181 (plotter) are not in the app's model list above. 13181 is presumably the "2D plotter set" mentioned in the BC2 source.
-- The store page of 10160 calls the included hub "**BH4.0** Power Module" (with a "BH L Motor"). This is presumably a different name for the MKH4.0.
-
 ---
 
 ## 1. GATT layout
@@ -605,3 +581,29 @@ Observation only: the hub carries both a Panchip 2.4 GHz chip (the same family t
 - Purpose of service `0xAE30` (`0xAE01` … `0xAE10`) and of the advertised service `0xAF30`.
 - Encoder resolution of other motor types (1650 units/degree was measured with an MK+ motor).
 - Whether the hub accepts writes of up to 53 characters at ATT MTU 512 (assumed).
+
+---
+
+## 9. Sets with the MKH4.0
+
+The following models can be selected in the **MK+ app** (Mould King app for the MKH motors) and contain the MKH4.0. Names and piece counts come from the Mould King online store and from the [Merlins Bricks SetDB](https://www.merlinsbricks.com/setdb/eol/brand/mouldking/) (as of 2026-11). Images: Mould King online store (product photos, © Mould King); 17025: MK+ app.
+
+| Model | Image | Name | Pieces | Mould King | SetDB / other |
+|---|---|---|---|---|---|
+| 10159 | <img src="img/mkh4_set_10159.png" alt="Mould King 10159" width="80"> | Cyberpunk Mechanical Clock | 3,181 | [mouldkingcorp.com](https://mouldkingcorp.com/products/10159-cyberpunk-mechanical-clock) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-10159/) |
+| 10160 | <img src="img/mkh4_set_10160.png" alt="Mould King 10160" width="80"> | Motorized Mechanical Gear Clock | 3,675 | [mouldkingcorp.com](https://mouldkingcorp.com/products/10160-motorized-mechanical-gear-clock-building-set) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-10160) |
+| 17007 | <img src="img/mkh4_set_17007.png" alt="Mould King 17007" width="80"> | Liebherr LTM 11200 mobile crane (white) | 8,506 | [mouldkingcorp.com](https://mouldkingcorp.com/products/mould-king-17007-liebherr-11200-mobile-crane) | – |
+| 17008 | <img src="img/mkh4_set_17008.png" alt="Mould King 17008" width="80"> | Liebherr LTM 11200 mobile crane (red) | 8,506 | [mouldkingcorp.com](https://mouldkingcorp.com/products/mould-king-17007-liebherr-11200-mobile-crane) (same page as 17007) | – |
+| 17025 | <img src="img/mkh4_set_17025.png" alt="Mould King 17025" width="80"> | Excavator (white, name and image as listed in the MK+ app) | – | listed only in the [FAQ](https://mouldkingcorp.com/pages/help) as a model that requires MK Plus | – |
+| 17047 | <img src="img/mkh4_set_17047.png" alt="Mould King 17047" width="80"> | Mechanical Crane C+ (mobile crane) | 2,688 | [mouldkingcorp.com](https://mouldkingcorp.com/products/17047-mechanical-crane) | [brickmo](https://www.brickmo.com/en/thematic-world/vehicles/64164/mould-king-remote-control-crane-c-17047?c=6089) |
+| 17048 | <img src="img/mkh4_set_17048.png" alt="Mould King 17048" width="80"> | Liebherr R 9800 mining excavator (white), 2023 | 4,468 | [mouldkingcorp.com](https://mouldkingcorp.com/products/liebherr-r-9800-mining-excavator) (the 17048 page redirects to the 17070 page) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-17048/) |
+| 17049 | <img src="img/mkh4_set_17049.png" alt="Mould King 17049" width="80"> | Liebherr PR766 bulldozer | 3,568 | [mouldkingcorp.com](https://mouldkingcorp.com/products/mould-king-17049-ultimate-edition-bulldozer) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-17049/) |
+| 17062 | <img src="img/mkh4_set_17062.png" alt="Mould King 17062" width="80"> | Demolition excavator | 4,195 | [mouldkingcorp.com](https://mouldkingcorp.com/products/17062-rc-demolition-excavator-building-set) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-17062) |
+| 17070 | <img src="img/mkh4_set_17070.png" alt="Mould King 17070" width="80"> | Liebherr R 9800 mining excavator (yellow), 2024 (variant of 17048) | 4,767 | [mouldkingcorp.com](https://mouldkingcorp.com/products/liebherr-r-9800-mining-excavator) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-17070/) |
+| 17071 | <img src="img/mkh4_set_17071.png" alt="Mould King 17071" width="80"> | Liebherr R 9800 mining excavator (red), 2024 (variant of 17048 / 17070) | 4,767 | [mouldkingcorp.com](https://mouldkingcorp.com/products/liebherr-r-9800-mining-excavator) (same page as 17070) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-17071/) |
+| 17075 | <img src="img/mkh4_set_17075.png" alt="Mould King 17075" width="80"> | LTM 1110 crane truck (white) | 3,248 | [mouldkingcorp.com](https://mouldkingcorp.com/products/17075-remote-controlled-ltm-1110-crane-truck-building-set) | [Merlins Bricks](https://www.merlinsbricks.com/sets/mou-17075/) |
+
+Notes:
+
+- The Mould King [FAQ](https://mouldkingcorp.com/pages/help) lists the models that require the MK Plus app as 17007, 17008, 17025, 17036, 17044, 17047, 17048, 17049 and 13181. 17036 (backhoe loader), 17044 (forklift) and 13181 (plotter) are not in the app's model list above. 13181 is presumably the "2D plotter set" mentioned in the BC2 source.
+- The store page of 10160 calls the included hub "**BH4.0** Power Module" (with a "BH L Motor"). This is presumably a different name for the MKH4.0.
