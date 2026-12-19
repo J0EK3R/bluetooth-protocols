@@ -60,7 +60,7 @@ The hub is recognised by the **advertised device name prefix** (the suffix is ir
 |---|---|
 | `YX-01` (unverified on hardware) | MKH4.0 (this document) |
 | `YX-05` (unverified on hardware) | MKH4.0, second variant (same protocol) |
-| `YX-02`, `YX-06` (unverified on hardware) | MKH6.0, 6-port hub, see [MKH6.0](MKH6.0.md) |
+| `YX-02` (verified on MKH6.0 hardware, 2026-12-19), `YX-06` (unverified on hardware) | MKH6.0, 6-port hub, see [MKH6.0](MKH6.0.md) |
 
 - The service `0xAF30` is also seen in the advertisement, but it is not needed to recognise the hub (assumption: the BC2 rule "service `0xAF30` + non-empty name" works for the observed hubs).
 - After connecting, the hardware digit of the answer to `E` (4 = H4.0, 6 = H6.0, section 4.3) confirms the model.
@@ -226,7 +226,7 @@ Below the minimum, a firmware update is recommended (a controller may show a war
 ← T027C02W              02 = port B not connected
 ```
 
-Payload = motor bitmask (section 3.3), **bit set = no motor connected** at that port (plausible, unverified for new hubs). `00` = all four ports connected, `0F` = none. The command is also polled periodically as a heartbeat (section 2).
+Payload = motor bitmask (section 3.3), **bit set = no motor connected** at that port (verified on MKH6.0, 2026-12-19: `T027C3CW` with motors on A and B only; not yet checked on a current MKH4.0). `00` = all four ports connected, `0F` = none. The command is also polled periodically as a heartbeat (section 2).
 
 ### 4.5 `6` – read configuration blob
 
@@ -319,7 +319,7 @@ Split into writes: `T303CFFF000244148000` · `00000000800000000000` · `80000000
 ← T0A7AX±PPPPPPPPW      e.g. T0A7A1-00336153W
 ```
 
-Answer payload (10 characters): motor digit (`1` = A … `4` = D), sign, 8 hex digits. The example means port A at −`0x00336153` = −3367251 units (≈ −2040° with 1650 units/degree). Whether more than one bit may be set in `XX` is unknown.
+Answer payload (10 characters): motor digit (`1` = A … `4` = D), sign, 8 hex digits. The example means port A at −`0x00336153` = −3367251 units (≈ −2040° with 1650 units/degree). Several bits may be set in `XX`: the hub then sends one answer per selected port (verified on MKH6.0, 2026-12-19: `T02A03W` → `T0A7A1-0021B79DW` + `T0A7A2-00356262W`; not yet checked on an MKH4.0).
 
 ### 4.11 `8` – reset position counter
 
@@ -570,10 +570,10 @@ Observation only: the hub carries both a Panchip 2.4 GHz chip (the same family t
 - Meaning of the configuration blob (commands `5` / `6`), of its prefix `0B0100030003`, and the answer payload of `5`.
 - Range and unit of the motor strength in command `b` (assumed percent 0–100), and semantics of command `a`.
 - Whether the payload of `T0273…W` (position reached) and `T0274…W` (port running) encodes the port.
-- Whether commands `8` and `A` accept a bitmask with more than one port.
+- Whether command `8` accepts a bitmask with more than one port (`A` does, verified on MKH6.0), and whether `A` does so on the MKH4.0 too.
 - Whether the hub needs the `0x01` ACK byte or the periodic `C` heartbeat, and whether it has a failsafe timeout at all.
 - Whether writes with response are accepted on `0xAE3B`.
-- Polarity of the `C` mask (assumed bit set = no motor) on current hubs.
+- Polarity of the `C` mask on current MKH4.0 hubs (bit set = no motor verified on MKH6.0).
 - Details of the firmware-update mode (`D`).
 - Whether the `JL` / `BP2A835-28A2` is really a JieLi BLE chip (no datasheet), and what the `PAN2025D50X` does in the GATT mode (the board carries only one antenna, at the `PAN2025D50X`).
 - Pin assignment of the output headers and of the three battery pads (red / white / black; not measured).
