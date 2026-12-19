@@ -279,6 +279,13 @@ Rows marked "verified" were captured on the real hub (2026-12-19, V1.1.1, motors
 
 Not documented yet – no photos of the MKH6.0 hub exist in this repository.
 
+### 9.1 Where to buy
+
+The hub is available from Storfinger Modellspielwaren, a German model-toy shop that also sells on eBay:
+
+- Shop: [storfinger-spielwaren.de](http://www.storfinger-spielwaren.de/)
+- eBay store: [Storfinger Modellspielwaren on eBay](https://ebay.io/m/TgKUTn)
+
 ---
 
 ## 10. Implementation notes and open questions

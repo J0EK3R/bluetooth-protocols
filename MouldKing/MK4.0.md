@@ -559,13 +559,6 @@ The silkscreen suggests a 2-cell pack with a middle tap: red = `B+`, white = `3.
 
 The 16 MHz crystal matches the reference clock of XN297L-class transceivers, which supports the protocol interpretation in section 5.1.
 
-### 8.3 Where to buy
-
-The hub is available from Storfinger Modellspielwaren, a German model-toy shop that also sells on eBay:
-
-- Shop: [storfinger-spielwaren.de](http://www.storfinger-spielwaren.de/)
-- eBay store: [Storfinger Modellspielwaren on eBay](https://ebay.io/m/TgKUTn)
-
 ---
 
 ## 9. Open questions
