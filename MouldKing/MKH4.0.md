@@ -102,7 +102,7 @@ Stop: T14400000000000000000000W, T002W (disconnect request), close the BLE link
 - **Heartbeat / connection loss:** `C` (motor connection status, section 4.4) is polled periodically (about every 1 s to 5 s). Besides the unplugged motors it shows that the link is still alive.
 - **No failsafe known:** the hub keeps the last speed values. The original app does not resend them, and no timeout has been observed (unverified). A lost "stop" message therefore leaves a motor running.
 - **Disconnect:** a controller sends `T002W` (answer `T027200W`-like, command `72`) and then closes the BLE link. No stop-all message is sent before it, so BC2's all-zero speed message before disconnecting (section 2.1) is the safer behaviour.
-- **Position counter:** the encoder position counter of each port is **volatile**. After a power cycle it starts at 0 at the current shaft position (verified by test: the same target moves the motor again after a power cycle). Command `8` resets it to 0 at the current position.
+- **Position counter:** the encoder position counter of each port is **volatile**. After a power cycle it starts at 0 at the current shaft position (verified by test: the same target moves the motor again after a power cycle). Confirmed on the test bench (2026-12-19, FW V1.1.2, XL motor on port B, position read with command `A`, two runs): before the power cycle the counter read +147540 / −148227 units (≈ ±90°), right after power-on +53 / −769 units (< 0.5°) with the shaft unmoved, and a servo connect with center 0° did not move the motor. Command `8` resets it to 0 at the current position.
 
 ### 2.1 Implementation notes (BrickController2, not part of the protocol)
 
