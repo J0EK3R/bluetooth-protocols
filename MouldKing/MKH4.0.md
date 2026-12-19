@@ -560,6 +560,17 @@ Observation only: the hub carries both a Panchip 2.4 GHz chip (the same family t
 
 `802540` is a common pouch-cell size code (about 8 mm x 25 mm x 40 mm, probably) and `+241124` probably a production date (24-11-24). Interpretation: 7.4 V means two cells in series with the white wire as the middle tap, i.e. red = B+, white = middle tap, black = B- (same wiring as on the [MK4.0](MK4.0.md#81-board) and the [MK6.0](MK6.0.md#82-board-lid-removed); not measured).
 
+### 7.4 Where to buy
+
+The hub and matching motors are available from Storfinger Modellspielwaren, a German model-toy shop that also sells on eBay:
+
+- Shop: [storfinger-spielwaren.de](http://www.storfinger-spielwaren.de/)
+- eBay store: [Storfinger Modellspielwaren on eBay](https://ebay.io/m/TgKUTn)
+- eBay listings:
+  - [Mould King H 4.0 battery box, 4 channels, grey/white ("Hall 4.0" module)](https://ebay.io/m/oZW8ED)
+  - [Mould King H L motor, spare motor with ~20 cm cable](https://ebay.io/m/w4R2yT)
+  - [Mould King H M motor, spare motor with ~20 cm cable](https://ebay.io/m/YAP0AL)
+
 ---
 
 ## 8. Open questions
