@@ -55,7 +55,9 @@ App starts advertising (one advertiser per device slot)
 - Afterwards the **Command telegram** of the respective device carries its eight channel values (section 3).
 - The sender has to transmit continuously; BLE advertising repeats the current data at every advertising interval.
 
-Mode selection and a failsafe timeout are documented for the [MK4.0](../MouldKing/MK4.0.md#1-sequence); whether the SCM8 behaves the same is **not verified** (see section 9).
+As on the [MK4.0](../MouldKing/MK4.0.md#1-sequence), the first Connect telegram after power-on is latched together with its AppId (own test, see section 4). Whether a failsafe timeout exists is **not verified** (see section 9).
+
+*Observation (2026-12-19, cause not verified):* while the receiver was charging over USB-C (green LED) it did not react to any telegram; after unplugging and switching it on it showed a blue LED and could be controlled.
 
 ### 1.1 Implementation notes (BrickController2, not part of the protocol)
 
@@ -72,8 +74,8 @@ Mode selection and a failsafe timeout are documented for the [MK4.0](../MouldKin
 | Offset | Value | Meaning |
 |---|---|---|
 | 0 | `0xA4` | telegram identifier (start) |
-| 1 | `AppId[0]` | app identifier byte 0 (evaluation not verified) |
-| 2 | `AppId[1]` | app identifier byte 1 (evaluation not verified) |
+| 1 | `AppId[0]` | app identifier byte 0 (latched, see section 4) |
+| 2 | `AppId[1]` | app identifier byte 1 (latched, see section 4) |
 | 3 … 6 | `0x00` | constant (meaning unknown) |
 | 7 | `0x5B` | telegram identifier (end) |
 
@@ -86,8 +88,8 @@ Same identifiers as the SCM4 Connect telegram, but with `0x00` instead of `0x80`
 | Offset | Content | Meaning |
 |---|---|---|
 | 0 | `0x41` / `0x42` / `0x43` | telegram identifier (start) = Device 1 / 2 / 3 |
-| 1 | `AppId[0]` | app identifier byte 0 (evaluation not verified) |
-| 2 | `AppId[1]` | app identifier byte 1 (evaluation not verified) |
+| 1 | `AppId[0]` | app identifier byte 0 (latched, see section 4) |
+| 2 | `AppId[1]` | app identifier byte 1 (latched, see section 4) |
 | 3 | `A │ B` | channel 0 / port A (high nibble), channel 1 / port B (low nibble) |
 | 4 | `C │ D` | channel 2 / port C, channel 3 / port D |
 | 5 | `E │ F` | channel 4 / port E, channel 5 / port F |
@@ -135,8 +137,17 @@ else      →  nibble = 0x0                            // stop
 ## 4. App identifier
 
 - Bytes 1 and 2 of both telegrams contain a **2-byte app identifier** (random, generated on first launch, stored in the app settings, managed by `JieStarDeviceManager`).
-- **Whether the receiver evaluates these bytes is not verified.** The [MK4.0](../MouldKing/MK4.0.md#4-app-identifier) was found to latch the AppId of the first Connect telegram (own test 2026-11-15) and the MK6.0 is reported to do so ([discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6)); the same behaviour is possible here. There is no handshake-based pairing.
-- Until verified, assume that two phones controlling SCM8 receivers with the same device slot nearby may interfere with each other.
+- **The receiver evaluates these bytes.** After power-on it **latches the AppId of the first Connect telegram** it receives. From then on it reacts only to Command telegrams carrying **that** AppId; telegrams with another AppId (Connect and Command) are ignored until the next power cycle. This is the same behaviour as on the [MK4.0](../MouldKing/MK4.0.md#4-app-identifier). There is no handshake-based pairing.
+- **Verified (own test, 2026-12-19):** one SCM8 in device slot 1, motor on port G, an Android phone sending raw advertising data, result checked by camera. Command telegram G = +0.72 (nibble `0xD`, section 3.1), each AppId sent with its own Connect telegram:
+
+| Step | Receiver state | Telegrams sent (raw) | Port G |
+|---|---|---|---|
+| 1 | last driven with AppId `3B 60` (no power cycle) | `A4 7B A7 00 00 00 00 5B`, `41 7B A7 00 00 00 D0 BF` | ignored |
+| 2 | same | `A4 3B 60 00 00 00 00 5B`, `41 3B 60 00 00 00 D0 BF` | runs |
+| 3 | power cycle, first Connect with `7B A7` | `A4 7B A7 00 00 00 00 5B`, `41 7B A7 00 00 00 D0 BF` | runs |
+| 4 | same (still latched to `7B A7`) | `A4 3B 60 00 00 00 00 5B`, `41 3B 60 00 00 00 D0 BF` | ignored |
+
+- Consequence (inferred, not tested with two phones): once each receiver has latched its own AppId, two phones controlling SCM8 receivers in the same device slot should not interfere; a receiver only accepts another AppId after a power cycle.
 
 ---
 
@@ -525,7 +536,9 @@ SA8321 values from the DIY page must not be assumed.
 
 - Meaning of the constant bytes `00 00 00 00` in the Connect telegram.
 - ~~How the device slot is selected on the receiver~~ – according to the [operating instructions](SCM8-Manual.md#6-app-operation): hold the power button for 1 s to step from module 1 to 2 to 3 (indicator flashes rapidly); not verified with the app protocol.
-- Whether mode selection and a failsafe timeout exist as on the MK4.0.
+- ~~Whether the receiver evaluates the AppId~~ – yes, the AppId of the first Connect telegram after power-on is latched (own test 2026-12-19, section 4).
+- Whether a failsafe timeout exists as on the MK4.0.
+- Why the receiver does not react while charging over USB-C (observation in section 1).
 - Interaction with an [SCM4](SCM4.md) or [PowerBox](../PowerBox/A-Series.md) receiver in range: the Connect identifiers `A4 … 5B` are shared.
 - ~~Hardware details: radio chip and board~~ – board `HF-JX021RX` photographed (section 8); open: PAN7431 datasheet and pinout (core, flash, radio modes), SA8317E electrical data and pinout, role of the `3400` / `3401` MOSFETs, wiring of the battery balance tap.
 - ~~Protocol of the original 2.4 GHz handset~~ – captured: [SCM8-Remote.md](SCM8-Remote.md) (open points in its section 9).
