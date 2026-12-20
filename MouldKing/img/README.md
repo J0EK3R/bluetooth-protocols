@@ -55,6 +55,26 @@ Own photos of the MKH4.0 hub (closed and opened), cropped, scaled down, metadata
 | `mkh4_chip_bp2a835.jpg` | close-up: `BP2A835-28A2` (JL), 24.000 MHz crystal, Micro-USB, `SA8321` | [MKH4.0.md](../MKH4.0.md) |
 | `mkh4_battery.png` | battery pack `ZN 802540`, 7.4 V 600 mAh | [MKH4.0.md](../MKH4.0.md) |
 
+## Photos of the MKH6.0 (housing, board, battery)
+
+Own photos of the MKH6.0 hub (closed and opened), cropped, scaled down, metadata removed; plain JPEGs, background not removed.
+
+| File | Content | Used in |
+|---|---|---|
+| `mkh6_housing_perspective.jpg` | MKH6.0 hub, angled view: button, Micro-USB, ports A / C / E | [MKH6.0.md](../MKH6.0.md), [main README](../../README.md) |
+| `mkh6_housing_perspective_2.jpg` | MKH6.0 hub, angled view of the other side: logo, ports B / D / F | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_housing_top.jpg` | top view: ports A to F, 2 x 6 studs, button, Micro-USB `DC5V` | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_housing_side.jpg` | long side with 4 cross axle holes | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_housing_end.jpg` | end face with 3 + 3 Technic holes | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_housing_bottom.jpg` | bottom with 4 x 6 anti-stud tubes | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_board_front_left.jpg` | board `HF-JMH6.0RX`, front, LED end: RGB LED, `ANT` / `NC` pads, wire antenna, `SA8321` | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_board_front_right.jpg` | board `HF-JMH6.0RX`, front, USB end: `SA8321`, `R750`, Micro-USB, button | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_board_back.jpg` | board `HF-JMH6.0RX`, back: `MM32SPIN05PF`, JieLi SOP-8, 24.000 MHz crystal, battery wires | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_board_power.jpg` | back, USB end: SOP-8, SOT-23 parts, `S4`, pads `B-` / `3.7V` / `B+` | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_chip_mcu.jpg` | close-up: `MM32SPIN05PF`, `7333` | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_chip_rf.jpg` | close-up: JieLi SOP-8 (faint marking), 24.000 MHz crystal | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_battery.jpg` | board (back) with the foam-wrapped LiPo pack and the white plug | [MKH6.0.md](../MKH6.0.md) |
+
 ## Photos of the MK4.0 housing (PNG)
 
 Own photos of the MK4.0 housing, cropped, scaled down, metadata removed, background removed. The long sides are shown with the top of the housing up: `side_left` has the three-hole end face (A/B end) on the left, `side_right` has it on the right (in the top view with A/B at the top this is the left / right long side).

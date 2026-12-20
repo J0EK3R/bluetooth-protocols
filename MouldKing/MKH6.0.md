@@ -1,7 +1,7 @@
 # Mould King MKH6.0 – Bluetooth Protocol
 
 > Source: own analysis; derived from the [MKH4.0](MKH4.0.md) protocol and BrickController2 behaviour, **tested on a real MKH6.0 on 2026-12-19** (firmware V1.1.1, advertised name `YX-0227X6`, motors on ports A and B, C–F empty).
-> Last updated: 2026-12-19
+> Last updated: 2026-12-20
 
 > **Not to be confused with the [MK6.0](MK6.0.md) module.** The MKH6.0 is a hub with a **GATT connection**, an ASCII text protocol, service `0xAE3A` and the device name prefix `YX-02` / `YX-06`. The MK6.0 is controlled via **BLE advertising** (XN297L-style telegrams, 6 channels × 3 devices). The names "H6.0" and "MK6.0" refer to different products.
 
@@ -11,7 +11,7 @@
 
 <a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#mkh6" target="_blank" rel="noopener">3D view</a>
 
-No photos of this hub exist in this repository yet.
+Own photos of the housing and the board: see [section 9](#9-hardware).
 
 ## Overview
 
@@ -277,9 +277,93 @@ Rows marked "verified" were captured on the real hub (2026-12-19, V1.1.1, motors
 
 ## 9. Hardware
 
-Not documented yet – no photos of the MKH6.0 hub exist in this repository.
+Six motor ports (A–F). Section 9.1 shows the closed housing, sections 9.2–9.4 the board and the battery (own photos of the opened hub, board dated 2020); part functions are interpretations unless stated otherwise.
 
-### 9.1 Where to buy
+### 9.1 Housing
+
+<table>
+<tr><td align="center" valign="top"><img src="img/mkh6_housing_perspective.jpg" alt="Angled view of the MKH6.0 hub with the button, the Micro-USB socket and the ports A, C and E" width="330"></td><td align="center" valign="top"><img src="img/mkh6_housing_perspective_2.jpg" alt="Angled view of the MKH6.0 hub from the other side with the Mould King logo and the ports B, D and F" width="330"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mkh6_housing_top.jpg" alt="Top view of the MKH6.0 hub: six 6-pin ports, 2 x 6 round studs, button and Micro-USB socket" width="380"></td><td align="center" valign="top"><img src="img/mkh6_housing_end.jpg" alt="End face of the MKH6.0 hub: three Technic holes in the white lid and three in the grey lower shell" width="250"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mkh6_housing_side.jpg" alt="Long side of the MKH6.0 hub with a cross axle hole in each corner" width="380"></td><td align="center" valign="top"><img src="img/mkh6_housing_bottom.jpg" alt="Bottom of the MKH6.0 hub with 4 x 6 anti-stud tubes" width="380"></td></tr>
+</table>
+
+*Angled views of both long sides (first row), top view and end face (second row), long side and bottom (third row). Own photos, cropped, background not removed.*
+
+- **Housing**: white lid on a dark-grey lower shell. Counted from the module grid (1 stud = 8 mm): about **5 x 9 studs** in plan (width = 5 hole/stud pitches on the end face, length = 9 pitches on the bottom), about **4 modules (32 mm)** high without the studs; the lid takes about the upper third of the height. Same footprint as the [MK6.0](MK6.0.md#81-housing-lid-on).
+- **Top**: 12 hollow round studs in **2 rows of 6** in the middle of the lid.
+- **Ports**: six 6-pin sockets (two rows of 3 pins each, same style as on the [MKH4.0](MKH4.0.md#71-housing)), three along each long side. The letters `A`, `C`, `E` are moulded next to one row of sockets and `B`, `D`, `F` next to the other row (A/B at the button end).
+- **Button, Micro-USB, LED**: at one end of the lid a round dark push button in an oval recess and a Micro-USB socket with the marking `DC5V` and a small hole next to it (probably a light opening for the status LED of section 9.3; not confirmed). The opposite end carries an embossed Mould King logo.
+- **End faces** (both ends alike): three round Technic holes in a raised strip at the top edge of the white lid and three in a raised strip at the bottom edge of the grey shell (2 x 3 holes per end face, 1 module pitch).
+- **Long sides**: four cross axle holes, one in each corner – two in the white lid near the top edge, two in the grey shell near the bottom edge. No other openings.
+- **Bottom**: **4 x 6 anti-stud tubes** in a recessed field, a round recess (probably a screw hole) in each of its four corners, and a raised end rail with a shallow notch at both short ends.
+
+### 9.2 Board
+
+<table>
+<tr><td align="center" valign="top"><img src="img/mkh6_board_front_left.jpg" alt="Front (component side) of the MKH6.0 board HF-JMH6.0RX, LED end: RGB LED, ANT pad, wire antenna, SA8321 drivers" width="400"></td><td align="center" valign="top"><img src="img/mkh6_board_front_right.jpg" alt="Front of the MKH6.0 board HF-JMH6.0RX, USB end: SA8321 drivers, R750 shunt, Micro-USB socket, push button" width="400"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mkh6_board_back.jpg" alt="Back of the MKH6.0 board HF-JMH6.0RX with the MM32SPIN05PF MCU, the JieLi SOP-8 chip, the 24.000 MHz crystal and the battery wires" width="400"></td><td align="center" valign="top"><img src="img/mkh6_board_power.jpg" alt="Back of the MKH6.0 board, USB end: SOP-8 without readable marking, SOT-23 parts, S4 diode, battery pads B-, 3.7V and B+" width="400"></td></tr>
+</table>
+
+*First row: front (component side with the port headers), left half (LED end) and right half (USB end). Front: `2020/04/23` and `HF-JMH6.0RX` in the middle, six `SA8321` / `347` driver ICs, two 3-pin headers in each of the six port positions, RGB LED and the pads `ANT` and `NC` at the LED end, push button, Micro-USB socket and the `R750` shunt at the USB end, battery wires (red / white / black) at the top right. Second row: back (component side of the logic), full view and USB end. Back: `HF-JMH6.0RX`, `2020/04/22`, `H6.0R` (twice), `MM32SPIN05PF` in the middle, the JieLi SOP-8 with the 24.000 MHz crystal and an unpopulated SOP-8 footprint at the LED end, a further SOP-8, small SOT-23 parts and the `B-` / `3.7V` / `B+` pads at the USB end. Own photos.*
+
+| Property | Value |
+|---|---|
+| Board name | `HF-JMH6.0RX` (front and back), `H6.0R` (back, twice) |
+| Date codes | `2020/04/23` (front), `2020/04/22` (back) |
+| MCU | `MM32SPIN05PF`, LQFP-48, in the middle of the back (see 9.3) |
+| Bluetooth LE chip | JieLi SOP-8 (`JL` logo, marking `BP0K22A-28A2`, partly legible), with a 24.000 MHz crystal, at the LED end of the back (see 9.3) |
+| 2.4 GHz chip | none: unlike the [MKH4.0](MKH4.0.md#72-board) there is no Panchip `PAN2025` and no `CC1130T` on this board |
+| Antenna | a short stranded wire with clear insulation soldered to the plated pad next to the silkscreen `NC` at the LED end of the front; its other end is free. The pad labelled `ANT` next to it is empty. Interpretation: wire antenna of the Bluetooth chip (the trace route was not followed) |
+| Motor drivers | 6 x `SA8321` / `347`, SOP-8, in two rows of three (one per port, probable) |
+| Output connectors | 6 positions (three on each long side), each with two 3-pin headers: 6 pins per port, consistent with the six sockets in 9.1 |
+| User interface | 1 tact button (USB end), 1 RGB LED (5050, LED end), 1 small SMD part with a clear body next to the battery pads (probably an LED) |
+| Charging | Micro-USB socket at the USB end |
+| Battery | three pads in a row on the back, silkscreen `B-` / `3.7V` / `B+`, with black / white / red wires (see 9.4) |
+| Unpopulated | SOP-8 footprint with a row of small pads at the LED end of the back; a small multi-pin footprint between the MCU and the USB end |
+| Mounting | 2 mounting holes, further plated holes around the edge |
+
+### 9.3 Components
+
+| Marking | Package | Probable function |
+|---|---|---|
+| MindMotion logo, `ARM` logo, `MM32SPIN` / `05PF` + lot code (partly legible) | LQFP-48, back | MindMotion MM32SPIN05 microcontroller (Arm Cortex-M0, motor-control family), according to the marking; probably runs the hub firmware and drives the six bridges |
+| `JL` logo, `BP0K22A-28A2` (middle characters uncertain, faint marking) | SOP-8, back, next to the 24.000 MHz crystal | interpretation: JieLi Bluetooth LE chip that provides the GATT service `0xAE3A` – same suffix `-28A2` and same package as the [`BP2A835-28A2`](../Chips/BP2A835.md) on the MKH4.0 |
+| [`SA8321`](../Chips/SA8321.md) / `347` | 6 x SOP-8, front | probable: H-bridge motor driver, one per port (date code `347`) |
+| `7333` | SOT-23, back, next to the MCU | probable: 3.3 V LDO regulator (e.g. HT7333) |
+| marking not legible | SOP-8, back, near the battery pads | unknown; position next to the battery pads and the Micro-USB path suggests a LiPo charger / protection IC (guess) |
+| `R750` | SMD resistor, front, next to the Micro-USB socket | 0.75 Ω, probably a current-sense shunt (charge or motor current; not traced) |
+| `S4` | SMD diode, back | probable: Schottky diode |
+| `22FS`, `23AS` | 2 x SOT-23, back, USB end | unknown (small transistors / MOSFETs; marking read from the photo) |
+| further SOT-23 parts | back | markings not legible |
+| orange `J1`-like mark | small SMD part, back | unknown (same kind of part as the `J1` on the [MK6.0](MK6.0.md#83-components)) |
+| 5050 RGB LED (6 pads) | SMD, front, LED end | status LED, shines through the lid (probable) |
+| `24.000 MHz` | SMD crystal (4-pad), back | clock of the JieLi chip |
+| `0` | SMD resistor, front, next to the `NC` pad | 0 Ω link |
+| `331` / `102` / `103` / `101` / `472` / `2R2` etc. | small SMD resistors | not analysed |
+
+<table>
+<tr><td align="center" valign="top"><img src="img/mkh6_chip_mcu.jpg" alt="Close-up of the MM32SPIN05PF MCU (LQFP-48) and the 7333 regulator" width="400"></td><td align="center" valign="top"><img src="img/mkh6_chip_rf.jpg" alt="Close-up of the JieLi SOP-8 chip and the 24.000 MHz crystal" width="400"></td></tr>
+</table>
+
+*Left: `MM32SPIN05PF` (MindMotion and `ARM` logos) with the `7333` regulator at the bottom right. Right: JieLi SOP-8 (marking very faint in the photo, readable only with contrast enhancement) and the 24.000 MHz crystal. Own photos.*
+
+Observation only: compared with the MKH4.0 the MKH6.0 uses a general-purpose motor-control MCU plus a separate JieLi Bluetooth chip and has no Panchip 2.4 GHz transceiver, which fits a hub that is controlled only via the GATT connection of this document.
+
+### 9.4 Battery
+
+<img src="img/mkh6_battery.jpg" alt="MKH6.0 board (back) with the battery pack wrapped in black foam and the white plug" height="300">
+
+*Board (back) and battery pack. Own photo.*
+
+| Property | Value |
+|---|---|
+| Type | LiPo pouch pack (silver foil, protection strip visible at one end), wrapped in black foam; label covered by the foam (voltage and capacity not readable) |
+| Board side | three wires red / white / black from the pads `B+` / `3.7V` / `B-` into a white plug |
+| Battery side | red and blue wires visible at the plug |
+
+The pad name `3.7V` suggests a single-cell (3.7 V) pack; not measured. On the [MKH4.0](MKH4.0.md#73-battery) the same three-pad scheme is used with a 7.4 V two-cell pack, so the pad name alone is no proof.
+
+### 9.5 Where to buy
 
 The hub is available from Storfinger Modellspielwaren, a German model-toy shop that also sells on eBay:
 

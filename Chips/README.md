@@ -15,14 +15,14 @@ Overview: [../README.md](../README.md).
 | <img src="img/pan7431_chip.jpg" alt="" height="48"> | [PAN7431.md](PAN7431.md) | Panchip PAN7431 radio SoC (QFN-32) – SCM8 |
 | <img src="img/2148dmc_chip.jpg" alt="" height="48"> | [2148dMC.md](2148dMC.md) | unidentified SOP-16 RF chip marked `2148dMC` – MK4.0 |
 | <img src="img/ac6965e_chip.jpg" alt="" height="48"> | [AC6965E.md](AC6965E.md) | JieLi AC6965E Bluetooth 5.1 dual-mode SoC (QSOP24) – Mould King DIY module |
-| <img src="img/bp2a835_chip.jpg" alt="" height="48"> | [BP2A835.md](BP2A835.md) | JieLi `BP2A835-28A2` Bluetooth LE chip (SOP-8) – MKH4.0 |
+| <img src="img/bp2a835_chip.jpg" alt="" height="48"> | [BP2A835.md](BP2A835.md) | JieLi `BP2A835-28A2` Bluetooth LE chip (SOP-8) – MKH4.0 (similar `…-28A2` chip on the MKH6.0) |
 | <img src="img/cp2303c_chip.jpg" alt="" height="48"> | [CP2303C.md](CP2303C.md) | unidentified SSOP-24 IC `CP2303C`, possibly the RF controller – XPBlock XC5 |
 
 ### Motor drivers
 
 | Image | File | Content |
 |---|---|---|
-| <img src="img/sa8321_chip.jpg" alt="" height="48"> | [SA8321.md](SA8321.md) | Sytatek SA8321 single-channel H-bridge (SOP-8) – MK6.0, MKH4.0, DIY module |
+| <img src="img/sa8321_chip.jpg" alt="" height="48"> | [SA8321.md](SA8321.md) | Sytatek SA8321 single-channel H-bridge (SOP-8) – MK6.0, MKH4.0, MKH6.0, DIY module |
 | <img src="img/sa8317e_chip.jpg" alt="" height="48"> | [SA8317E.md](SA8317E.md) | Sytatek SA8317E single-channel H-bridge (SOP-8) – SCM8 |
 | <img src="img/sa8302_chip.jpg" alt="" height="48"> | [SA8302.md](SA8302.md) | Sytatek SA8302 motor driver (SOP-16) – Mecanum chassis |
 | <img src="img/mx616_chip.jpg" alt="" height="48"> | [MX616.md](MX616.md) | `MX616` motor driver (SOP-16) – CaDA CJV1010 |
