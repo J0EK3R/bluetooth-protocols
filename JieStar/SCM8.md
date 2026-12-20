@@ -135,6 +135,16 @@ v ≤ -1/7  →  nibble = min(0x7, (int)(-v * 7))        // 0x1 … 0x7
 else      →  nibble = 0x0                            // stop
 ```
 
+**Measured speed steps (own test 2026-12-19):** raw Command telegrams (AppId `3B 60`, Device 1) with every nibble on port G, 3 s each, motor without load; speed taken from the pin angle in a 15 fps camera stream.
+
+| Nibble | Direction | Speed |
+|---|---|---|
+| `0x1` … `0x7` | reverse | **graded**: 138 / 146 / 160 / 172 / 172 / 182 / 193 rpm |
+| `0x8` | – | stop |
+| `0x9` … `0xF` | forward | **no steps**: 188 … 198 rpm (full speed) for every value |
+
+The receiver evaluates the speed only in the reverse direction; in the forward direction every nibble `0x9` … `0xF` gives full speed. The telegrams were sent unchanged (no BC2 value mapping in between). Port H was not measurable (too fast for the camera); ports A … D were not tested.
+
 ### 3.2 Examples (AppId = `7B A7`)
 
 | Device | Channels (A … H) | Raw telegram |
@@ -552,6 +562,7 @@ SA8321 values from the DIY page must not be assumed.
 - ~~How the device slot is selected on the receiver~~ – according to the [operating instructions](SCM8-Manual.md#6-app-operation): hold the power button for 1 s to step from module 1 to 2 to 3 (indicator flashes rapidly); not verified with the app protocol.
 - ~~Whether the receiver evaluates the AppId~~ – yes, the AppId of the first Connect telegram after power-on is latched (own test 2026-12-19, section 4).
 - ~~Whether a failsafe timeout exists as on the MK4.0~~ – yes: without telegrams the motors stop after about 2 s (own test 2026-12-20, section 1); exact value not measured.
+- Forward speed steps (section 3.1): `0x9` … `0xF` all give full speed on port G – is there a forward encoding with steps, and do ports A … D behave the same?
 - Why the receiver does not react while charging over USB-C (observation in section 1).
 - Interaction with an [SCM4](SCM4.md) or [PowerBox](../PowerBox/A-Series.md) receiver in range: the Connect identifiers `A4 … 5B` are shared.
 - ~~Hardware details: radio chip and board~~ – board `HF-JX021RX` photographed (section 8); open: PAN7431 datasheet and pinout (core, flash, radio modes), SA8317E electrical data and pinout, role of the `3400` / `3401` MOSFETs, wiring of the battery balance tap.
