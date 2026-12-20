@@ -37,6 +37,10 @@ Own 3D renders (parametric Blender models built from photos and LEGO grid dimens
 | `mkh6_render_iso.png` | [MKH6.0.md](../MKH6.0.md) |
 | `mk_diy_render.png` | [MK-DIY.md](../MK-DIY.md) |
 | `mk_diy_render_iso.png` | [MK-DIY.md](../MK-DIY.md) |
+| `mkh_l_motor_render.png` | [Connectors/MouldKing-H.md](../../Connectors/MouldKing-H.md#61-h-motors) (H L-motor, top view incl. lead) |
+| `mkh_l_motor_render_iso.png` | [Connectors/MouldKing-H.md](../../Connectors/MouldKing-H.md#61-h-motors) |
+| `mkh_m_motor_render.png` | [Connectors/MouldKing-H.md](../../Connectors/MouldKing-H.md#61-h-motors) (H M-motor, top view incl. lead) |
+| `mkh_m_motor_render_iso.png` | [Connectors/MouldKing-H.md](../../Connectors/MouldKing-H.md#61-h-motors) |
 
 ## Photos of the MKH4.0 (housing, board, battery)
 

@@ -73,7 +73,13 @@ The voltage on the `9V` contact of a Mould King module (battery voltage of the m
 
 ## 5. 3D model
 
-An own 3D model and render of the plug will be added later.
+<img src="img/pf_plug_render.png" alt="PF plug, own 3D render, top face" height="200"> <img src="img/pf_plug_render_bottom.png" alt="PF plug, own 3D render, underside" height="200"> <img src="img/pf_plug_render_iso.png" alt="PF plug, own 3D render, 3/4 view" height="200">
+
+*Own 3D renders (parametric model, no vendor artwork; 24 px/mm, cable up): `img/pf_plug_render.png` top face with the U-frame and the 2 + 2 contacts, `img/pf_plug_render_bottom.png` underside (plug turned over about the cable axis) with the contact pad, `img/pf_plug_render_iso.png` 3/4 view. Model: [models/pf_plug.glb](models/pf_plug.glb).*
+
+<a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#pf_plug" target="_blank" rel="noopener">3D view</a>
+
+The model was built from the own photos (section 2) on the LEGO grid: body 2 x 2 studs (15.8 x 15.8 mm) and 2 plates (6.4 mm) high, frame and studs 1.6 mm above the body, contact pitch 3.0 mm with the rows staggered by 1.5 mm. The body height of the model (6.4 mm) is lower than the estimate in section 1 (about 7.5 mm from one end-view photo; a straight side photo gives about 6.5 mm); a calliper measurement settles it (section 6).
 
 ## 6. Open questions
 

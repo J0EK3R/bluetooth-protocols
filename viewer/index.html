@@ -91,7 +91,7 @@
   <section id="info">
     <h2 id="name"></h2>
     <p id="dims">Size: ...</p>
-    <p><a id="doc" href="#">Protocol document</a></p>
+    <p><a id="doc" href="#">Document</a></p>
   </section>
 
   <footer>
@@ -105,7 +105,7 @@
 
     /**
      * Device list. id = GLB file name without extension, dir = vendor folder
-     * (holds models/<id>.glb and the protocol document), doc = document name,
+     * (holds models/<id>.glb and the protocol document), doc = document name (relative to dir, may point into another folder, e.g. ../Connectors/...),
      * orbit (optional) = start camera orbit, default STD_ORBIT.
      */
     /** Default start view; devices modelled in another orientation set their own orbit. */
@@ -121,6 +121,8 @@
         { id: 'mk5', label: 'MK5.0', doc: 'MK5.0.md' },
         { id: 'mk6', label: 'MK6.0', doc: 'MK6.0.md', orbit: '54deg 48deg auto' },
         { id: 'mkh6', label: 'MKH6.0', doc: 'MKH6.0.md', orbit: '54deg 48deg auto' },
+        { id: 'mkh_l_motor', label: 'H L-motor', doc: '../Connectors/MouldKing-H.md' },
+        { id: 'mkh_m_motor', label: 'H M-motor', doc: '../Connectors/MouldKing-H.md' },
       ] },
       { name: 'JIESTAR', dir: 'JieStar', devices: [
         { id: 'jiestarscm4', label: 'SCM4', doc: 'SCM4.md', orbit: '54deg 48deg auto' },
@@ -143,6 +145,10 @@
       { name: 'Huajiang', dir: 'Huajiang', devices: [
         { id: 'mecanum', label: 'Mecanum chassis', doc: 'Mecanum.md', orbit: '54deg 48deg auto' },
         { id: 'mecanum_remote', label: 'Remote control', doc: 'Mecanum-Remote.md', orbit: '54deg 48deg auto' },
+      ] },
+      { name: 'Connectors', dir: 'Connectors', devices: [
+        { id: 'pf_plug', label: 'LEGO PF plug', doc: 'PF.md' },
+        { id: 'h_plug', label: 'Mould King H plug', doc: 'MouldKing-H.md' },
       ] },
     ];
 
@@ -184,7 +190,7 @@
       $('status').textContent = 'Loading model ...';
       $('status').hidden = false;
       $('doc').href = '../' + vendor.dir + '/' + device.doc;
-      $('doc').textContent = 'Protocol document (' + device.doc + ')';
+      $('doc').textContent = 'Document (' + device.doc.split('/').pop() + ')';   // doc may live in another folder
       document.title = vendor.name + ' ' + device.label + ' - 3D viewer';
       viewer.alt = '3D model of ' + vendor.name + ' ' + device.label;
       viewer.src = '../' + vendor.dir + '/models/' + id + '.glb';

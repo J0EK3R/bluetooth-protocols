@@ -18,6 +18,20 @@ Own photos of the repository author (cropped, scaled down, metadata removed; pla
 | `h_plug_bottom.jpg` | H plug underside, 6 contacts, cable up | [MouldKing-H.md](../MouldKing-H.md), [README.md](../README.md) |
 | `h_socket_mkh6.jpg` | MKH6.0 port A socket, enlarged and labelled H1 – H6 (cut out of the own MKH6.0 housing photo) | [MouldKing-H.md](../MouldKing-H.md) |
 
+## Renders (PNG)
+
+Own 3D renders of the parametric plug models (no vendor artwork), 24 px/mm, cable up, transparent background.
+3D models: [../models/](../models/README.md).
+
+| File | Content | Used in |
+|---|---|---|
+| `pf_plug_render.png` | PF plug, top face (U-frame, 2 + 2 contacts) | [PF.md](../PF.md) |
+| `pf_plug_render_bottom.png` | PF plug, underside (contact pad), turned over about the cable axis | [PF.md](../PF.md) |
+| `pf_plug_render_iso.png` | PF plug, 3/4 view | [PF.md](../PF.md) |
+| `h_plug_render.png` | H plug, top face | [MouldKing-H.md](../MouldKing-H.md) |
+| `h_plug_render_bottom.png` | H plug, underside (3 + 3 contacts), turned over about the cable axis | [MouldKing-H.md](../MouldKing-H.md) |
+| `h_plug_render_iso.png` | H plug, 3/4 view | [MouldKing-H.md](../MouldKing-H.md) |
+
 ## Drawings (SVG)
 
 Own schematic drawings (not to scale), light and dark mode.

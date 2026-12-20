@@ -102,9 +102,23 @@ Fills in the table in section 4; written for the MKH6.0 (board parts from [MKH6.
 
 Report per contact H1 – H6 of port A: resistance to `B-`, resistance to the regulator output, idle voltage, voltage at forward / backward, toggling when turned by hand.
 
-## 6. 3D model
+## 6. 3D models
 
-An own 3D model and render of the H plug will be added later.
+<img src="img/h_plug_render.png" alt="H plug, own 3D render, top face" height="200"> <img src="img/h_plug_render_bottom.png" alt="H plug, own 3D render, underside" height="200"> <img src="img/h_plug_render_iso.png" alt="H plug, own 3D render, 3/4 view" height="200">
+
+*Own 3D renders of the H plug (parametric model, no vendor artwork; 24 px/mm, cable up): `img/h_plug_render.png` top face, `img/h_plug_render_bottom.png` underside with the 3 + 3 contacts (plug turned over about the cable axis), `img/h_plug_render_iso.png` 3/4 view. Model: [models/h_plug.glb](models/h_plug.glb).*
+
+<a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#h_plug" target="_blank" rel="noopener">3D view</a>
+
+The model was built from the own photos (section 2): body 2 x 2 studs (15.8 x 15.8 mm), 2 plates (6.4 mm) high, contact pitch 3.0 mm, rows staggered by 1.5 mm.
+
+### 6.1 H motors
+
+<img src="../MouldKing/img/mkh_l_motor_render_iso.png" alt="Mould King H L-motor, own 3D render, 3/4 view" height="200"> <img src="../MouldKing/img/mkh_m_motor_render_iso.png" alt="Mould King H M-motor, own 3D render, 3/4 view" height="200">
+
+*Own 3D renders of the Mould King H L-motor and H M-motor with their 35 cm 6-wire lead and H plug (parametric models after seller photos and own measurements, no vendor artwork): standard 3/4 views `../MouldKing/img/mkh_l_motor_render_iso.png`, `../MouldKing/img/mkh_m_motor_render_iso.png` and top views [`mkh_l_motor_render.png`](../MouldKing/img/mkh_l_motor_render.png), [`mkh_m_motor_render.png`](../MouldKing/img/mkh_m_motor_render.png) (8 px/mm, the same scale as the hub renders). Models: [mkh_l_motor.glb](../MouldKing/models/mkh_l_motor.glb), [mkh_m_motor.glb](../MouldKing/models/mkh_m_motor.glb).*
+
+<a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#mkh_l_motor" target="_blank" rel="noopener">3D view L-motor</a> · <a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#mkh_m_motor" target="_blank" rel="noopener">3D view M-motor</a>
 
 ## 7. Open questions
 

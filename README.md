@@ -221,7 +221,7 @@ Plugs and sockets of the motor ports; overview in [Connectors/README.md](Connect
 
 ## Image credits
 
-The device images in `*/img/*_image.png` (Mould King, JIESTAR, PowerBox, CaDA) are taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`BrickController2/UI/Images`), © István Murvai, Vít Německý and Contributors, MIT License. The device renders `*/img/*_render.png` / `*_render_iso.png` and the 3D models `*/models/*.glb` (Mould King, JIESTAR, PowerBox, LEGO, XPBlock, Mecanum) are own parametric models and renders (no vendor artwork); interactive <a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/" target="_blank" rel="noopener">3D viewer</a>.
+The device images in `*/img/*_image.png` (Mould King, JIESTAR, PowerBox, CaDA) are taken from [BrickController2](https://github.com/J0EK3R/brickcontroller2) (`BrickController2/UI/Images`), © István Murvai, Vít Německý and Contributors, MIT License. The device renders `*/img/*_render*.png` and the 3D models `*/models/*.glb` (Mould King incl. the H motors, JIESTAR, PowerBox, LEGO, XPBlock, Mecanum, Connectors) are own parametric models and renders (no vendor artwork); interactive <a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/" target="_blank" rel="noopener">3D viewer</a>.
 
 The set images in `MouldKing/img/mkh4_set_*.png` are product photos from the Mould King online store ([mouldkingcorp.com](https://mouldkingcorp.com)), © Mould King, scaled down to 240 × 240 px. The image of 17025 is taken from the Mould King MK+ app.
 
