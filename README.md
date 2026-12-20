@@ -123,6 +123,15 @@ Radio chips the protocols build on, and the other ICs found on the device boards
 | <img src="Chips/img/cc1130t_chip.jpg" alt="" height="48"> | [Chips/CC1130T.md](Chips/CC1130T.md) | unidentified SOP-14 IC `CC1130T` – MK4.0, MK6.0, MKH4.0 |
 | <img src="Chips/img/24c64_chip.jpg" alt="" height="48"> | [Chips/24C64.md](Chips/24C64.md) | `24C64` I²C EEPROM – XPBlock XC5 |
 
+### Connectors
+
+Plugs and sockets of the motor ports; overview in [Connectors/README.md](Connectors/README.md).
+
+| Image | Document | Connector |
+|---|---|---|
+| <img src="Connectors/img/pf_plug_top.jpg" alt="" height="48"> | [Connectors/PF.md](Connectors/PF.md) | LEGO Power Functions plug (4 contacts `0V` / `C1` / `C2` / `9V`) – MK4.0 and other PF-compatible modules |
+| <img src="Connectors/img/h_plug_bottom.jpg" alt="" height="48"> | [Connectors/MouldKing-H.md](Connectors/MouldKing-H.md) | Mould King H port (6 contacts, pin assignment not confirmed yet) – MKH4.0, MKH6.0, H motors |
+
 ### Tools
 
 | Folder | Tool |
@@ -147,6 +156,10 @@ Radio chips the protocols build on, and the other ICs found on the device boards
 │   └── models/          # own 3D models (glTF binary) for the 3D viewer
 ├── Chips/
 │   └── XN297L.md
+├── Connectors/
+│   ├── PF.md            # LEGO Power Functions plug
+│   ├── MouldKing-H.md   # Mould King H port (MKH4.0 / MKH6.0)
+│   └── img/
 ├── JieStar/
 │   ├── SCM4.md
 │   ├── SCM8.md
@@ -214,7 +227,7 @@ The set images in `MouldKing/img/mkh4_set_*.png` are product photos from the Mou
 
 The image `MouldKing/img/mk4_remote_front.png` is cut out of a product photo on the [amazon.de product page](https://www.amazon.de/Mould-King-wiederaufladbarer-Fernbedienung-programmierbar/dp/B09KY8LL3Y) (MK4.0 handset with receiver), © Mould King / seller, background removed and scaled down.
 
-The board photos `MouldKing/img/mk4_board_*.jpg` and `MouldKing/img/mk4_chip_*.jpg`, the housing photos `MouldKing/img/mk4_housing_*`, the MK6.0 housing photos `MouldKing/img/mk6_housing_*`, the MK6.0 board photos `MouldKing/img/mk6_board_*.png` and `MouldKing/img/mk6_chip_*.jpg`, the Mould King DIY module photos `MouldKing/img/mkdiy_*`, the MKH4.0 housing, board and battery photos `MouldKing/img/mkh4_{housing,board,chip}_*` and `MouldKing/img/mkh4_battery.png`, the MKH6.0 housing, board and battery photos `MouldKing/img/mkh6_{housing,board,chip}_*` and `MouldKing/img/mkh6_battery.jpg` (plain cropped JPEGs), the CaDA CJV1010 / CJV8011 photos `CaDA/img/cjv1010_{housing,board,chip}_*`, `CaDA/img/cjv1010_battery.png` and `CaDA/img/cjv8011_{housing,board,chip}_*`, the CaDA RaceCar chassis photos `CaDA/img/racecar_chassis_*`, the PowerBox M Battery housing photos `PowerBox/img/powerboxmbattery_housing_*`, the LEGO WeDo 2.0 housing photos `LEGO/img/wedo2_housing_*`, the LEGO Technic Hub housing and battery photos `LEGO/img/technichub_{housing,base,battery}_*`, and the JIESTAR SCM8 photos `JieStar/img/scm8_{receiver,remote,housing,board,chip,battery}_*`, the XPBlock XC5 photos `XPBlock/img/xc5_{housing,board,chip}_*`, the Mecanum chassis and remote control photos `Huajiang/img/mecanum_{housing,remote}_*`, `Huajiang/img/mecanum_{board,chip}_*`, `Huajiang/img/mecanum_battery.jpg` are own photos of the repository author (cropped, scaled down, metadata removed; free-standing objects with the background removed; the Mecanum housing, board and remote control photos are PNGs with transparent background, only the close-ups `mecanum_chip_*`, `mecanum_remote_chip` and `mecanum_battery` are plain cropped JPEGs).
+The board photos `MouldKing/img/mk4_board_*.jpg` and `MouldKing/img/mk4_chip_*.jpg`, the housing photos `MouldKing/img/mk4_housing_*`, the MK6.0 housing photos `MouldKing/img/mk6_housing_*`, the MK6.0 board photos `MouldKing/img/mk6_board_*.png` and `MouldKing/img/mk6_chip_*.jpg`, the Mould King DIY module photos `MouldKing/img/mkdiy_*`, the MKH4.0 housing, board and battery photos `MouldKing/img/mkh4_{housing,board,chip}_*` and `MouldKing/img/mkh4_battery.png`, the MKH6.0 housing, board and battery photos `MouldKing/img/mkh6_{housing,board,chip}_*` and `MouldKing/img/mkh6_battery.jpg` (plain cropped JPEGs), the CaDA CJV1010 / CJV8011 photos `CaDA/img/cjv1010_{housing,board,chip}_*`, `CaDA/img/cjv1010_battery.png` and `CaDA/img/cjv8011_{housing,board,chip}_*`, the CaDA RaceCar chassis photos `CaDA/img/racecar_chassis_*`, the PowerBox M Battery housing photos `PowerBox/img/powerboxmbattery_housing_*`, the LEGO WeDo 2.0 housing photos `LEGO/img/wedo2_housing_*`, the LEGO Technic Hub housing and battery photos `LEGO/img/technichub_{housing,base,battery}_*`, and the JIESTAR SCM8 photos `JieStar/img/scm8_{receiver,remote,housing,board,chip,battery}_*`, the XPBlock XC5 photos `XPBlock/img/xc5_{housing,board,chip}_*`, the plug photos `Connectors/img/{pf,h}_plug_*.jpg` and the socket photo `Connectors/img/h_socket_mkh6.jpg`, the Mecanum chassis and remote control photos `Huajiang/img/mecanum_{housing,remote}_*`, `Huajiang/img/mecanum_{board,chip}_*`, `Huajiang/img/mecanum_battery.jpg` are own photos of the repository author (cropped, scaled down, metadata removed; free-standing objects with the background removed; the Mecanum housing, board and remote control photos are PNGs with transparent background, only the close-ups `mecanum_chip_*`, `mecanum_remote_chip` and `mecanum_battery` are plain cropped JPEGs).
 
 The product photos `CaDA/img/cjv1010_receiver_*.png` and `CaDA/img/cjv8011_remote_*.png` are taken from the klemmshop.de product pages ([CJV1010](https://www.klemmshop.de/CaDA-CJV1010-Klemmbaustein-4-Kanal-Empfaenger-/-Akkubox-24-GHz), [CJV8011](https://www.klemmshop.de/CaDA-CJV8011-Klemmbaustein-4-Kanal-Fernsteuerung-24-GHz_2?lang=eng)), © CaDA / klemmshop.de, scaled down to 400 × 400 px (background removed and cropped).
 

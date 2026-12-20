@@ -450,6 +450,8 @@ The BC2 image shows the board in a transparent housing with six output connector
 
 The lid carries round openings (brick-stud style) above the board and the end walls have round openings, so the module can be mounted on bricks. Interpretation, not confirmed: the six sockets are the six motor/light outputs A-F.
 
+Connectors: the 3 + 3 sockets have the same style as the Mould King H port ([Connectors/MouldKing-H.md](../Connectors/MouldKing-H.md)); the PF plug and its signals: [Connectors/PF.md](../Connectors/PF.md).
+
 ### 8.2 Board (lid removed)
 
 <table>

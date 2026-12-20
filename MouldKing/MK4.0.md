@@ -515,6 +515,8 @@ The BC2 image at the top shows the port labels **B** (top left), **C** (top righ
 
 Observation from the photos (not verified): every port socket has 4 pins (2 + 2). This would explain the 8 × 2-pin headers on the board (two headers per port). The pin assignment is unknown.
 
+The 2 + 2 sockets match the LEGO Power Functions plug; plug, pin assignment and signals: [Connectors/PF.md](../Connectors/PF.md).
+
 Part identifications from SMD markings (read from own photos of the receiver board) are best guesses unless stated otherwise.
 
 ### 8.1 Board

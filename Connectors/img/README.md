@@ -1,0 +1,28 @@
+# Connectors – Images
+
+Images used by the documents in [../](../README.md). Credits: see "Image credits" in the
+[main README](../../README.md#image-credits).
+
+## Photos
+
+Own photos of the repository author (cropped, scaled down, metadata removed; plain JPEGs).
+
+| File | Content | Used in |
+|---|---|---|
+| `pf_plug_perspective.jpg` | PF plug at an angle, top face with U-frame and contacts | [PF.md](../PF.md) |
+| `pf_plug_top.jpg` | PF plug top face, cable up | [PF.md](../PF.md), [README.md](../README.md) |
+| `pf_plug_bottom.jpg` | PF plug underside (contact pad), cable up | [PF.md](../PF.md) |
+| `h_plug_perspective.jpg` | H plug at an angle, top face | [MouldKing-H.md](../MouldKing-H.md) |
+| `h_plug_side.jpg` | H plug from the side | [MouldKing-H.md](../MouldKing-H.md) |
+| `h_plug_top.jpg` | H plug top face (no contacts), cable up | [MouldKing-H.md](../MouldKing-H.md) |
+| `h_plug_bottom.jpg` | H plug underside, 6 contacts, cable up | [MouldKing-H.md](../MouldKing-H.md), [README.md](../README.md) |
+| `h_socket_mkh6.jpg` | MKH6.0 port A socket, enlarged and labelled H1 – H6 (cut out of the own MKH6.0 housing photo) | [MouldKing-H.md](../MouldKing-H.md) |
+
+## Drawings (SVG)
+
+Own schematic drawings (not to scale), light and dark mode.
+
+| File | Content | Used in |
+|---|---|---|
+| `pf_pinout.svg` | PF plug contact layout: top face from above, underside from below, pins 1 – 4 | [PF.md](../PF.md) |
+| `h_pinout.svg` | H port contact numbering H1 – H6: hub socket from above, plug from below, PF positions | [MouldKing-H.md](../MouldKing-H.md) |
