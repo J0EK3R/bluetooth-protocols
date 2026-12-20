@@ -292,11 +292,11 @@ Six motor ports (A–F). Section 9.1 shows the closed housing, sections 9.2–9.
 
 <table>
 <tr><td align="center" valign="top"><img src="img/mkh6_housing_perspective.jpg" alt="Angled view of the MKH6.0 hub with the button, the Micro-USB socket and the ports A, C and E" width="330"></td><td align="center" valign="top"><img src="img/mkh6_housing_perspective_2.jpg" alt="Angled view of the MKH6.0 hub from the other side with the Mould King logo and the ports B, D and F" width="330"></td></tr>
-<tr><td align="center" valign="top"><img src="img/mkh6_housing_top.jpg" alt="Top view of the MKH6.0 hub: six 6-pin ports, 2 x 6 round studs, button and Micro-USB socket" width="380"></td><td align="center" valign="top"><img src="img/mkh6_housing_end.jpg" alt="End face of the MKH6.0 hub: three Technic holes in the white lid and three in the grey lower shell" width="250"></td></tr>
-<tr><td align="center" valign="top"><img src="img/mkh6_housing_side.jpg" alt="Long side of the MKH6.0 hub with a cross axle hole in each corner" width="380"></td><td align="center" valign="top"><img src="img/mkh6_housing_bottom.jpg" alt="Bottom of the MKH6.0 hub with 4 x 6 anti-stud tubes" width="380"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mkh6_housing_top.png" alt="Top view of the MKH6.0 hub: six 6-pin ports, 2 x 6 round studs, button and Micro-USB socket" width="380"></td><td align="center" valign="top"><img src="img/mkh6_housing_end2.png" alt="End face of the MKH6.0 hub: three Technic holes in the white lid and three in the grey lower shell" width="250"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mkh6_housing_side.png" alt="Long side of the MKH6.0 hub with a cross axle hole in each corner" width="380"></td><td align="center" valign="top"><img src="img/mkh6_housing_bottom.png" alt="Bottom of the MKH6.0 hub with 4 x 6 anti-stud tubes" width="380"></td></tr>
 </table>
 
-*Angled views of both long sides (first row), top view and end face (second row), long side and bottom (third row). Own photos, cropped, background not removed.*
+*Angled views of both long sides (first row), top view and end face (second row), long side and bottom (third row). Own photos; angled views cropped, all other views cut out (background removed).*
 
 - **Housing**: white lid on a dark-grey lower shell. Counted from the module grid (1 stud = 8 mm): about **5 x 9 studs** in plan (width = 5 hole/stud pitches on the end face, length = 9 pitches on the bottom), about **4 modules (32 mm)** high without the studs; the lid takes about the upper third of the height. Same footprint as the [MK6.0](MK6.0.md#81-housing-lid-on).
 - **Top**: 12 hollow round studs in **2 rows of 6** in the middle of the lid.

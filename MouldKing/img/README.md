@@ -57,16 +57,20 @@ Own photos of the MKH4.0 hub (closed and opened), cropped, scaled down, metadata
 
 ## Photos of the MKH6.0 (housing, board, battery)
 
-Own photos of the MKH6.0 hub (closed and opened), cropped, scaled down, metadata removed; plain JPEGs, background not removed.
+Own photos of the MKH6.0 hub (closed and opened), cropped, scaled down, metadata removed. The `mkh6_housing_*.png` files are cut-outs (background removed, transparent PNG, long side at most 1000 px); `end` and `side2` show the housing upside down. The angled-view PNGs keep a faint remainder of the background, so the documents use the JPEG crops for the angled views. All other photos are plain JPEGs, background not removed.
 
 | File | Content | Used in |
 |---|---|---|
 | `mkh6_housing_perspective.jpg` | MKH6.0 hub, angled view: button, Micro-USB, ports A / C / E | [MKH6.0.md](../MKH6.0.md), [main README](../../README.md) |
 | `mkh6_housing_perspective_2.jpg` | MKH6.0 hub, angled view of the other side: logo, ports B / D / F | [MKH6.0.md](../MKH6.0.md) |
-| `mkh6_housing_top.jpg` | top view: ports A to F, 2 x 6 studs, button, Micro-USB `DC5V` | [MKH6.0.md](../MKH6.0.md) |
-| `mkh6_housing_side.jpg` | long side with 4 cross axle holes | [MKH6.0.md](../MKH6.0.md) |
-| `mkh6_housing_end.jpg` | end face with 3 + 3 Technic holes | [MKH6.0.md](../MKH6.0.md) |
-| `mkh6_housing_bottom.jpg` | bottom with 4 x 6 anti-stud tubes | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_housing_top.png` | cut-out, top view: ports A to F, 2 x 6 studs, button, Micro-USB `DC5V` | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_housing_side.png` | cut-out, long side with 4 cross axle holes (white lid on top) | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_housing_side2.png` | cut-out, other long side (upside down) | – |
+| `mkh6_housing_end2.png` | cut-out, end face with 3 + 3 Technic holes (white lid on top) | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_housing_end.png` | cut-out, other end face (upside down) | – |
+| `mkh6_housing_bottom.png` | cut-out, bottom with 4 x 6 anti-stud tubes | [MKH6.0.md](../MKH6.0.md) |
+| `mkh6_housing_perspective.png` | cut-out, angled view: logo, ports B / D / F (faint background remainder) | – |
+| `mkh6_housing_perspective2.png` | cut-out, angled view: button, Micro-USB, ports A / C / E (faint background remainder) | – |
 | `mkh6_board_front_left.jpg` | board `HF-JMH6.0RX`, front, LED end: RGB LED, `ANT` / `NC` pads, wire antenna, `SA8321` | [MKH6.0.md](../MKH6.0.md) |
 | `mkh6_board_front_right.jpg` | board `HF-JMH6.0RX`, front, USB end: `SA8321`, `R750`, Micro-USB, button | [MKH6.0.md](../MKH6.0.md) |
 | `mkh6_board_back.jpg` | board `HF-JMH6.0RX`, back: `MM32SPIN05PF`, JieLi SOP-8, 24.000 MHz crystal, battery wires | [MKH6.0.md](../MKH6.0.md) |
