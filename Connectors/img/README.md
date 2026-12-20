@@ -5,17 +5,17 @@ Images used by the documents in [../](../README.md). Credits: see "Image credits
 
 ## Photos
 
-Own photos of the repository author (cropped, scaled down, metadata removed; plain JPEGs).
+Own photos of the repository author (cropped, scaled down, metadata removed). The plug photos are cut-outs (background removed, transparent PNG with 256-colour palette, long side at most 1100 px; the cable ends at the photo edge). The labelled socket close-up `h_socket_mkh6.jpg` shows only the hub housing around the socket and stays a plain JPEG.
 
 | File | Content | Used in |
 |---|---|---|
-| `pf_plug_perspective.jpg` | PF plug at an angle, top face with U-frame and contacts | [PF.md](../PF.md) |
-| `pf_plug_top.jpg` | PF plug top face, cable up | [PF.md](../PF.md), [README.md](../README.md) |
-| `pf_plug_bottom.jpg` | PF plug underside (contact pad), cable up | [PF.md](../PF.md) |
-| `h_plug_perspective.jpg` | H plug at an angle, top face | [MouldKing-H.md](../MouldKing-H.md) |
-| `h_plug_side.jpg` | H plug from the side | [MouldKing-H.md](../MouldKing-H.md) |
-| `h_plug_top.jpg` | H plug top face (no contacts), cable up | [MouldKing-H.md](../MouldKing-H.md) |
-| `h_plug_bottom.jpg` | H plug underside, 6 contacts, cable up | [MouldKing-H.md](../MouldKing-H.md), [README.md](../README.md) |
+| `pf_plug_perspective.png` | PF plug at an angle, top face with U-frame and contacts | [PF.md](../PF.md) |
+| `pf_plug_top.png` | PF plug top face, cable up | [PF.md](../PF.md), [README.md](../README.md) |
+| `pf_plug_bottom.png` | PF plug underside (contact pad), cable up | [PF.md](../PF.md) |
+| `h_plug_perspective.png` | H plug at an angle, top face | [MouldKing-H.md](../MouldKing-H.md) |
+| `h_plug_side.png` | H plug from the side | [MouldKing-H.md](../MouldKing-H.md) |
+| `h_plug_top.png` | H plug top face (no contacts), cable up | [MouldKing-H.md](../MouldKing-H.md) |
+| `h_plug_bottom.png` | H plug underside, 6 contacts, cable up | [MouldKing-H.md](../MouldKing-H.md), [README.md](../README.md) |
 | `h_socket_mkh6.jpg` | MKH6.0 port A socket, enlarged and labelled H1 – H6 (cut out of the own MKH6.0 housing photo) | [MouldKing-H.md](../MouldKing-H.md) |
 
 ## Renders (PNG)

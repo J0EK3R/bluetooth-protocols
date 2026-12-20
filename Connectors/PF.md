@@ -20,7 +20,7 @@ The 4-wire plug of the LEGO Power Functions system. Mould King (e.g. the [MK4.0]
 ## 2. Photos
 
 <table>
-<tr><td align="center" valign="top"><img src="img/pf_plug_perspective.jpg" alt="PF plug at an angle: top face with the U-frame and the four contacts, two studs" width="300"></td><td align="center" valign="top"><img src="img/pf_plug_top.jpg" alt="PF plug top face: two studs, U-frame with 2 + 2 contacts next to the cable boss" width="265"></td><td align="center" valign="top"><img src="img/pf_plug_bottom.jpg" alt="PF plug underside: contact pad with 2 + 2 contacts, cross bar and round recess" width="280"></td></tr>
+<tr><td align="center" valign="top"><img src="img/pf_plug_perspective.png" alt="PF plug at an angle: top face with the U-frame and the four contacts, two studs" width="300"></td><td align="center" valign="top"><img src="img/pf_plug_top.png" alt="PF plug top face: two studs, U-frame with 2 + 2 contacts next to the cable boss" width="265"></td><td align="center" valign="top"><img src="img/pf_plug_bottom.png" alt="PF plug underside: contact pad with 2 + 2 contacts, cross bar and round recess" width="280"></td></tr>
 </table>
 
 *Angled view, top face and underside (contact face) of a PF plug; in the top and underside photos the cable points up. Top face: two studs (one hollow) on the half away from the cable, the U-frame slot with 2 + 2 contacts on the cable half; the contacts sit on the two long walls of the slot. Underside: a raised contact pad with 2 + 2 contacts on its two long edges next to the cable boss, a cross bar and a round recess on the other half. Own photos, cropped.*

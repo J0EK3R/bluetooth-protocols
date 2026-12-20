@@ -21,8 +21,8 @@ The 6-contact port of the Mould King **MKH4.0** and **MKH6.0** hubs and of the M
 ## 2. Photos
 
 <table>
-<tr><td align="center" valign="top"><img src="img/h_plug_perspective.jpg" alt="H plug at an angle: top face with two studs and the raised panel over the cable boss" width="270"></td><td align="center" valign="top"><img src="img/h_plug_side.jpg" alt="H plug from the side: two side windows, studs and cable" width="245"></td></tr>
-<tr><td align="center" valign="top"><img src="img/h_plug_top.jpg" alt="H plug top face: two studs (one hollow), raised panel with a slot, no contacts" width="255"></td><td align="center" valign="top"><img src="img/h_plug_bottom.jpg" alt="H plug underside: six gold contacts in two staggered rows of three, cross bar and round recess" width="255"></td></tr>
+<tr><td align="center" valign="top"><img src="img/h_plug_perspective.png" alt="H plug at an angle: top face with two studs and the raised panel over the cable boss" width="270"></td><td align="center" valign="top"><img src="img/h_plug_side.png" alt="H plug from the side: two side windows, studs and cable" width="245"></td></tr>
+<tr><td align="center" valign="top"><img src="img/h_plug_top.png" alt="H plug top face: two studs (one hollow), raised panel with a slot, no contacts" width="255"></td><td align="center" valign="top"><img src="img/h_plug_bottom.png" alt="H plug underside: six gold contacts in two staggered rows of three, cross bar and round recess" width="255"></td></tr>
 </table>
 
 *Angled view and side view (first row), top face and underside (contact face, second row); in the top and underside photos the cable points up. The underside has the same layout as the PF plug (contact pad next to the cable boss, cross bar, round recess on the stud half), but 3 + 3 contacts instead of 2 + 2. The narrow sides carry two rectangular windows each. Own photos, cropped.*
