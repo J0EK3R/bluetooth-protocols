@@ -301,9 +301,9 @@ Payload: 4 × 12 characters = 48 (`0x30`), always all four ports. Total message 
 
 Note that the direction bit has the opposite sense to command `4` (here: set = positive).
 
-When the target is reached, the hub sends **`T027300W`**. The payload has 1–2 digits and is not known to encode the port. On the MKH6.0 the same answer follows **every** `3` message within 50–460 ms, also when the target is dropped, so it means "processed" rather than "reached" there ([MKH6.0 section 3.2](MKH6.0.md#32-3--move-to-position)); not checked on the MKH4.0.
+When the target is reached, the hub sends **`T027300W`**. The payload has 1–2 digits and is not known to encode the port. On the MKH6.0 the same answer follows the `3` messages (50 ms to about 1.3 s), also when the target is dropped, so it means "processed" rather than "reached" there; with several ports in one message it does not show which port is done ([MKH6.0 section 3.2](MKH6.0.md#32-3--move-to-position)); not checked on the MKH4.0.
 
-> **MKH6.0 position rules (untested on the MKH4.0):** on the MKH6.0 (firmware V1.1.1) port F executes a `3` target only if it is higher than the last port-F target; lower or equal targets are dropped but become the new reference, an idle field does not change the reference, a `4` message resets it, and two `3` messages within about 120 ms disturb it. A pre-message with a lower target works around it. Details and the workaround: [MKH6.0 sections 3.2.1 and 3.2.2](MKH6.0.md#321-position-rules-of-port-f). These rules were observed on port F of the MKH6.0 only; whether the MKH4.0 (e.g. its last port D) behaves the same is untested.
+> **MKH6.0 position rules (untested on the MKH4.0):** on the MKH6.0 (firmware V1.1.1) port F executes a `3` target only if it is higher than the last port-F target; lower or equal targets are dropped but become the new reference, an idle field does not change the reference, a `4` message resets it, and a dropped target only becomes the reference after a processing window that grows with the distance and with a lower speed field (a `3` message inside the window replaces it). A pre-message with a lower target and full port-F speed, followed by the real target at least 500 ms later, works around it. Details and the workaround: [MKH6.0 sections 3.2.1 and 3.2.2](MKH6.0.md#321-position-rules-of-port-f). These rules were observed on port F of the MKH6.0 only; whether the MKH4.0 (e.g. its last port D) behaves the same is untested.
 
 Examples (BC2 scale 1650 units/degree, i.e. 90° = 148500 = `0x00024414`):
 
@@ -367,7 +367,7 @@ Sets the motor strength (stall force) as a percentage, `VV` = hex2 (assumption: 
 
 | Notification | Meaning |
 |---|---|
-| `T027300W` | position move of a `3` command finished ("position reached"). Payload `00`; whether it encodes the port is unknown. On the MKH6.0 it follows every `3` message, also dropped ones ([MKH6.0 section 3.2](MKH6.0.md#32-3--move-to-position)). |
+| `T027300W` | position move of a `3` command finished ("position reached"). Payload `00`; whether it encodes the port is unknown. On the MKH6.0 it follows the `3` messages, also dropped ones ([MKH6.0 section 3.2](MKH6.0.md#32-3--move-to-position)). |
 | `T0274xxW` | a port is being driven; sent about every 90 ms while a motor runs after a `4` command. Example `T027408W`; the payload is presumably a port bitmask (unverified). |
 | `T017b1W` | answer to `b` (section 4.15). |
 

@@ -109,7 +109,7 @@ Payload: 6 × 12 characters = 72 (`0x48`). Total message length 77 characters �
 | `T4834FFF00024414800000000000800000000000800000000000800000000000800000000000W` | A → −148500 (−90°) (verified) |
 | `T483800000000000800000000000800000000000800000000000800000000000800000000000W` | all six ports idle (constructed) |
 
-The hub answers a position message with `73`. On 2026-12-19 `T027301W` (`73` + `01`) was seen after a move of port A. On 2026-12-20 (motors on E and F) the answer was `T027300W` (`73` + `00`) 50–460 ms after **every** `3` message (99 answers in the test), for port E and port F, and for executed as well as dropped targets (section 3.2.1); `T027310W` (`73` + `10`) was seen once and could not be reproduced. The answer therefore means "message processed", not "target reached", and its payload is not a reliable port mask.
+The hub answers a position message with `73`. On 2026-12-19 `T027301W` (`73` + `01`) was seen after a move of port A. On 2026-12-20 (motors on E and F) the answer was `T027300W` (`73` + `00`) after the `3` messages (50–460 ms in the first test, up to about 1.3 s for a dropped port-F target with a slow speed field), for port E and port F, and for executed as well as dropped targets (section 3.2.1); `T027310W` (`73` + `10`) was seen once and could not be reproduced. A dropped port-F target that is replaced by the next `3` message inside its processing window gets no `73` of its own (rule 4). The answer therefore means "message processed", not "target reached", its payload is not a reliable port mask, and when several ports have a target it does not show which port is done.
 
 Reading the position afterwards gave +147531 (≈ +89.4°) after +90°, −147802 (≈ −89.6°) after −90° and −759 (≈ −0.5°) after the return to the centre. For port E (2026-12-20) it gave +147396 (≈ +89.3°), −147843 (≈ −89.6°) and −817 (≈ −0.5°). Port F was read back with `T02A30W` / `T02A20W` (motor digit `6`, verified 2026-12-20).
 
@@ -122,25 +122,68 @@ Observed on 2026-12-20 (firmware V1.1.1, servo motors on E and F, speed `0x4FFF`
 | 1 | A target is executed only if it is **higher than the last port-F target** by more than about 1.35° (2145 units = 1.3° ignored, 2310 units = 1.4° executed), or if it is above the current port-F position. A lower or equal target is dropped silently: the hub still answers `T027300W`, and the dropped value still becomes the new reference. | −45 dropped, −30 executed (moves 0 → −30), −20 executed, −20 nothing, +20 executed, +10 dropped, +15 executed (moves +20 → +15), 0 dropped, −5 dropped, 0 executed |
 | 2 | An idle port-F field (`8000` + `00000000`) is compared as +0 but does **not** change the stored reference. | F at 0° (last target 0): F → −20 dropped; the next message has only an E target (+10) and F idle: F moves to −20 together with E; then F → −10 is executed |
 | 3 | Any `4` message cancels a running move (section 3.1) and makes the **current port-F position** the new reference. | after a `4` message at +39.6°, F → +30 was dropped; after a `4` message at +14.9°, F → +25 was executed |
-| 4 | If a second `3` message arrives within about 120 ms of the first, the first one does not become the reference. | 7 of 9 pairs failed with gaps of up to 120 ms, 8 of 8 worked with gaps of 200 ms or more |
+| 4 | A dropped port-F target needs a **processing window** before it becomes the reference. The window grows with the distance between port F and the dropped target and with a lower speed field of that target. If the next `3` message arrives inside the window, it replaces the dropped target: the dropped target never becomes the reference, gets no own `73` answer, and a lower real target in the second message is then dropped by rule 1. | F at +30°, dropped target −50° (80°), next message 270 ms later: 2 of 2 correct with speed `0x4FFF`, 0 of 2 with `0x0999`; with `0x0999` the next message needed about 1 s (gaps 0.5 / 0.8 / 1.0 / 1.3 / 1.6 s: 0/2, 1/2, 2/2, 2/2, 2/2) |
 
 Consequence: a single message cannot move port F back to a target that is equal to or lower than the previous port-F target (unless that target lies above the current position); [section 3.2.2](#322-moving-port-f-to-a-lower-target) shows how to do it. Port E (and port A, tested with +90° → −90° → 0°) does not show this behaviour.
 
-The exact threshold of rule 1 (between 2145 and 2310 units) and the role of the current position need more measurements. Whether the rule belongs to port F only or to the "last port" (port D on the [MKH4.0](MKH4.0.md#49-3--move-to-position-servo)) is unknown.
+Rule 4 in detail (2026-12-20, 86 pairs "dropped target, then the real target 5° higher", port F started from rest, no `4` message before unless noted). The window is visible when only port F is set (all other ports idle): the hub sends the `73` answer of the dropped target roughly at the end of the window, and a replaced target gets no `73` at all. In every such pair, one `73` for the two messages meant "real target dropped" and two `73` answers meant "real target executed". Speed fields (magnitude / `0x7FFF`): `0x4FFF` = 62.5 %, `0x1999` = 20 %, `0x0999` = 7.5 %, `0x7FFF` = 100 %.
+
+| Distance F → dropped target | Speed field of the dropped target | `73` of the dropped target after (= window) |
+|---|---|---|
+| 80° | `0x4FFF` | 0.20–0.41 s |
+| 80° | `0x1999` | 0.37–0.51 s |
+| 80° | `0x0999` | 0.87–1.18 s |
+| 15° / 25° / 35° / 45° / 55° / 65° / 95° | `0x0999` | 0.37 / 0.44 / 0.50 / 0.49 / 0.83 / 0.72 / 1.27 s (one test each) |
+| 80° | `0x7FFF` | 0.22 s |
+| 175° | `0x7FFF` | 0.33–0.44 s |
+
+- The window depends on the speed field of the **dropped** message only, not on the speed of the following real target, and not on the state before: the same results were seen with and without a `4` message 1 s before, and after 25 s without any message. The "about 120 ms" of the first test (speed `0x4FFF`, distances of 5–40°) is a short case of this window.
+- **The `73` answer is no reliable "processed" signal when the message also gives another port a target** (e.g. port E → 0°). The hub then answers 64–320 ms after the message, apparently when the other port is done, independent of the port-F window. Example: F at +30°, dropped target −50° with speed `0x0999`, E → 0° in both messages, next message 270 ms later: two `73` answers, real target still dropped (0 of 2).
+- The boundary is not sharp: in the distance sweep (speed `0x0999`, gap 270 ms) the real target was reached at 25° and 35° although the `73` of the dropped target came 170–210 ms after the real message, and missed at 15°, 45° and more. With a gap of 0.8 s at 80° (window 0.87–0.94 s) one of two pairs worked.
+
+The exact threshold of rule 1 (between 2145 and 2310 units) and the role of the current position need more measurements. The exact formula of the rule-4 window (it looks like distance × 1/speed plus a base of about 0.2 s, with jitter) was not fitted, and whether its distance is measured from the current port-F position or from the stored reference is untested (both were the same in all tests, port F at rest). Whether the rule belongs to port F only or to the "last port" (port D on the [MKH4.0](MKH4.0.md#49-3--move-to-position-servo)) is unknown.
 
 #### 3.2.2 Moving port F to a lower target
 
-Verified workaround: send the same position message first with the port-F target lowered by 5° (8250 units = `0x0000203A`), wait for its `T027300W` answer or at least 200 ms, then send the real target. The first message is dropped by rule 1 but lowers the reference, so the second one is executed. Keep all other ports unchanged in both messages.
+Verified workaround (2026-12-20):
 
-Example: port F was last sent to +20°, the new target is 0°:
+1. Send the same position message first with the port-F target lowered by 5° (8250 units = `0x0000203A`) and the **port-F speed magnitude set to `0x7FFF`** (bit 15 as usual: `0x7FFF` for a negative pre-target, `0xFFFF` for a target ≥ 0). Keep all other ports unchanged, including their speed fields. This pre-message is dropped by rule 1 but becomes the new reference; the full speed field keeps its rule-4 window at or below about 0.45 s over the whole ±90° range.
+2. Send the real target with the wanted speed **at least 500 ms after the pre-message**. Do not wait for the `73` answer instead: it may belong to another port (section 3.2.1) and come too early.
+
+No special handling is needed after a `4` message or a long idle time; the window depends only on the distance and the speed field of the pre-message.
+
+Example 1: port F was last sent to +20°, the new target is 0° (speed `0x4FFF`), all other ports idle (constructed):
 
 | Step | Message | Effect |
 |---|---|---|
-| 1 | `T4838000000000008000000000008000000000008000000000008000000000004FFF0000203AW` | F → −5° (−8250): dropped, reference = −5° |
-| – | wait for `T027300W`, at least 200 ms | |
-| 2 | `T483800000000000800000000000800000000000800000000000800000000000CFFF00000000W` | F → 0°: higher than −5°, executed |
+| 1 | `T4838000000000008000000000008000000000008000000000008000000000007FFF0000203AW` | F → −5° (−8250) with speed `0x7FFF`: dropped, reference = −5° |
+| – | wait at least 500 ms | |
+| 2 | `T483800000000000800000000000800000000000800000000000800000000000CFFF00000000W` | F → 0° with speed `0x4FFF`: higher than −5°, executed |
 
-Results: 5 of 5 correct with a 200 ms gap, 3 of 3 with a 500 ms gap, but 7 of 9 failed with gaps of about 20–120 ms (rule 4). A target that is higher than the previous one needs no pre-message (a margin of 1.4° is enough). In addition, no `4` message may be sent while a move is running (rule 3).
+Example 2 (verified, 2026-12-20): port F at +85°, new target −85° with speed `0x1999` (20 %), port E → 0° in both messages:
+
+| Step | Message | Effect |
+|---|---|---|
+| 1 | `T4838000000000008000000000008000000000008000000000009999000000007FFF00024414W` | E → 0°, F → −90° (−148500) with speed `0x7FFF`: dropped, reference = −90° |
+| – | wait at least 500 ms (515 ms in the test) | |
+| 2 | `T4838000000000008000000000008000000000008000000000009999000000001999000223DAW` | E → 0°, F → −85° (−140250) with speed `0x1999`: executed |
+
+Results (F started at +30° with a −50° pre-target, or at +85° with a −90° pre-target; real target 5° above the pre-target):
+
+| Pre-message F speed | Gap pre → real | Distance | Real target reached |
+|---|---|---|---|
+| `0x7FFF` | 300 ms | 80° | 16 of 16 (real speed `0x0999`, `0x1999` and `0x4FFF`; also after a `4` message and after 25 s idle) |
+| `0x7FFF` | 500 ms | 175° | **8 of 8** (real speed `0x4FFF` 5/5, `0x1999` 3/3) |
+| `0x7FFF` | 300 ms | 175° | 6 of 8 |
+| `0x7FFF` | 100 ms | 80° | 1 of 3 |
+| same as the real target, `0x4FFF` | 300 ms | 175° | 1 of 2 |
+| same as the real target, `0x1999` | 500 ms | 175° | 0 of 3 |
+| same as the real target, `0x1999` | 265–280 ms | 80° | 5 of 8 |
+| same as the real target, `0x0999` | 270 ms / 1.0 s | 80° | 0 of 6 / 2 of 2 |
+
+Keeping the speed of the real target in the pre-message also works, but then the gap has to grow with the distance and with a lower speed (more than 1 s at 7.5 % for 80°, more than 500 ms at 20 % for 175°), which slows down every downward port-F move. A target that is higher than the previous one needs no pre-message (a margin of 1.4° is enough). In addition, no `4` message may be sent while a move is running (rule 3).
+
+If the pre-target happens to lie above the current port-F position (port F still moving up towards an older, higher target), rule 1 lets the pre-message be executed, so port F is expected to move towards the pre-target at full speed until the real target (5° higher) replaces it, without passing the pre-target. This case was not tested (all tests started from rest).
 
 ### 3.3 `9` – set limits
 
@@ -421,14 +464,15 @@ The hub is available from Storfinger Modellspielwaren, a German model-toy shop t
 
 A controller that supports both hubs has to generalise the channel count (4 or 6), the motor masks (up to `0x20`) and the channel selector (6 instead of 4 channels), and has to decide the hub type by the name prefix (section 1).
 
-Settled by the hardware test of 2026-12-19: name prefix `YX-02`, `C` mask polarity, 20-byte chunking of `4`, motor digits `1`–`6` of the `A` answer, multi-bit `A` masks, length of the `B` answer. Settled by the retest of 2026-12-20: driving ports E and F with `4`, ports E and F with `3`, the `A` mask `30` (E + F), the speed answer `74`, the position rules of port F and the workaround for lower targets (sections 3.2.1 and 3.2.2), the cancelling of position moves by `4` (section 3.1), the `73` answer `00` after every position message.
+Settled by the hardware test of 2026-12-19: name prefix `YX-02`, `C` mask polarity, 20-byte chunking of `4`, motor digits `1`–`6` of the `A` answer, multi-bit `A` masks, length of the `B` answer. Settled by the retest of 2026-12-20: driving ports E and F with `4`, ports E and F with `3`, the `A` mask `30` (E + F), the speed answer `74`, the position rules of port F and the workaround for lower targets (sections 3.2.1 and 3.2.2), the cancelling of position moves by `4` (section 3.1), the `73` answer `00` after position messages (none for a replaced port-F target).
 
-A controller has to send a lowering pre-message for every port-F target that is not higher than the previous port-F target (section 3.2.2) and must not send `4` messages (periodic stop, keep-alive) while a position move is running.
+A controller has to send a lowering pre-message (port-F speed `0x7FFF`, real target at least 500 ms later, not triggered by the `73` answer) for every port-F target that is not higher than the previous port-F target (section 3.2.2) and must not send `4` messages (periodic stop, keep-alive) while a position move is running.
 
 Open questions:
 
 - Whether the port-F rule (section 3.2.1) also applies to ports B, C and D (not tested in position mode), or only to the last port (then port D of the [MKH4.0](MKH4.0.md#49-3--move-to-position-servo) would be affected).
 - The exact threshold of the rule (between 2145 and 2310 units) and the role of the current position.
+- The exact formula of the port-F processing window (rule 4: distance, speed field, base time) and whether its distance is measured from the current port-F position or from the stored reference.
 - Limits for E/F with `9` (`10` / `20`), and a proof of the `B` layout (write limits with `9`, read back with `B`).
 - Whether the `73` and `74` payloads encode anything (`73` + `01` after a port-A move and `74` + `01` after a port-A message on 2026-12-19/20; `73` + `00` after every message on E/F, `73` + `10` once; `74` never seen on E/F).
 - Whether a larger ATT MTU allows the 77-character position message in one write.
