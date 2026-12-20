@@ -1,6 +1,6 @@
 # Mould King MKH6.0 – Bluetooth Protocol
 
-> Source: own analysis; derived from the [MKH4.0](MKH4.0.md) protocol and BrickController2 behaviour, **tested on a real MKH6.0 on 2026-12-19** (firmware V1.1.1, advertised name `YX-0227X6`, motors on ports A and B, C–F empty).
+> Source: own analysis; derived from the [MKH4.0](MKH4.0.md) protocol and BrickController2 behaviour, **tested on a real MKH6.0 on 2026-12-19** (firmware V1.1.1, advertised name `YX-0227X6`, motors on ports A and B, C–F empty), **retested on 2026-12-20** (Android, same hub, motors on ports E and F, A–D empty).
 > Last updated: 2026-12-20
 
 > **Not to be confused with the [MK6.0](MK6.0.md) module.** The MKH6.0 is a hub with a **GATT connection**, an ASCII text protocol, service `0xAE3A` and the device name prefix `YX-02` / `YX-06`. The MK6.0 is controlled via **BLE advertising** (XN297L-style telegrams, 6 channels × 3 devices). The names "H6.0" and "MK6.0" refer to different products.
@@ -26,7 +26,7 @@ Own photos of the housing and the board: see [section 9](#9-hardware).
 | Message format | ASCII text `T` + length + command + payload + `W`, as on the MKH4.0 |
 | Max. write size | 20 bytes (default ATT MTU 23, 20-byte chunks verified); a larger MTU may allow one write (unverified for the H6.0) |
 
-> **Confidence:** the protocol is derived from the MKH4.0. The following was **verified on a real MKH6.0** (2026-12-19, V1.1.1): name prefix `YX-02`, connect sequence and handshake, `E` answer (hardware digit `6`), `C` 6-bit mask and its polarity, `4` speed (35 characters, ports A and B, direction bit 15), `3` position (77 characters, port A) and its answer, `A` motor digits `1`–`6` and multi-bit masks, the `B` answer (108 characters). Items marked (unverified) or (assumption) still need hardware confirmation, in particular driving ports E/F, `9` limits for E/F, a larger MTU and the `YX-06` variant. The real telegrams are listed in section 8.
+> **Confidence:** the protocol is derived from the MKH4.0. The following was **verified on a real MKH6.0** (2026-12-19, V1.1.1): name prefix `YX-02`, connect sequence and handshake, `E` answer (hardware digit `6`), `C` 6-bit mask and its polarity, `4` speed (35 characters, ports A and B, direction bit 15), `3` position (77 characters, port A) and its answer, `A` motor digits `1`–`6` and multi-bit masks, the `B` answer (108 characters). Verified on 2026-12-20: `4` speed on ports E and F, the speed answer `74`, `3` position on port E, the `A` mask `30` (E + F). Items marked (unverified) or (assumption) still need hardware confirmation, in particular `9` limits for E/F, the read-back of a port-F position, a larger MTU and the `YX-06` variant. The real telegrams are listed in section 8.
 
 ---
 
@@ -78,7 +78,7 @@ Disconnect, ACK, timing and all other commands are the same as on the MKH4.0. Wh
 T 1E 4 [F SSSS]A [F SSSS]B [F SSSS]C [F SSSS]D [F SSSS]E [F SSSS]F W
 ```
 
-Payload: 6 × 5 characters = 30 (`0x1E`), always all six ports. Flag digit and speed as in [MKH4.0 section 4.8](MKH4.0.md#48-4--set-speed-normal-motor): sign-magnitude speed, **reverse sets bit 15**, forward and zero clear it. Verified on ports A and B with flag digit `0`; the 35-character message was written as 20 + 15 bytes. Ports E and F were not driven (no motors attached, unverified).
+Payload: 6 × 5 characters = 30 (`0x1E`), always all six ports. Flag digit and speed as in [MKH4.0 section 4.8](MKH4.0.md#48-4--set-speed-normal-motor): sign-magnitude speed, **reverse sets bit 15**, forward and zero clear it. Verified on ports A, B (2026-12-19), E and F (2026-12-20) with flag digit `0`; the 35-character message was written as 20 + 15 bytes.
 
 | Message | Meaning |
 |---|---|
@@ -86,7 +86,11 @@ Payload: 6 × 5 characters = 30 (`0x1E`), always all six ports. Flag digit and s
 | `T1E404CCC0000000000000000000000000W` | A forward, `0x4CCC` = 0.6 (verified) |
 | `T1E40CCCC0000000000000000000000000W` | A reverse, `0x8000` + `0x4CCC` (verified) |
 | `T1E40000004CCC00000000000000000000W` | B forward 0.6 (verified) |
+| `T1E40000000000000000000004CCC00000W` | E forward 0.6 (verified 2026-12-20) |
+| `T1E4000000000000000000000000004CCCW` | F forward 0.6 (verified 2026-12-20) |
 | `T1E407FFF0000000000000000000000000W` | A full forward (constructed) |
+
+The hub may answer a speed message with `T027401W` (`74` + `01`). It was observed on 2026-12-20 after a speed message for port A (no motor attached); like the `73` answer it is consistent with a port mask but not proven. In the capture window of the 2026-12-19 test it was not seen.
 
 ### 3.2 `3` – move to position
 
@@ -94,7 +98,7 @@ Payload: 6 × 5 characters = 30 (`0x1E`), always all six ports. Flag digit and s
 T 48 3 [SSSS PPPPPPPP]A … [SSSS PPPPPPPP]F W
 ```
 
-Payload: 6 × 12 characters = 72 (`0x48`). Total message length 77 characters → 4 writes with the default MTU (20 + 20 + 20 + 17), or one write with a larger MTU (unverified for the H6.0). Fields as in [MKH4.0 section 4.9](MKH4.0.md#49-3--move-to-position-servo): bit 15 of `SSSS` **set** = target ≥ 0 (opposite sense to command `4`). An idle port is `8000` + `00000000`. Verified on port A (servo, ±90°, 1650 units/degree, i.e. 90° = 148500 = `0x00024414`, speed `0x4FFF`).
+Payload: 6 × 12 characters = 72 (`0x48`). Total message length 77 characters → 4 writes with the default MTU (20 + 20 + 20 + 17), or one write with a larger MTU (unverified for the H6.0). Fields as in [MKH4.0 section 4.9](MKH4.0.md#49-3--move-to-position-servo): bit 15 of `SSSS` **set** = target ≥ 0 (opposite sense to command `4`). An idle port is `8000` + `00000000`. Verified on port A (servo, ±90°, 1650 units/degree, i.e. 90° = 148500 = `0x00024414`, speed `0x4FFF`). Port E was verified on 2026-12-20 (servo, ±90°) in position messages that also gave port F a target (servo, ±45°); see the read-back values below.
 
 | Message | Meaning |
 |---|---|
@@ -103,7 +107,7 @@ Payload: 6 × 12 characters = 72 (`0x48`). Total message length 77 characters �
 | `T4834FFF00024414800000000000800000000000800000000000800000000000800000000000W` | A → −148500 (−90°) (verified) |
 | `T483800000000000800000000000800000000000800000000000800000000000800000000000W` | all six ports idle (constructed) |
 
-When the target is reached the hub answers `T027301W` (`73` + `01`). It was observed after a move of port A only, so it is consistent with a port mask but not proven. Reading the position afterwards gave +147531 (≈ +89.4°) after +90°, −147802 (≈ −89.6°) after −90° and −759 (≈ −0.5°) after the return to the centre.
+When the target is reached the hub answers `T027301W` (`73` + `01`). It was observed after a move of port A only, so it is consistent with a port mask but not proven. Reading the position afterwards gave +147531 (≈ +89.4°) after +90°, −147802 (≈ −89.6°) after −90° and −759 (≈ −0.5°) after the return to the centre. For port E (2026-12-20) it gave +147396 (≈ +89.3°), −147843 (≈ −89.6°) and −817 (≈ −0.5°). The port-F target was sent in the same messages, but its position was not read back (unverified).
 
 ### 3.3 `9` – set limits
 
@@ -136,13 +140,13 @@ All commands behave as described in [MKH4.0 section 4](MKH4.0.md#4-command-refer
 |---|---|---|
 | `1` | handshake `T041AABBW` | answer `T01712W` (MKH4.0: `T01711W`) |
 | `2` | disconnect `T002W` | none |
-| `3` | position | 6 × 12 characters (verified); answer `73` + `01` after a port-A move |
-| `4` | speed | 6 × 5 characters (verified on A, B) |
+| `3` | position | 6 × 12 characters (verified on A, E); answer `73` + `01` after a port-A move |
+| `4` | speed | 6 × 5 characters (verified on A, B, E, F); answer `74` + `01` seen after a port-A message |
 | `5` / `6` | write / read configuration blob | `6` answered `T0076W` (empty payload); `5` not tested |
 | `8` | zero the position of the ports in `XX` | 6-bit mask |
 | `9` | set limits | 6-bit mask (not tested) |
 | `a` | write a position value | 6-bit mask (unverified) |
-| `A` | read position | motor digit `1`–`6`; several mask bits → one answer per port (verified) |
+| `A` | read position | motor digit `1`–`6`; several mask bits → one answer per port (verified with `03` and `30`) |
 | `b` | motor strength | none known (unverified) |
 | `B` | read limits | 12 items (verified, section 3.4) |
 | `C` | motor connection status / heartbeat | 6-bit mask, bit set = no motor (verified) |
@@ -248,7 +252,7 @@ if __name__ == "__main__":
 
 ## 8. Test vectors
 
-Rows marked "verified" were captured on the real hub (2026-12-19, V1.1.1, motors on A and B); rows marked "constructed" were built with the reference implementation and have not been seen on a real hub. All length fields were checked with a script.
+Rows marked "verified" were captured on the real hub (2026-12-19, V1.1.1, motors on A and B; rows marked "2026-12-20": same hub, motors on E and F); rows marked "constructed" were built with the reference implementation and have not been seen on a real hub. All length fields were checked with a script.
 
 | Message | Direction | Parsed (command, payload) |
 |---|---|---|
@@ -257,10 +261,14 @@ Rows marked "verified" were captured on the real hub (2026-12-19, V1.1.1, motors
 | `T006W` / `T0076W` | request / response | `76`, empty payload (verified) |
 | `T01F1W` / `T017F1W` | request / response | `7F`, `1` → stall protection on (verified) |
 | `T00CW` / `T027C3CW` | request / response | `7C`, `3C` → no motor on C, D, E, F (verified) |
+| `T00CW` / `T027C0FW` | request / response | `7C`, `0F` → no motor on A, B, C, D (verified 2026-12-20) |
 | `T1E4000000000000000000000000000000W` | controller → hub | `4`, all six ports stop, 35 characters (verified) |
 | `T1E404CCC0000000000000000000000000W` | controller → hub | `4`, A forward 0.6 (verified) |
 | `T1E40CCCC0000000000000000000000000W` | controller → hub | `4`, A reverse 0.6 (verified) |
 | `T1E40000004CCC00000000000000000000W` | controller → hub | `4`, B forward 0.6 (verified) |
+| `T1E40000000000000000000004CCC00000W` | controller → hub | `4`, E forward 0.6 (verified 2026-12-20) |
+| `T1E4000000000000000000000000004CCCW` | controller → hub | `4`, F forward 0.6 (verified 2026-12-20) |
+| `T027401W` | hub → controller | `74`, `01` → speed answer after a port-A message (verified 2026-12-20) |
 | `T1E407FFF0000000000000000000000000W` | controller → hub | `4`, A full forward (constructed) |
 | `T483CFFF00024414800000000000800000000000800000000000800000000000800000000000W` | controller → hub | `3`, A → +148500 (+90°), 77 characters (verified) |
 | `T4834FFF00024414800000000000800000000000800000000000800000000000800000000000W` | controller → hub | `3`, A → −148500 (−90°) (verified) |
@@ -268,6 +276,7 @@ Rows marked "verified" were captured on the real hub (2026-12-19, V1.1.1, motors
 | `T483800000000000800000000000800000000000800000000000800000000000800000000000W` | controller → hub | `3`, all idle (constructed) |
 | `T02A01W` / `T0A7A1+0002404BW` | request / response | `7A`, `1+0002404B` → A at +147531 (verified) |
 | `T02A03W` / `T0A7A1-0021B79DW` + `T0A7A2-00356262W` | request / responses | `7A`, A at −2209693 and B at −3498594, one answer per port (verified) |
+| `T02A30W` / `T0A7A5-00000331W` + `T0A7A6…W` | request / responses | `7A`, E at −817 (≈ −0.5°) and an answer for F, one answer per port (verified 2026-12-20) |
 | `T02A20W` / `T0A7A6…W` | request / response | `7A`, motor digit `6` for port F (verified; empty ports report 0 or small values) |
 | `T00BW` / `T6C7B+00000000+00000000+000F4240-000F4240+000F4240-000F4240+000F4240-000F4240+000F4240-000F4240+000F4240-000F4240W` | request / response | `7B`, 12 items of sign + hex8, 108 characters (verified; layout see section 3.4) |
 | `T14910+000186A0-000186A0W` | controller → hub | `9`, limits +100000 / −100000 on port E (constructed) |
@@ -376,13 +385,13 @@ The hub is available from Storfinger Modellspielwaren, a German model-toy shop t
 
 A controller that supports both hubs has to generalise the channel count (4 or 6), the motor masks (up to `0x20`) and the channel selector (6 instead of 4 channels), and has to decide the hub type by the name prefix (section 1).
 
-Settled by the hardware test of 2026-12-19: name prefix `YX-02`, `C` mask polarity, 20-byte chunking of `4`, motor digits `1`–`6` of the `A` answer, multi-bit `A` masks, length of the `B` answer.
+Settled by the hardware test of 2026-12-19: name prefix `YX-02`, `C` mask polarity, 20-byte chunking of `4`, motor digits `1`–`6` of the `A` answer, multi-bit `A` masks, length of the `B` answer. Settled by the retest of 2026-12-20: driving ports E and F with `4`, port E with `3`, the `A` mask `30` (E + F), the speed answer `74`.
 
 Open questions:
 
-- Driving ports E and F with `4` / `3` (no motors were attached).
+- Read-back of a port-F position after `3` (F was driven as servo, but only E was read back).
 - Limits for E/F with `9` (`10` / `20`), and a proof of the `B` layout (write limits with `9`, read back with `B`).
-- Whether the `73` payload encodes the port (only `01` after a port-A move seen).
+- Whether the `73` and `74` payloads encode the port (only `01` after a port-A message seen).
 - Whether a larger ATT MTU allows the 77-character position message in one write.
 - The `YX-06` variant (name prefix and minimum edition 14).
 - The minimum edition 7 for `YX-02`.
