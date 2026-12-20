@@ -370,7 +370,7 @@ Six motor ports (A–F). Section 9.1 shows the closed housing, sections 9.2–9.
 ### 9.1 Housing
 
 <table>
-<tr><td align="center" valign="top"><img src="img/mkh6_housing_perspective.jpg" alt="Angled view of the MKH6.0 hub with the button, the Micro-USB socket and the ports A, C and E" width="330"></td><td align="center" valign="top"><img src="img/mkh6_housing_perspective_2.jpg" alt="Angled view of the MKH6.0 hub from the other side with the Mould King logo and the ports B, D and F" width="330"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mkh6_housing_perspective2.png" alt="Angled view of the MKH6.0 hub with the button, the Micro-USB socket and the ports A, C and E" width="330"></td><td align="center" valign="top"><img src="img/mkh6_housing_perspective.png" alt="Angled view of the MKH6.0 hub from the other side with the Mould King logo and the ports B, D and F" width="330"></td></tr>
 <tr><td align="center" valign="top"><img src="img/mkh6_housing_top.png" alt="Top view of the MKH6.0 hub: six 6-pin ports, 2 x 6 round studs, button and Micro-USB socket" width="380"></td><td align="center" valign="top"><img src="img/mkh6_housing_end2.png" alt="End face of the MKH6.0 hub: three Technic holes in the white lid and three in the grey lower shell" width="250"></td></tr>
 <tr><td align="center" valign="top"><img src="img/mkh6_housing_side.png" alt="Long side of the MKH6.0 hub with a cross axle hole in each corner" width="380"></td><td align="center" valign="top"><img src="img/mkh6_housing_bottom.png" alt="Bottom of the MKH6.0 hub with 4 x 6 anti-stud tubes" width="380"></td></tr>
 </table>
@@ -388,8 +388,8 @@ Six motor ports (A–F). Section 9.1 shows the closed housing, sections 9.2–9.
 ### 9.2 Board
 
 <table>
-<tr><td align="center" valign="top"><img src="img/mkh6_board_front_left.jpg" alt="Front (component side) of the MKH6.0 board HF-JMH6.0RX, LED end: RGB LED, ANT pad, wire antenna, SA8321 drivers" width="400"></td><td align="center" valign="top"><img src="img/mkh6_board_front_right.jpg" alt="Front of the MKH6.0 board HF-JMH6.0RX, USB end: SA8321 drivers, R750 shunt, Micro-USB socket, push button" width="400"></td></tr>
-<tr><td align="center" valign="top"><img src="img/mkh6_board_back.jpg" alt="Back of the MKH6.0 board HF-JMH6.0RX with the MM32SPIN05PF MCU, the JieLi SOP-8 chip, the 24.000 MHz crystal and the battery wires" width="400"></td><td align="center" valign="top"><img src="img/mkh6_board_power.jpg" alt="Back of the MKH6.0 board, USB end: SOP-8 without readable marking, SOT-23 parts, S4 diode, battery pads B-, 3.7V and B+" width="400"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mkh6_board_front_left.png" alt="Front (component side) of the MKH6.0 board HF-JMH6.0RX, LED end: RGB LED, ANT pad, wire antenna, SA8321 drivers" width="400"></td><td align="center" valign="top"><img src="img/mkh6_board_front_right.png" alt="Front of the MKH6.0 board HF-JMH6.0RX, USB end: SA8321 drivers, R750 shunt, Micro-USB socket, push button" width="400"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mkh6_board_back.png" alt="Back of the MKH6.0 board HF-JMH6.0RX with the MM32SPIN05PF MCU, the JieLi SOP-8 chip, the 24.000 MHz crystal and the battery wires" width="400"></td><td align="center" valign="top"><img src="img/mkh6_board_power.png" alt="Back of the MKH6.0 board, USB end: SOP-8 without readable marking, SOT-23 parts, S4 diode, battery pads B-, 3.7V and B+" width="400"></td></tr>
 </table>
 
 *First row: front (component side with the port headers), left half (LED end) and right half (USB end). Front: `2020/04/23` and `HF-JMH6.0RX` in the middle, six `SA8321` / `347` driver ICs, two 3-pin headers in each of the six port positions, RGB LED and the pads `ANT` and `NC` at the LED end, push button, Micro-USB socket and the `R750` shunt at the USB end, battery wires (red / white / black) at the top right. Second row: back (component side of the logic), full view and USB end. Back: `HF-JMH6.0RX`, `2020/04/22`, `H6.0R` (twice), `MM32SPIN05PF` in the middle, the JieLi SOP-8 with the 24.000 MHz crystal and an unpopulated SOP-8 footprint at the LED end, a further SOP-8, small SOT-23 parts and the `B-` / `3.7V` / `B+` pads at the USB end. Own photos.*
@@ -439,7 +439,7 @@ Observation only: compared with the MKH4.0 the MKH6.0 uses a general-purpose mot
 
 ### 9.4 Battery
 
-<img src="img/mkh6_battery.jpg" alt="MKH6.0 board (back) with the battery pack wrapped in black foam and the white plug" height="300">
+<img src="img/mkh6_battery.png" alt="MKH6.0 board (back) with the battery pack wrapped in black foam and the white plug" height="300">
 
 *Board (back) and battery pack. Own photo.*
 
