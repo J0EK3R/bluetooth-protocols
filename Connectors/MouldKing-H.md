@@ -110,7 +110,7 @@ Report per contact H1 – H6 of port A: resistance to `B-`, resistance to the re
 
 <a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#h_plug" target="_blank" rel="noopener">3D view</a>
 
-The model was built from the own photos (section 2): body 2 x 2 studs (15.8 x 15.8 mm), 2 plates (6.4 mm) high, contact pitch 3.0 mm, rows staggered by 1.5 mm.
+The model was built from the own photos (section 2): body 2 x 2 studs (15.8 x 15.8 mm), 2 plates (6.4 mm, measured) high, contact pitch 3.0 mm, rows staggered by 1.5 mm.
 
 ### 6.1 H motors
 
@@ -126,4 +126,4 @@ The model was built from the own photos (section 2): body 2 x 2 studs (15.8 x 15
 - Whether a PF plug fits the H socket and which signals it then receives (section 3.1).
 - Whether the visible socket contacts in the lid are the header pins themselves or separate spring contacts (lid not opened).
 - Encoder resolution of the H motors (edges per revolution) and its relation to the 1650 position units per degree of the hub protocol.
-- Exact plug dimensions (calliper) for the 3D model.
+- Exact plug dimensions apart from the body height (measured: 6.4 mm) for the 3D model.

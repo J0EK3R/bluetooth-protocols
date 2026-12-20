@@ -9,7 +9,7 @@ The 4-wire plug of the LEGO Power Functions system. Mould King (e.g. the [MK4.0]
 
 | Property | Value |
 |---|---|
-| Body | 2 x 2 studs (about 15.8 x 15.8 mm), about 7.5 mm high without the studs (estimated from the end-view photo, ± 0.5 mm) |
+| Body | 2 x 2 studs (about 15.8 x 15.8 mm), 6.4 mm (2 plates) high without the studs (measured) |
 | Colour | light-bluish grey (LEGO) / grey (clones); the photographed plug is grey with a dark 4-wire flat cable |
 | Contacts | 4, in two staggered rows of 2: **on top** in a U-frame slot and **underneath** on a contact pad |
 | Stackable | yes: the pad underneath fits the slot of another plug, so plugs and sockets can be chained |
@@ -79,9 +79,9 @@ The voltage on the `9V` contact of a Mould King module (battery voltage of the m
 
 <a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/#pf_plug" target="_blank" rel="noopener">3D view</a>
 
-The model was built from the own photos (section 2) on the LEGO grid: body 2 x 2 studs (15.8 x 15.8 mm) and 2 plates (6.4 mm) high, frame and studs 1.6 mm above the body, contact pitch 3.0 mm with the rows staggered by 1.5 mm. The body height of the model (6.4 mm) is lower than the estimate in section 1 (about 7.5 mm from one end-view photo; a straight side photo gives about 6.5 mm); a calliper measurement settles it (section 6).
+The model was built from the own photos (section 2) on the LEGO grid: body 2 x 2 studs (15.8 x 15.8 mm) and 2 plates (6.4 mm) high, frame and studs 1.6 mm above the body, contact pitch 3.0 mm with the rows staggered by 1.5 mm.
 
 ## 6. Open questions
 
 - Voltage on the `9V` contact and idle level of `C1` / `C2` on the Mould King modules (multimeter).
-- Exact plug dimensions (calliper) for the 3D model.
+- Exact plug dimensions apart from the body height (measured: 6.4 mm) for the 3D model.
