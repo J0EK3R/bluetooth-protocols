@@ -55,7 +55,7 @@ App starts advertising (one advertiser per device slot)
 - Afterwards the **Command telegram** of the respective device carries its eight channel values (section 3).
 - The sender has to transmit continuously; BLE advertising repeats the current data at every advertising interval.
 
-As on the [MK4.0](../MouldKing/MK4.0.md#1-sequence), the first Connect telegram after power-on is latched together with its AppId (own test, see section 4). Whether a failsafe timeout exists is **not verified** (see section 9).
+As on the [MK4.0](../MouldKing/MK4.0.md#1-sequence), the first Connect telegram after power-on is latched together with its AppId (own test, see section 4). A **failsafe timeout exists** (own test, 2026-12-20): when the sender stops advertising after a Command telegram without sending a neutral Command first, the motors keep running for about **2 s** and then stop by themselves. The 2 s include the sender's own stop latency; the exact receiver timeout was not measured.
 
 *Observation (2026-12-19, cause not verified):* while the receiver was charging over USB-C (green LED) it did not react to any telegram; after unplugging and switching it on it showed a blue LED and could be controlled.
 
@@ -76,10 +76,24 @@ As on the [MK4.0](../MouldKing/MK4.0.md#1-sequence), the first Connect telegram 
 | 0 | `0xA4` | telegram identifier (start) |
 | 1 | `AppId[0]` | app identifier byte 0 (latched, see section 4) |
 | 2 | `AppId[1]` | app identifier byte 1 (latched, see section 4) |
-| 3 … 6 | `0x00` | constant (meaning unknown) |
+| 3 … 6 | `0x00` | not evaluated by the receiver (own test, see section 2.1); send `0x00` |
 | 7 | `0x5B` | telegram identifier (end) |
 
 Same identifiers as the SCM4 Connect telegram, but with `0x00` instead of `0x80` in bytes 3 … 6. The Connect telegram is the same for all three device slots.
+
+### 2.1 Verification of bytes 3 … 6 (own test, 2026-12-20)
+
+Second SCM8 receiver in device slot 1, motors on ports B and D, an Android phone sending raw advertising data (manufacturer data `0xFFF0`), result checked by camera. Command telegram B + D = nibble `0xD` (+0.72, section 3.1), i.e. bytes 3 … 6 = `0D 0D 00 00` (e.g. `41 BB 0B 0D 0D 00 00 BF` for AppId `BB 0B`).
+
+| Step | Receiver state | Connect bytes 3 … 6 | Telegrams sent | Ports B + D |
+|---|---|---|---|---|
+| 1 | freshly powered on | `80 80 80 80` with AppId `11 01`: `A4 11 01 80 80 80 80 5B` | Connect, then Command with AppId `11 01` | AppId latched, run |
+| 2 | power cycle | `FF FF FF FF` with AppId `AA 0A`: `A4 AA 0A FF FF FF FF 5B` | Connect, then Command with AppId `AA 0A` | AppId latched, run |
+| 3 | AppId latched | `00 00 00 00`, `FF FF FF FF`, `00 00 00 01`, `01 00 00 00`, `80 80 80 80`, `55 AA 12 34` | Connect only (3 s), latched AppId | stay off |
+| 4 | AppId latched | same six variants | Connect (1.2 s), then Command (2 s), latched AppId | identical for all variants: start with the Command, stop ~2 s after the last telegram |
+| 5 | AppId latched | `00 00 00 00`, `FF FF FF FF`, `80 80 80 80`, `00 00 00 01`, `01 00 00 00` | Connect with **another** AppId `BB 0B`, then Command with `BB 0B` | ignored; the latch is not released, the latched AppId keeps working |
+
+Result: the receiver does not evaluate bytes 3 … 6 of the Connect telegram – no visible effect on AppId latching, outputs or failsafe. Not measurable with this setup: an effect on motor speed (motors too fast for the camera). The start / end identifiers `A4` / `5B` were not varied. Senders should keep sending `0x00`.
 
 ---
 
@@ -534,10 +548,10 @@ SA8321 values from the DIY page must not be assumed.
 
 ## 9. Open questions
 
-- Meaning of the constant bytes `00 00 00 00` in the Connect telegram.
+- ~~Meaning of the constant bytes `00 00 00 00` in the Connect telegram~~ – not evaluated by the receiver: all tested values are accepted for the first Connect, has no effect on outputs or failsafe and does not release the AppId latch (own test 2026-12-20, section 2.1).
 - ~~How the device slot is selected on the receiver~~ – according to the [operating instructions](SCM8-Manual.md#6-app-operation): hold the power button for 1 s to step from module 1 to 2 to 3 (indicator flashes rapidly); not verified with the app protocol.
 - ~~Whether the receiver evaluates the AppId~~ – yes, the AppId of the first Connect telegram after power-on is latched (own test 2026-12-19, section 4).
-- Whether a failsafe timeout exists as on the MK4.0.
+- ~~Whether a failsafe timeout exists as on the MK4.0~~ – yes: without telegrams the motors stop after about 2 s (own test 2026-12-20, section 1); exact value not measured.
 - Why the receiver does not react while charging over USB-C (observation in section 1).
 - Interaction with an [SCM4](SCM4.md) or [PowerBox](../PowerBox/A-Series.md) receiver in range: the Connect identifiers `A4 … 5B` are shared.
 - ~~Hardware details: radio chip and board~~ – board `HF-JX021RX` photographed (section 8); open: PAN7431 datasheet and pinout (core, flash, radio modes), SA8317E electrical data and pinout, role of the `3400` / `3401` MOSFETs, wiring of the battery balance tap.
