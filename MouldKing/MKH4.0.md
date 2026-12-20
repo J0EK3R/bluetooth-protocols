@@ -1,7 +1,7 @@
 # Mould King MKH4.0 – Bluetooth Protocol
 
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) (branch `feature/MKH4.0`) – `DeviceManagement/MouldKing/MKH4.cs`, `MouldKingDeviceManager.cs` and the commit history of `MKH4.cs` (the comments there quote BLE captures of the original Mould King app).
-> Last updated: 2026-11-27
+> Last updated: 2026-12-20
 
 <img src="img/mkh4_housing_perspective.png" alt="Mould King MKH4.0 hub" height="180">
 
@@ -283,7 +283,7 @@ Examples:
 | `T14403FFF000000BFFF00000W` | A half forward, C half reverse |
 
 - While a port is driven, the hub sends `T0274xxW` about every **90 ms** (section 4.16).
-- The hub keeps the values until the next `4` message. A `4` message may cancel a running position move (`3`).
+- The hub keeps the values until the next `4` message. A `4` message may cancel a running position move (`3`). On the MKH6.0 every `4` message (also the all-zero stop message) cancels a running position move (verified on ports E and F, see [MKH6.0 section 3.1](MKH6.0.md#31-4--set-speed)); not tested on the MKH4.0.
 
 ### 4.9 `3` – move to position (servo)
 
@@ -301,7 +301,9 @@ Payload: 4 × 12 characters = 48 (`0x30`), always all four ports. Total message 
 
 Note that the direction bit has the opposite sense to command `4` (here: set = positive).
 
-When the target is reached, the hub sends **`T027300W`**. The payload has 1–2 digits and is not known to encode the port.
+When the target is reached, the hub sends **`T027300W`**. The payload has 1–2 digits and is not known to encode the port. On the MKH6.0 the same answer follows **every** `3` message within 50–460 ms, also when the target is dropped, so it means "processed" rather than "reached" there ([MKH6.0 section 3.2](MKH6.0.md#32-3--move-to-position)); not checked on the MKH4.0.
+
+> **MKH6.0 position rules (untested on the MKH4.0):** on the MKH6.0 (firmware V1.1.1) port F executes a `3` target only if it is higher than the last port-F target; lower or equal targets are dropped but become the new reference, an idle field does not change the reference, a `4` message resets it, and two `3` messages within about 120 ms disturb it. A pre-message with a lower target works around it. Details and the workaround: [MKH6.0 sections 3.2.1 and 3.2.2](MKH6.0.md#321-position-rules-of-port-f). These rules were observed on port F of the MKH6.0 only; whether the MKH4.0 (e.g. its last port D) behaves the same is untested.
 
 Examples (BC2 scale 1650 units/degree, i.e. 90° = 148500 = `0x00024414`):
 
@@ -365,7 +367,7 @@ Sets the motor strength (stall force) as a percentage, `VV` = hex2 (assumption: 
 
 | Notification | Meaning |
 |---|---|
-| `T027300W` | position move of a `3` command finished ("position reached"). Payload `00`; whether it encodes the port is unknown. |
+| `T027300W` | position move of a `3` command finished ("position reached"). Payload `00`; whether it encodes the port is unknown. On the MKH6.0 it follows every `3` message, also dropped ones ([MKH6.0 section 3.2](MKH6.0.md#32-3--move-to-position)). |
 | `T0274xxW` | a port is being driven; sent about every 90 ms while a motor runs after a `4` command. Example `T027408W`; the payload is presumably a port bitmask (unverified). |
 | `T017b1W` | answer to `b` (section 4.15). |
 
@@ -581,6 +583,7 @@ The hub and matching motors are available from Storfinger Modellspielwaren, a Ge
 - Meaning of the configuration blob (commands `5` / `6`), of its prefix `0B0100030003`, and the answer payload of `5`.
 - Range and unit of the motor strength in command `b` (assumed percent 0–100), and semantics of command `a`.
 - Whether the payload of `T0273…W` (position reached) and `T0274…W` (port running) encodes the port.
+- Whether the MKH6.0 port-F position rules ([MKH6.0 section 3.2.1](MKH6.0.md#321-position-rules-of-port-f)) also apply to the MKH4.0 (needs a servo motor on port D, and on A–C for comparison).
 - Whether command `8` accepts a bitmask with more than one port (`A` does, verified on MKH6.0), and whether `A` does so on the MKH4.0 too.
 - Whether the hub needs the `0x01` ACK byte or the periodic `C` heartbeat, and whether it has a failsafe timeout at all.
 - Whether writes with response are accepted on `0xAE3B`.
