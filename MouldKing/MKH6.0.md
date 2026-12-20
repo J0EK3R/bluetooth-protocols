@@ -90,7 +90,7 @@ Payload: 6 × 5 characters = 30 (`0x1E`), always all six ports. Flag digit and s
 | `T1E4000000000000000000000000004CCCW` | F forward 0.6 (verified 2026-12-20) |
 | `T1E407FFF0000000000000000000000000W` | A full forward (constructed) |
 
-The hub may answer a speed message with `T027401W` (`74` + `01`). It was observed on 2026-12-20 after a speed message for port A (no motor attached); it is consistent with a port mask but not proven. In the capture window of the 2026-12-19 test it was not seen, and later on 2026-12-20 no `74` answer at all appeared for many speed messages on ports E and F (motors attached).
+A speed message gets no immediate answer. `T0274XXW` (`74` + motor bitmask `XX` of one port: `01`, `02`, `04`, `08`, `10`, `20`) reports that the hub has stopped the speed output of a port because its motor is blocked (stall protection on) or no motor is connected ([MKH4.0 section 4.16](MKH4.0.md#416-unsolicited-notifications)). This matches the observations: `T027401W` was seen on 2026-12-20 after a speed message for port A, which had no motor attached, and no `74` answer appeared for many speed messages on ports E and F with motors attached. In the capture window of the 2026-12-19 test (motors on A and B) it was not seen.
 
 **A `4` message cancels a running position move** (verified 2026-12-20 on ports E and F): a move of port E towards −60° stopped at about −47.7° when an all-zero speed message `T1E4000000000000000000000000000000W` arrived 135 ms after the `3` message. This applies to every `4` message, including the all-zero "stop" message, so a controller must not send `4` (e.g. as a periodic stop or keep-alive) while a position move is running. On port F a `4` message also resets the position reference (section 3.2.1).
 
@@ -109,13 +109,13 @@ Payload: 6 × 12 characters = 72 (`0x48`). Total message length 77 characters �
 | `T4834FFF00024414800000000000800000000000800000000000800000000000800000000000W` | A → −148500 (−90°) (verified) |
 | `T483800000000000800000000000800000000000800000000000800000000000800000000000W` | all six ports idle (constructed) |
 
-The hub answers a position message with `73`. On 2026-12-19 `T027301W` (`73` + `01`) was seen after a move of port A. On 2026-12-20 (motors on E and F) the answer was `T027300W` (`73` + `00`) after the `3` messages (50–460 ms in the first test, up to about 1.3 s for a dropped port-F target with a slow speed field), for port E and port F, and for executed as well as dropped targets (section 3.2.1); `T027310W` (`73` + `10`) was seen once and could not be reproduced. A dropped port-F target that is replaced by the next `3` message inside its processing window gets no `73` of its own (rule 4). The answer therefore means "message processed", not "target reached", its payload is not a reliable port mask, and when several ports have a target it does not show which port is done.
+A position message gets no immediate answer; the hub reports the end of the move with `73` (format as on the [MKH4.0](MKH4.0.md#416-unsolicited-notifications)): `T027300W` (`73` + `00`) = position move finished, without port information; `T0273XXW` (`73` + motor bitmask `XX` of one port, e.g. `10` = E) = the move of that port was ended by the hub (blocked motor with stall protection on, or no motor). On 2026-12-20 (motors on E and F) the answer was `T027300W` after the `3` messages (50–460 ms in the first test, up to about 1.3 s for a dropped port-F target with a slow speed field), for port E and port F, and for executed as well as dropped targets (section 3.2.1). The port-mask form was seen twice: `T027301W` (port A) on 2026-12-19 after a move of port A, and `T027310W` (port E) once on 2026-12-20; neither could be reproduced. A dropped port-F target that is replaced by the next `3` message inside its processing window gets no `73` of its own (rule 4). `T027300W` therefore means "message processed", not "target reached", and when several ports have a target it does not show which port is done.
 
 Reading the position afterwards gave +147531 (≈ +89.4°) after +90°, −147802 (≈ −89.6°) after −90° and −759 (≈ −0.5°) after the return to the centre. For port E (2026-12-20) it gave +147396 (≈ +89.3°), −147843 (≈ −89.6°) and −817 (≈ −0.5°). Port F was read back with `T02A30W` / `T02A20W` (motor digit `6`, verified 2026-12-20).
 
 #### 3.2.1 Position rules of port F
 
-Observed on 2026-12-20 (firmware V1.1.1, servo motors on E and F, speed `0x4FFF`, 1650 units/degree, position read back with `A` after every step; about 60 port-F decisions, all consistent with the rules below). Port E executes every target in both directions with the same sequences, and port F follows speed messages (`4`) in both directions, so the rules are a firmware behaviour of port F and not a wiring or motor problem. Ports B, C and D were not tested in position mode (port A executed targets in both directions on 2026-12-19).
+Observed on 2026-12-20 (firmware V1.1.1, servo motors on E and F, speed `0x4FFF`, 1650 units/degree, position read back with `A` after every step; about 60 port-F decisions, all consistent with the rules below). Port E executes every target in both directions with the same sequences, and port F follows speed messages (`4`) in both directions, so the rules are a behaviour of the hub on port F and not a wiring or motor problem. Ports B, C and D were not tested in position mode (port A executed targets in both directions on 2026-12-19).
 
 | # | Rule (port F) | Example (targets in degrees, sent one by one about 3 s apart) |
 |---|---|---|
@@ -204,7 +204,7 @@ Item order (item 1 = first after `7B`):
 | consecutive pairs (items 2*i*−1, 2*i*) | 0 / 0 | +1000000 / −1000000 | +1000000 / −1000000 | +1000000 / −1000000 | +1000000 / −1000000 | +1000000 / −1000000 |
 | interleaved (items *i*, *i* + 6), as assumed for the MKH4.0 | 0 / +1000000 | 0 / −1000000 | +1000000 / +1000000 | −1000000 / −1000000 | +1000000 / +1000000 | −1000000 / −1000000 |
 
-The consecutive-pair reading (max, min per port) gives plausible limits for every port; the interleaved reading gives ports with two equal values. The pair reading is therefore the likely layout, but it is not proven (no limits were written with `9` during the test).
+The layout is the consecutive-pair reading: per port, in port order A–F, first the maximum (upper limit), then the minimum (lower limit), as described in [MKH4.0 section 4.13](MKH4.0.md#413-position-limits-and-servo-mode). The interleaved reading gives ports with two equal values and does not apply. Writing limits with `9` and reading them back was not tested on this hub.
 
 ---
 
@@ -215,22 +215,22 @@ All commands behave as described in [MKH4.0 section 4](MKH4.0.md#4-command-refer
 | Cmd | Function | MKH6.0 difference |
 |---|---|---|
 | `1` | handshake `T041AABBW` | answer `T01712W` (MKH4.0: `T01711W`) |
-| `2` | disconnect `T002W` | none |
-| `3` | position | 6 × 12 characters (verified on A, E, F); answer `73` after every message (`00` on E/F, `01` after a port-A move); port F executes only rising targets (section 3.2.1) |
-| `4` | speed | 6 × 5 characters (verified on A, B, E, F); answer `74` + `01` seen after a port-A message, none on E/F; cancels a running position move (section 3.1) |
+| `2` | disconnect `T002W` | none (answer `T0072W`) |
+| `3` | position | 6 × 12 characters (verified on A, E, F); no immediate answer, `73` + `00` after every message on E/F, `73` + port mask when the hub stops a port (section 3.2); port F executes only rising targets (section 3.2.1) |
+| `4` | speed | 6 × 5 characters (verified on A, B, E, F); no immediate answer, `74` + port mask when the hub stops a port (seen for port A without a motor, section 3.1); cancels a running position move (section 3.1) |
 | `5` / `6` | write / read configuration blob | `6` answered `T0076W` (empty payload); `5` not tested |
 | `8` | zero the position of the ports in `XX` | 6-bit mask |
 | `9` | set limits | 6-bit mask (not tested) |
 | `a` | write a position value | 6-bit mask (unverified) |
 | `A` | read position | motor digit `1`–`6`; several mask bits → one answer per port (verified with `03` and `30`) |
-| `b` | motor strength | none known (unverified) |
+| `b` | motor strength (all ports) | none known (unverified) |
 | `B` | read limits | 12 items (verified, section 3.4) |
 | `C` | motor connection status / heartbeat | 6-bit mask, bit set = no motor (verified) |
 | `D` | firmware-update mode (**do not send**) | see section 6 |
 | `E` | version | hardware digit `6` (verified) |
-| `F` | stall protection | none |
+| `F` | stall protection | none; the answer is always `T017F1W` |
 
-No MKH6.0-only command is known.
+No MKH6.0-only command is known. Ports E and F use the same commands and fields as ports A–D; there is no separate servo mode or port-specific command for any port (servo = `3` position messages plus limits, as on the [MKH4.0](MKH4.0.md#413-position-limits-and-servo-mode)). Framing (no checksum, reassembly across writes, unknown or malformed messages ignored without an answer), the missing command timeout, the stop on connection loss and the idle auto-off are as on the [MKH4.0](MKH4.0.md#2-sequence).
 
 ---
 
@@ -344,11 +344,11 @@ Rows marked "verified" were captured on the real hub (2026-12-19, V1.1.1, motors
 | `T1E40000004CCC00000000000000000000W` | controller → hub | `4`, B forward 0.6 (verified) |
 | `T1E40000000000000000000004CCC00000W` | controller → hub | `4`, E forward 0.6 (verified 2026-12-20) |
 | `T1E4000000000000000000000000004CCCW` | controller → hub | `4`, F forward 0.6 (verified 2026-12-20) |
-| `T027401W` | hub → controller | `74`, `01` → speed answer after a port-A message (verified 2026-12-20) |
+| `T027401W` | hub → controller | `74`, `01` → port A stopped by the hub (no motor on port A; verified 2026-12-20) |
 | `T1E407FFF0000000000000000000000000W` | controller → hub | `4`, A full forward (constructed) |
 | `T483CFFF00024414800000000000800000000000800000000000800000000000800000000000W` | controller → hub | `3`, A → +148500 (+90°), 77 characters (verified) |
 | `T4834FFF00024414800000000000800000000000800000000000800000000000800000000000W` | controller → hub | `3`, A → −148500 (−90°) (verified) |
-| `T027301W` | hub → controller | `73`, `01` → position answer after a port-A move (verified) |
+| `T027301W` | hub → controller | `73`, `01` → move of port A ended by the hub, seen after a port-A move (verified) |
 | `T027300W` | hub → controller | `73`, `00` → position message processed, after every `3` on E and F, also for dropped targets (verified 2026-12-20) |
 | `T4838000000000008000000000008000000000008000000000008000000000004FFF0000203AW` | controller → hub | `3`, F → −8250 (−5°), pre-message of section 3.2.2 (verified 2026-12-20) |
 | `T483800000000000800000000000800000000000800000000000800000000000CFFF00000000W` | controller → hub | `3`, F → 0 (verified 2026-12-20) |
@@ -359,7 +359,7 @@ Rows marked "verified" were captured on the real hub (2026-12-19, V1.1.1, motors
 | `T02A20W` / `T0A7A6…W` | request / response | `7A`, motor digit `6` for port F (verified; empty ports report 0 or small values) |
 | `T00BW` / `T6C7B+00000000+00000000+000F4240-000F4240+000F4240-000F4240+000F4240-000F4240+000F4240-000F4240+000F4240-000F4240W` | request / response | `7B`, 12 items of sign + hex8, 108 characters (verified; layout see section 3.4) |
 | `T14910+000186A0-000186A0W` | controller → hub | `9`, limits +100000 / −100000 on port E (constructed) |
-| `T002W` | controller → hub | `2`, disconnect (constructed) |
+| `T002W` / `T0072W` | request / response | `72`, empty payload → disconnect (constructed) |
 
 ---
 
@@ -473,8 +473,8 @@ Open questions:
 - Whether the port-F rule (section 3.2.1) also applies to ports B, C and D (not tested in position mode), or only to the last port (then port D of the [MKH4.0](MKH4.0.md#49-3--move-to-position-servo) would be affected).
 - The exact threshold of the rule (between 2145 and 2310 units) and the role of the current position.
 - The exact formula of the port-F processing window (rule 4: distance, speed field, base time) and whether its distance is measured from the current port-F position or from the stored reference.
-- Limits for E/F with `9` (`10` / `20`), and a proof of the `B` layout (write limits with `9`, read back with `B`).
-- Whether the `73` and `74` payloads encode anything (`73` + `01` after a port-A move and `74` + `01` after a port-A message on 2026-12-19/20; `73` + `00` after every message on E/F, `73` + `10` once; `74` never seen on E/F).
+- Limits for E/F with `9` (`10` / `20`), written with `9` and read back with `B`.
+- A reproducible test of the port-mask answers `73` / `74` (block a motor with the stall protection on), and why port F's dropped targets also get `73` + `00`.
 - Whether a larger ATT MTU allows the 77-character position message in one write.
 - The `YX-06` variant (name prefix and minimum edition 14).
 - The minimum edition 7 for `YX-02`.
