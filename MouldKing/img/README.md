@@ -79,6 +79,20 @@ Own photos of the MKH4.0 hub (closed and opened), cropped, scaled down, metadata
 | `mkh4_chip_bp2a835.jpg` | close-up: `BP2A835-28A2` (JL), 24.000 MHz crystal, Micro-USB, `SA8321` | [MKH4.0.md](../MKH4.0.md) |
 | `mkh4_battery.png` | battery pack `ZN 802540`, 7.4 V 600 mAh | [MKH4.0.md](../MKH4.0.md) |
 
+## Photos of the MK3.0 (inside, battery, board)
+
+Own photos of an opened MK3.0 module, rotated, cropped, scaled down, metadata removed. All views except the chip close-up are cut-outs (background removed, transparent PNG with 256-colour palette, long side 1024 px). Where the board or the wires run out of the photo, the cut-out ends at the photo edge.
+
+| File | Content | Used in |
+|---|---|---|
+| `mk3_inside.png` | cut-out, opened housing from below: two motors in the gearbox, battery with black foam pad | [MK3.0.md](../MK3.0.md) |
+| `mk3_battery.png` | cut-out, LiPo cell `752035`, 3.7 V 350 mAh | [MK3.0.md](../MK3.0.md) |
+| `mk3_board_front.png` | cut-out, board `JMX300RX`, front: push button, Micro-USB, `16M12` crystal, wire antenna | [MK3.0.md](../MK3.0.md) |
+| `mk3_board_back.png` | cut-out, board `HF-JMX300RX`, back: SOP-16 `PAN12...`, two SOP-8, battery and motor wires | [MK3.0.md](../MK3.0.md) |
+| `mk3_board_usb.png` | cut-out, front, USB end: Micro-USB, crystal, `ANT`, `HRZP`, `23AS`, `J3Y`, `S4` | [MK3.0.md](../MK3.0.md) |
+| `mk3_board_connectors.png` | cut-out, front, connector end: two unpopulated 4-pin positions, pads `B+` / `B-` | [MK3.0.md](../MK3.0.md) |
+| `mk3_chip_rf.jpg` | close-up, back: SOP-16 `PAN12...` (faint marking) and two SOP-8 | [MK3.0.md](../MK3.0.md) |
+
 ## Photos of the MKH6.0 (housing, board, battery)
 
 Own photos of the MKH6.0 hub (closed and opened), cropped, scaled down, metadata removed. The housing, board and battery photos are cut-outs (background removed, transparent PNG with 256-colour palette, long side at most 1000 px for the housing and 1024 px for the board / battery); `end` and `side2` show the housing upside down. Where the board or the wires run out of the photo, the cut-out ends at the photo edge. Only the chip close-ups `mkh6_chip_*` fill the whole frame with the board and stay plain JPEGs.

@@ -1,7 +1,7 @@
 # Mould King MK3.0 – Bluetooth Protocol
 
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/MouldKing/MK3.cs`, `MKBaseByte.cs`, `MouldKing.cs`, `Protocols/MKProtocol.cs`, `Protocols/CryptTools.cs`, `UI/Controls/Devices/MK3ChannelSelectorView.xaml` and `MouldKingMK3DatagramTests.cs`.
-> Last updated: 2026-11-15
+> Last updated: 2026-12-22
 
 <img src="img/mk3_image.png" alt="Mould King MK3.0 module" height="180"> <img src="img/mk3_render.png" alt="Mould King MK3.0 module (own 3D render)" height="180"> <img src="img/mk3_render_iso.png" alt="Mould King MK3.0 module (own 3D render, 3/4 view)" height="180">
 
@@ -407,7 +407,7 @@ The first 8 encoded bytes (preamble + address) are identical for all MK telegram
 
 ## 8. Hardware
 
-No board analysis yet. The BC2 image shows a small brick-built module with a push button and a USB socket.
+The MK3.0 is a self-contained drive module: two motors, battery and receiver board sit in one housing with a push button and a Micro-USB socket. Section 8.1 describes the closed housing, sections 8.2 to 8.4 an opened module, all based on own photos; part functions are interpretations unless stated otherwise, markings with `?` are only partly legible.
 
 <img src="img/mk3_image.png" alt="Mould King MK3.0 module" height="240">
 
@@ -426,12 +426,78 @@ No board analysis yet. The BC2 image shows a small brick-built module with a pus
 "Head end" is the end with the cross-shaped plate, "tail end" the end with the red axle sockets. All sizes are counted from the module grid (1 stud / hole pitch = 8 mm).
 
 - **Housing**: black, about **16 x 5 modules (128 x 40 mm)** in plan and **5 modules (40 mm)** high without the studs. A raised middle part 3 studs wide runs along the module; on both sides there is a 9 modules long block that is one brick lower, and near the head end a 5 modules long arm.
-- **Top**: **3 x 12 hollow studs** on the raised part, 8 studs on each side block and 2 more rows of 3 studs behind the raised part. A round field of small sound holes lies between the studs of rows 9 and 10 (counted from the head end), so there is probably a speaker or buzzer below it.
+- **Top**: **3 x 12 hollow studs** on the raised part, 8 studs on each side block and 2 more rows of 3 studs behind the raised part. A round field of small sound holes lies between the studs of rows 9 and 10 (counted from the head end), which looks like a speaker opening. No speaker or buzzer was found, though: none is visible in the opened module and only the motor and battery wires are connected to the board (sections 8.2 and 8.3).
 - **Head end**: cross-shaped plate with four Technic holes and one larger plain round hole. Its upper end is a lug with a cross axle hole, its lower end a 2 modules long hook with two Technic holes across the module.
-- **Long sides** (both alike): the arm has a cross axle hole at both ends and three vertical through holes; the side block has Technic holes at its front lower corner and in the two feet below it. At the tail end there are 2 x 3 hole positions: five Technic holes and one **red cross axle socket** (probably a motor output; the two sides are not verified to be one common axle).
+- **Long sides** (both alike): the arm has a cross axle hole at both ends and three vertical through holes; the side block has Technic holes at its front lower corner and in the two feet below it. At the tail end there are 2 x 3 hole positions: five Technic holes and one **red cross axle socket** (probably a motor output: the module contains two motors, see section 8.2, so probably one per side; not tested).
 - **Tail end**: one Technic hole with a small rectangular recess below it; the underside is rounded like a roller around the axle and has one small hole.
-- **Underside**: a 2 x 2 and a 2 x 3 field of anti-stud tubes. Between them are a light blue button (power symbol, `ON/OFF`), a **Micro-USB** socket (`DC5V` with the DC sign) and a small hole next to the socket (probably for a status LED, not confirmed). A narrow strip next to the 2 x 2 field carries the engraved letters `B` and `D` (the `D` is hard to read) on both sides of a shallow blank recess.
+- **Underside**: a 2 x 2 and a 2 x 3 field of anti-stud tubes. Between them are a light blue button (power symbol, `ON/OFF`), a **Micro-USB** socket (`DC5V` with the DC sign) and a small hole next to the socket (probably for a status LED: the board has a small LED-like part next to the Micro-USB socket, see section 8.3). A narrow strip next to the 2 x 2 field carries the engraved letters `B` and `D` (the `D` is hard to read) on both sides of a shallow blank recess.
 - **No port sockets** are visible on the outside of this module.
+
+### 8.2 Inside and battery
+
+<table>
+<tr><td align="center" valign="top"><img src="img/mk3_inside.png" alt="Opened MK3.0 module from below: two DC motors in the gearbox, receiver board, battery with black foam pad" height="560"></td><td align="center" valign="top"><img src="img/mk3_battery.png" alt="LiPo cell of the MK3.0 with the print 752035, 3.7V 350mAh, 230407 1.29Wh" width="440"></td></tr>
+</table>
+
+*Left: opened housing from below. Right: battery cell. Own photos, background removed.*
+
+- **Motors**: two DC motors side by side in one black gearbox block, visible through two windows. Each motor has its own pair of wires to the board (see 8.3).
+- **Board**: sits crosswise between the gearbox and the battery compartment; in the picture only the IC pins are visible under the wires.
+- **Battery compartment**: between two beams with three round Technic holes each. A black foam pad lies on the cell.
+
+| Property | Value |
+|---|---|
+| Type | single LiPo pouch cell, protected by yellow tape at the wire end, wrapped with clear thread / film |
+| Print, line 1 | `YIYI 752035` (`-` in front of it, next to the black wire). `752035` is probably the cell size 7.5 x 20 x 35 mm |
+| Print, line 2 | `3.7V 350mAh` |
+| Print, line 3 | `230407 1.29Wh` (`+` in front of it, next to the red wire). `230407` is probably the date 2023-04-07 |
+| Wires | red (+) and black (-), soldered directly to the board, no plug and no middle tap |
+
+### 8.3 Board
+
+<table>
+<tr><td align="center" valign="top"><img src="img/mk3_board_front.png" alt="Front of the MK3.0 board JMX300RX with push button, Micro-USB socket, 16M12 crystal and wire antenna" width="400"></td><td align="center" valign="top"><img src="img/mk3_board_back.png" alt="Back of the MK3.0 board HF-JMX300RX with one SOP-16 and two SOP-8 ICs, battery and motor wires" width="400"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mk3_board_usb.png" alt="Front of the MK3.0 board, USB end: Micro-USB socket, crystal, antenna wire, SOT-23 parts and push button" width="400"></td><td align="center" valign="top"><img src="img/mk3_board_connectors.png" alt="Front of the MK3.0 board, connector end: two unpopulated 4-pin positions, pads B+ and B-" width="400"></td></tr>
+</table>
+
+*First row: front (left) and back (right), full view. Second row: front, USB end (left) and connector end (right). Own photos, background removed; wires and board end at the photo edge.*
+
+| Property | Value |
+|---|---|
+| Board name | `JMX300RX` (front), `HF-JMX300RX` (back) |
+| Date code | `2021/01/18` (front, partly covered by the antenna wire, and back) |
+| Main IC | SOP-16 on the back, marking `PAN125CDVA?` / `2244GJa?` (see 8.4). It is the only IC with more than 8 pins on the board |
+| Crystal | `16M12` (probable: 16 MHz), front |
+| Antenna | short stranded wire with clear insulation, soldered to the pad `ANT` and laid along the board edge |
+| Motor drivers | 2 x SOP-8 on the back (probable). Two traces run from the SOP-16 to each of them, and their other side leads to the motor pads |
+| Motor pads | four pads with the labels `M1+`, `M1-`, `M2+`, `M2-` on the back. Wire colours: `M1+` red, `M1-` black, `M2+` black, `M2-` red, so the colours of motor 2 are swapped |
+| Battery pads | `V+` (red wire) and `V-` (black wire) on the back; the same corner pads are labelled `B+` and `B-` on the front |
+| Unpopulated | two 4-pin connector positions at the edge next to the battery pads, and a few SMD footprints next to them. Several traces run from the end of the SOP-16 towards these positions |
+| User interface | 1 push button, 2 small SMD parts with a clear body (probable: LEDs), one next to the Micro-USB socket and one next to the button |
+| Charging | Micro-USB socket |
+| Mounting | 2 mounting holes |
+
+### 8.4 Components
+
+| Marking | Package | Probable function |
+|---|---|---|
+| `PAN125CDVA?` / `2244GJa?` | SOP-16, back | faint laser marking: `PAN12` and `2244` are legible, the remaining characters are uncertain. Interpretation: Panchip 2.4 GHz chip (the `PAN` prefix is also used on the [`PAN2025`](../Chips/PAN2025.md) of the MK6.0 and MKH4.0). As no other controller is visible, it probably contains the microcontroller as well. `2244` is probably the date code (week 44 of 2022). No datasheet checked |
+| marking not legible | 2 x SOP-8, back | probable: motor drivers, one per motor (see the traces in 8.3) |
+| `16M12` | SMD crystal, front | probable: 16 MHz reference clock of the SOP-16 |
+| `?KAF?` (first character probably `3`) | SOT-23-5, front, next to the Micro-USB socket | unknown; the position near the socket suggests a LiPo charger (guess) |
+| `23AS` | SOT-23, front | unknown (same marking as on the [MKH4.0](MKH4.0.md#72-board) and [MKH6.0](MKH6.0.md#93-components)) |
+| `HRZP` | SOT-23, front | unknown |
+| `J3Y` | SOT-23, front | probable: NPN transistor (S8050) |
+| `S4` | 2 x SMD diode, front | probable: Schottky diode |
+| `102` (4x) / `103` / `222` | SMD resistors, front | 1 kΩ / 10 kΩ / 2.2 kΩ |
+
+<img src="img/mk3_chip_rf.jpg" alt="Close-up of the SOP-16 with the faint marking PAN125CDVA and of the two SOP-8 ICs on the back of the MK3.0 board" width="440">
+
+*Back of the board: SOP-16 with the faint `PAN12...` marking (top) and the two SOP-8 (bottom). Own photo, rotated so that the marking is upright.*
+
+A crystal marked 16M next to a Panchip chip is also found on the [MK6.0](MK6.0.md#82-board-lid-removed), which fits the XN297L-compatible frame of section 5.
+
+The board only drives two motors, which fits the two analog channels (section 3.1). For the function channels C and D (section 3.2) there is no populated output on this module.
 
 ---
 
@@ -439,8 +505,8 @@ No board analysis yet. The BC2 image shows a small brick-built module with a pus
 
 - Meaning of the constant bytes `00 00 00 00` in the Connect telegram.
 - Why the function byte is sent twice (offsets 5 and 6), and whether the receiver evaluates both bytes.
-- Whether the function outputs are real on/off outputs or could also be driven proportionally.
-- Physical meaning of ports A … D (BC2 icons suggest steering, drive and two functions).
+- Whether the function channels C and D have any effect on this module: its board has no populated output for them (section 8.3). They may belong to the unpopulated 4-pin positions, and the letters `B` and `D` at the blank recess of the housing (section 8.1) may mark ports of another variant (interpretation, not traced).
+- Physical meaning of ports A and B: two motors are present (`M1`, `M2`), but which channel drives which motor is not tested.
 - Whether mode selection and the failsafe timeout behave as on the MK4.0.
 - Whether the original 2.4 GHz handset uses the same RF address `C1 … C5` and telegram format (no capture yet).
-- Hardware details (section 8).
+- Hardware: the board, battery and motors are documented (sections 8.2 to 8.4). Open are the full marking and type of the SOP-16 (`PAN12...`), the type of the two SOP-8 and the functions of the `?KAF?`, `HRZP` and `23AS` parts.
