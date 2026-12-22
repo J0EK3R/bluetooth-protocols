@@ -42,6 +42,26 @@ Own 3D renders (parametric Blender models built from photos and LEGO grid dimens
 | `mkh_m_motor_render.png` | [Connectors/MouldKing-H.md](../../Connectors/MouldKing-H.md#61-h-motors) (H M-motor, top view incl. lead) |
 | `mkh_m_motor_render_iso.png` | [Connectors/MouldKing-H.md](../../Connectors/MouldKing-H.md#61-h-motors) |
 
+## Photos of the MK3.0 housing (PNG)
+
+Own photos of the closed MK3.0 module: cut-outs (background removed, transparent PNG with 256-colour palette, long side at most 1000 px), straightened, metadata removed.
+
+| File | Content | Used in |
+|---|---|---|
+| `mk3_housing_perspective.png` | angled view from the head end, studs up | [MK3.0.md](../MK3.0.md) |
+| `mk3_housing_perspective_tail.png` | angled view from the tail end | [MK3.0.md](../MK3.0.md) |
+| `mk3_housing_perspective2.png` | angled view, tail end right | [MK3.0.md](../MK3.0.md) |
+| `mk3_housing_perspective_side.png` | long side seen from above | [MK3.0.md](../MK3.0.md) |
+| `mk3_housing_perspective_bottom.png` | underside, angled view from the tail end | [MK3.0.md](../MK3.0.md) |
+| `mk3_housing_perspective_bottom2.png` | underside, angled view from the head end | [MK3.0.md](../MK3.0.md) |
+| `mk3_housing_perspective_bottom_side.png` | long side seen from below | [MK3.0.md](../MK3.0.md) |
+| `mk3_housing_top.png` | top view, head end left: 3 x 12 studs, sound holes | [MK3.0.md](../MK3.0.md) |
+| `mk3_housing_bottom.png` | underside, head end left: tube fields, button `ON/OFF`, Micro-USB `DC5V` | [MK3.0.md](../MK3.0.md) |
+| `mk3_housing_side.png` | long side, head end left | [MK3.0.md](../MK3.0.md) |
+| `mk3_housing_side2.png` | opposite long side, head end right | [MK3.0.md](../MK3.0.md) |
+| `mk3_housing_end2.png` | head end face with the cross-shaped plate | [MK3.0.md](../MK3.0.md) |
+| `mk3_housing_end.png` | tail end face | [MK3.0.md](../MK3.0.md) |
+
 ## Photos of the MKH4.0 (housing, board, battery)
 
 Own photos of the MKH4.0 hub (closed and opened), cropped, scaled down, metadata removed, background removed. (The BrickController2 image `mkh4_image.png` was identical to `mk4_image.png` and has been removed.)

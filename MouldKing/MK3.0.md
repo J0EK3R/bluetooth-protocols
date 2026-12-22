@@ -411,6 +411,28 @@ No board analysis yet. The BC2 image shows a small brick-built module with a pus
 
 <img src="img/mk3_image.png" alt="Mould King MK3.0 module" height="240">
 
+### 8.1 Housing
+
+<table>
+<tr><td align="center" valign="top"><img src="img/mk3_housing_perspective.png" alt="Angled view of the MK3.0 module from the head end: hollow studs, side arm with three holes, side block" width="330"></td><td align="center" valign="top"><img src="img/mk3_housing_perspective_tail.png" alt="Angled view of the MK3.0 module from the tail end: tail end face, red axle socket, studs" width="330"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mk3_housing_perspective_bottom2.png" alt="Underside of the MK3.0 module from the head end: hook, 2 x 2 tube panel, blue button" width="330"></td><td align="center" valign="top"><img src="img/mk3_housing_perspective_bottom.png" alt="Underside of the MK3.0 module from the tail end: roller, 2 x 3 tube panel, Micro-USB socket, blue button" width="330"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mk3_housing_top.png" alt="Top view of the MK3.0 module: 3 x 12 studs on the raised part, sound holes, 8 studs on each side block" width="400"></td><td align="center" valign="top"><img src="img/mk3_housing_bottom.png" alt="Underside of the MK3.0 module: tube panels, blue button ON/OFF, Micro-USB socket DC5V, roller" width="400"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mk3_housing_side.png" alt="Long side of the MK3.0 module, head end on the left: arm with two cross axle holes, side block, red axle socket" width="400"></td><td align="center" valign="top"><img src="img/mk3_housing_side2.png" alt="Opposite long side of the MK3.0 module, head end on the right" width="400"></td></tr>
+<tr><td align="center" valign="top"><img src="img/mk3_housing_end2.png" alt="Head end face of the MK3.0 module: cross-shaped plate with one large and four Technic holes" width="240"></td><td align="center" valign="top"><img src="img/mk3_housing_end.png" alt="Tail end face of the MK3.0 module: Technic hole with a rectangular recess below it" width="240"></td></tr>
+</table>
+
+*Angled views of the top (first row) and of the underside (second row), top view and underside (third row, head end left), both long sides (fourth row), head end and tail end (fifth row). Own photos, cut out (background removed); the straight views are photos too and still show some perspective. Further angled views: [long side from above](img/mk3_housing_perspective_side.png), [other 3/4 view](img/mk3_housing_perspective2.png), [long side from below](img/mk3_housing_perspective_bottom_side.png).*
+
+"Head end" is the end with the cross-shaped plate, "tail end" the end with the red axle sockets. All sizes are counted from the module grid (1 stud / hole pitch = 8 mm).
+
+- **Housing**: black, about **16 x 5 modules (128 x 40 mm)** in plan and **5 modules (40 mm)** high without the studs. A raised middle part 3 studs wide runs along the module; on both sides there is a 9 modules long block that is one brick lower, and near the head end a 5 modules long arm.
+- **Top**: **3 x 12 hollow studs** on the raised part, 8 studs on each side block and 2 more rows of 3 studs behind the raised part. A round field of small sound holes lies between the studs of rows 9 and 10 (counted from the head end), so there is probably a speaker or buzzer below it.
+- **Head end**: cross-shaped plate with four Technic holes and one larger plain round hole. Its upper end is a lug with a cross axle hole, its lower end a 2 modules long hook with two Technic holes across the module.
+- **Long sides** (both alike): the arm has a cross axle hole at both ends and three vertical through holes; the side block has Technic holes at its front lower corner and in the two feet below it. At the tail end there are 2 x 3 hole positions: five Technic holes and one **red cross axle socket** (probably a motor output; the two sides are not verified to be one common axle).
+- **Tail end**: one Technic hole with a small rectangular recess below it; the underside is rounded like a roller around the axle and has one small hole.
+- **Underside**: a 2 x 2 and a 2 x 3 field of anti-stud tubes. Between them are a light blue button (power symbol, `ON/OFF`), a **Micro-USB** socket (`DC5V` with the DC sign) and a small hole next to the socket (probably for a status LED, not confirmed). A narrow strip next to the 2 x 2 field carries the engraved letters `B` and `D` (the `D` is hard to read) on both sides of a shallow blank recess.
+- **No port sockets** are visible on the outside of this module.
+
 ---
 
 ## 9. Open questions
