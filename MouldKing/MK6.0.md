@@ -1,8 +1,8 @@
 # Mould King MK6.0 – Bluetooth Protocol
 
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/MouldKing/MK6.cs`, `MKBaseByte.cs`, `MouldKing.cs`, `Protocols/MKProtocol.cs`, `Protocols/CryptTools.cs`, `DeviceManagement/BluetoothAdvertisingDeviceHandler.cs`, the platform `MKPlatformService.cs` files and `MouldKingMK6DatagramTests.cs`; own photos of the opened module (section 8).
-> Last updated: 2026-11-27
-> AppId behaviour (sections 1, 4, 9): [discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6) by pink0D, **not yet verified by own test**.
+> Last updated: 2026-12-23
+> AppId behaviour (sections 1, 4, 9): [discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6) by pink0D, **partly verified by own test** (2026-12-23, one receiver).
 
 *Not to be confused with the [MKH6.0](MKH6.0.md) hub (GATT connection, ASCII protocol).*
 
@@ -56,11 +56,16 @@ App starts advertising
  Stop: end advertising
 ```
 
-- When advertising starts, the **Connect telegram** is sent first. It puts the receiver into **Bluetooth mode** (app control) instead of remote-control mode. There is no real pairing, but the receiver reportedly latches the AppId of the first Connect telegram (see section 4).
+- When advertising starts, the **Connect telegram** is sent first. It puts the receiver into **Bluetooth mode** (app control) instead of remote-control mode. There is no real pairing, but the receiver binds to the AppId of the first Connect telegram (see section 4).
 - Afterwards the **Command telegram** of the respective device carries its six channel values (section 3).
 - The sender has to transmit continuously; BLE advertising repeats the current data at every advertising interval.
 
-The mode selection behaviour (first telegram after power-on wins, change only by power cycle) and the failsafe timeout (≈ 2 s) are documented for the MK4.0. Since the MK6.0 shares the radio layer and the Connect/Command concept, the same behaviour is **expected but not verified** (see section 9).
+Verified by own test (2026-12-23, one receiver, details in section 2.1):
+
+- **Connect telegram needed after power-on:** a freshly powered-on receiver did not react to about 5.5 s of Command telegrams without a Connect telegram (one trial).
+- **Failsafe timeout:** without valid Command telegrams the receiver stops the motor by itself after about 2 s. Connect telegrams do not reset this timer.
+
+The choice between Bluetooth mode and remote-control mode (first telegram after power-on wins, change only by power cycle) is documented for the [MK4.0](MK4.0.md#1-sequence). The same behaviour is **expected but not verified** for the MK6.0 with an original handset (see section 9).
 
 ### 1.1 Implementation notes (BrickController2, not part of the protocol)
 
@@ -95,15 +100,33 @@ The device slot (Device 1, 2 or 3) of an MK6.0 receiver is selected with the **p
 | 0 | `0x6D` | telegram identifier (start) |
 | 1 | `AppId[0]` | app identifier byte 0 (latched by the receiver, reported, section 4) |
 | 2 | `AppId[1]` | app identifier byte 1 (latched by the receiver, reported, section 4) |
-| 3 | `0x80` | constant (meaning unknown) |
-| 4 | `0x80` | constant (meaning unknown) |
-| 5 | `0x80` | constant (meaning unknown) |
-| 6 | `0x80` | constant (meaning unknown) |
+| 3 | `0x80` | not evaluated by the receiver for binding (any value accepted, own test 2026-12-23, section 2.1); send `0x80` |
+| 4 | `0x80` | not evaluated by the receiver for binding (any value accepted, own test 2026-12-23, section 2.1); send `0x80` |
+| 5 | `0x80` | not evaluated by the receiver for binding (any value accepted, own test 2026-12-23, section 2.1); send `0x80` |
+| 6 | `0x80` | not evaluated by the receiver for binding (any value accepted, own test 2026-12-23, section 2.1); send `0x80` |
 | 7 | `0x92` | telegram identifier (end) |
 
 The Connect telegram is the same for all three device slots. Start and end identifier are bitwise complements: `0x6D + 0x92 = 0xFF`.
 
-Compared to the MK4.0 (`AD … 80 80 80 4F 52`) the bytes 3 … 6 are all `0x80` – which looks like the neutral value of four channels. Whether this is a coincidence is unknown.
+Compared to the MK4.0 (`AD … 80 80 80 4F 52`) the bytes 3 … 6 are all `0x80` – which looks like the neutral value of four channels. Whether this is a coincidence is unknown. They do not act as channel values: on a bound receiver the motor on port A did not move during Connect telegrams with other values (section 2.1).
+
+### 2.1 Bytes 3 … 6 and Connect telegrams to a bound receiver (own test, 2026-12-23)
+
+Same setup as for the [MK4.0](MK4.0.md#21-bytes-3--6-and-connect-telegrams-to-a-bound-receiver-own-test-2026-12-23): an Android phone sent the raw telegrams, a sniffer recorded the telegram times, a camera the motor motion.
+
+- **Freshly powered-on receiver:** Connect telegrams with bytes 3 … 6 = `FF FF FF FF`, `00 00 00 00` and `12 34 56 78` were all accepted, each after a power cycle and with a new AppId. The following Command telegrams with that AppId turned the motor.
+- **Bound receiver:** it ignores Connect telegrams, with its own AppId (`80 80 80 80`, all `FF`, all `00`, each byte alone `FF`; 3 trials each) as well as with a foreign one (3 trials). They did not start the motor. A foreign Connect telegram also did not release the binding: Command telegrams with the own AppId worked afterwards.
+- **Running motor, then only Connect telegrams:** the motor stops although Connect telegrams are still on air, so they do not reset the failsafe timer. They are not a stop command either: a neutral Command telegram stops the motor much earlier.
+
+| Telegram after the running Command | Last motion after the first such telegram on air |
+|---|---|
+| Connect, own AppId, all variants | 1.65 … 1.90 s |
+| Connect, foreign AppId | 1.65 … 1.83 s |
+| neutral Command | 0.70 … 0.79 s |
+
+The times include the camera delay and the run-down of the motor, and the last valid Command telegram was slightly earlier; they are not the exact receiver timeout.
+
+Limits: one receiver, device slot 1, a motor on port A only, three non-standard patterns with one trial each on the freshly powered-on receiver. An effect on the motor speed was not measurable. Why the original values `80 80 80 80` are used remains unknown. Senders should keep sending them.
 
 ---
 
@@ -176,13 +199,13 @@ Neutral Command telegram for Device 1: `61 <AppId0> <AppId1> 80 80 80 80 80 80 9
 ## 4. App identifier
 
 - Bytes 1 and 2 of both telegrams contain the same **2-byte app identifier** as for the MK4.0 (random, generated on first launch, stored in the app settings; placeholder `APPID = 0x00` in the source code is replaced when the device is created).
-- **Reported in [discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6) by pink0D (2026-11-15), not yet verified by own test:** the receiver evaluates these bytes.
-  - After power-on, a searching receiver latches the AppId of the first Connect telegram it receives and afterwards reacts only to Command telegrams with that AppId.
-  - An already connected receiver does not react to further Connect telegrams with a different AppId.
-  - If one Connect telegram reaches several searching receivers, all of them bind to that AppId.
+- **Reported in [discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6) by pink0D (2026-11-15):** the receiver evaluates these bytes.
+  - After power-on, a searching receiver latches the AppId of the first Connect telegram it receives and afterwards reacts only to Command telegrams with that AppId. Own test (2026-12-23): the receiver accepts the AppId of the Connect telegram; that it ignores Command telegrams with a foreign AppId is **not yet verified**.
+  - An already connected receiver does not react to further Connect telegrams with a different AppId. **Confirmed (own test, 2026-12-23):** a foreign Connect telegram had no effect on a running motor beyond the timeout, and Command telegrams with the own AppId still worked afterwards (section 2.1).
+  - If one Connect telegram reaches several searching receivers, all of them bind to that AppId (not verified by own test).
   - pink0D uses the last two bytes of the ESP32 Bluetooth MAC address as AppId in Connect and Command telegrams.
-- This is not real pairing (no handshake). On the MK4.0 the binding is lost on power off (own test, see [MK4.0 §4](MK4.0.md#4-app-identifier)); the same is expected for the MK6.0 but not verified.
-- The same behaviour was **verified by own test for the MK4.0** (2026-11-15, [MK4.0 section 4](MK4.0.md#4-app-identifier)); for the MK6.0 it is still to be verified.
+- This is not real pairing (no handshake). The binding is **lost on a power cycle** (own test, 2026-12-23): after each of three power cycles the receiver accepted a Connect telegram with a new AppId. The [MK4.0](MK4.0.md#4-app-identifier) behaves the same.
+- That Command telegrams with a foreign AppId are ignored was **verified by own test for the MK4.0** (2026-11-15, [MK4.0 section 4](MK4.0.md#4-app-identifier)); for the MK6.0 it is still to be verified.
 - If confirmed, several phones can control several MK6.0 receivers independently in range, even with the same device slot. BrickController2 uses a random AppId per installation.
 ---
 
@@ -504,9 +527,11 @@ The 16 MHz crystal matches the reference clock of XN297L-class transceivers, whi
 
 ## 9. Open questions
 
-- Meaning of the constant bytes `80 80 80 80` in the Connect telegram.
-- Whether mode selection (first telegram after power-on) and the failsafe timeout (≈ 2 s) behave as on the MK4.0.
-- **Verify** the AppId latching reported in discussion #6 by own test (two phones, one MK6.0): first Connect telegram wins, foreign Command telegrams ignored; binding lost on power cycle; device slot still applies in addition; foreign Command telegrams and the failsafe timer.
+- ~~Meaning of the constant bytes `80 80 80 80` in the Connect telegram~~ – answered: not evaluated by the receiver, all tested values are accepted (own test 2026-12-23, section 2.1). Why these values are used is unknown.
+- ~~Whether a Connect telegram is needed after power-on and whether a failsafe timeout exists as on the MK4.0~~ – answered: yes to both (own test 2026-12-23, sections 1 and 2.1). The exact timeout is open.
+- Whether the first telegram after power-on also decides between Bluetooth mode and remote-control mode (original handset) as on the MK4.0.
+- ~~Whether a foreign Connect telegram takes over a bound receiver and whether the binding is lost on a power cycle~~ – answered: no take-over, binding lost on a power cycle (own test 2026-12-23, sections 2.1 and 4).
+- **Verify** the rest of the AppId behaviour reported in discussion #6 by own test: foreign Command telegrams ignored; device slot still applies in addition; foreign Command telegrams and the failsafe timer.
 - Whether the receiver uses the full 8-bit resolution or quantises internally (e.g. dead band around `0x80`).
 - ~~IC markings of the RF chip and motor drivers~~ - answered by the photos with the lid removed (section 8.3). Still open: pin assignment of the six output sockets, exact function of `CC1130T`, `3AX` and `J1`, and whether `PAN2025B50X` is really XN297L-compatible (datasheet).
 - Whether the original 2.4 GHz handset uses the same RF address `C1 … C5` and telegram format (no capture yet).

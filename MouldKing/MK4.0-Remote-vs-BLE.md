@@ -275,7 +275,7 @@ All conclusions are **interpretations [I]**; none was tested with a receiver.
 3. **An nRF24 / XN297L can send the app frame natively** on 2402 MHz without BLE, because the on-air frame is a plain XN297L frame **[D]** and the BLE header is not needed by the receiver. *Would be refuted by:* a receiver that checks for BLE structures in front of the preamble.
 4. **The receiver decodes both value formats** – the handset's 255-step bytes in handset mode, the app's 15-step nibbles in app mode (in each mode it uses the format of the mode it locked to). The handset values are finer than the app values.
 
-**Weak hint, not evidence:** the Connect telegram `AD <AppId> 80 80 80 4F 52` contains three `0x80`, which could be read as "neutral handset values". This is unsupported speculation: the MK6.0 Connect telegram has four `0x80` (`6D … 80 80 80 80 92`, [MK6.0](MK6.0.md)) and the MK3.8 one has the same three `80` plus `4F` ([MK3.8](MK3.8.md)). The meaning of these bytes is open in [MK4.0 §9](MK4.0.md#9-open-questions).
+**Weak hint, not evidence:** the Connect telegram `AD <AppId> 80 80 80 4F 52` contains three `0x80`, which could be read as "neutral handset values". This is unsupported speculation: the MK6.0 Connect telegram has four `0x80` (`6D … 80 80 80 80 92`, [MK6.0](MK6.0.md)) and the MK3.8 one has the same three `80` plus `4F` ([MK3.8](MK3.8.md)). The MK4.0 and MK6.0 receivers do not evaluate these bytes for binding (own test 2026-12-23, [MK4.0 §2.1](MK4.0.md#21-bytes-3--6-and-connect-telegrams-to-a-bound-receiver-own-test-2026-12-23)); why these values are used is unknown.
 
 ## 6. Open questions
 
