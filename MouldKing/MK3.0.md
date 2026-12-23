@@ -1,7 +1,7 @@
 # Mould King MK3.0 – Bluetooth Protocol
 
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/MouldKing/MK3.cs`, `MKBaseByte.cs`, `MouldKing.cs`, `Protocols/MKProtocol.cs`, `Protocols/CryptTools.cs`, `UI/Controls/Devices/MK3ChannelSelectorView.xaml` and `MouldKingMK3DatagramTests.cs`.
-> Last updated: 2026-12-22
+> Last updated: 2026-12-23
 
 <img src="img/mk3_image.png" alt="Mould King MK3.0 module" height="180"> <img src="img/mk3_render.png" alt="Mould King MK3.0 module (own 3D render)" height="180"> <img src="img/mk3_render_iso.png" alt="Mould King MK3.0 module (own 3D render, 3/4 view)" height="180">
 
@@ -57,7 +57,7 @@ App starts advertising
 - Afterwards the **Command telegram** carries the channel values (section 3).
 - The sender has to transmit continuously; BLE advertising repeats the current data at every advertising interval.
 
-Mode selection (first telegram after power-on wins) and a failsafe timeout are documented for the [MK4.0](MK4.0.md#1-sequence). The same behaviour is **expected but not verified** for the MK3.0 (see section 9).
+On the [MK4.0](MK4.0.md#1-sequence) and [MK6.0](MK6.0.md#1-sequence) a Connect telegram is needed after power-on, and on both of them and the [SCM8](../JieStar/SCM8.md#1-sequence) the motors stop about 2 s after the last valid Command telegram (failsafe, own tests). That the first telegram after power-on selects the mode (app or original handset) is documented for the MK4.0 only. The same behaviour is **expected, not verified for this device** (see section 9).
 
 ### 1.1 Implementation notes (BrickController2, not part of the protocol)
 
@@ -83,6 +83,8 @@ Mode selection (first telegram after power-on wins) and a failsafe timeout are d
 | 7 | `0x55` | telegram identifier (end) |
 
 Start and end identifier are bitwise complements: `0xAA + 0x55 = 0xFF`. Unlike MK4.0/MK6.0 the constant bytes are `0x00`, not `0x80`.
+
+The receivers of the [MK4.0](MK4.0.md#21-bytes-3--6-and-connect-telegrams-to-a-bound-receiver-own-test-2026-12-23), [MK6.0](MK6.0.md#21-bytes-3--6-and-connect-telegrams-to-a-bound-receiver-own-test-2026-12-23) and [SCM8](../JieStar/SCM8.md#21-verification-of-bytes-3--6-own-test-2026-12-20) do not evaluate bytes 3 … 6 of their Connect telegrams (own tests). The same is **expected, not verified for this device**; send the values from the table.
 
 ---
 
@@ -151,7 +153,7 @@ Ports C and D are **on/off** functions. In BC2 they are *virtual* channels: they
 ## 4. App identifier
 
 - Bytes 1 and 2 of both telegrams contain the same **2-byte app identifier** as for the other MK modules (random, generated on first launch, stored in the app settings).
-- **Whether the receiver evaluates these bytes is not verified.** The [MK4.0](MK4.0.md#4-app-identifier) was found to latch the AppId of the first Connect telegram (own test 2026-11-15) and the MK6.0 is reported to do so ([discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6)); the same behaviour is possible here. There is no handshake-based pairing.
+- **Whether the receiver evaluates these bytes is not verified.** The [MK4.0](MK4.0.md#4-app-identifier) and the [SCM8](../JieStar/SCM8.md#4-app-identifier) latch the AppId of the first Connect telegram and ignore Command telegrams with another AppId (own tests). The [MK6.0](MK6.0.md#4-app-identifier) also binds to the AppId of the Connect telegram and is not taken over by a foreign one (own test 2026-12-23); that it ignores foreign Command telegrams is not verified yet. The same behaviour is **expected, not verified for this device**. There is no handshake-based pairing.
 - Until verified, assume that two phones controlling MK3.0 receivers nearby may interfere with each other.
 
 ---
@@ -503,10 +505,10 @@ The board only drives two motors, which fits the two analog channels (section 3.
 
 ## 9. Open questions
 
-- Meaning of the constant bytes `00 00 00 00` in the Connect telegram.
+- Meaning of the constant bytes `00 00 00 00` in the Connect telegram (expected, not verified: not evaluated by the receiver, section 2).
 - Why the function byte is sent twice (offsets 5 and 6), and whether the receiver evaluates both bytes.
 - Whether the function channels C and D have any effect on this module: its board has no populated output for them (section 8.3). They may belong to the unpopulated 4-pin positions, and the letters `B` and `D` at the blank recess of the housing (section 8.1) may mark ports of another variant (interpretation, not traced).
 - Physical meaning of ports A and B: two motors are present (`M1`, `M2`), but which channel drives which motor is not tested.
-- Whether mode selection and the failsafe timeout behave as on the MK4.0.
+- Whether mode selection and the failsafe timeout behave as on the MK4.0 (Connect telegram needed after power-on, stop after about 2 s; expected, not verified, section 1).
 - Whether the original 2.4 GHz handset uses the same RF address `C1 … C5` and telegram format (no capture yet).
 - Hardware: the board, battery and motors are documented (sections 8.2 to 8.4). Open are the full marking and type of the SOP-16 (`PAN12...`), the type of the two SOP-8 and the functions of the `?KAF?`, `HRZP` and `23AS` parts.

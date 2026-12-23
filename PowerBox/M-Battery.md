@@ -1,7 +1,7 @@
 # PowerBox M Battery – Bluetooth Protocol
 
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/PowerBox/PowerBoxMBattery.cs`, `PowerBoxBaseByte.cs`, `PowerBox.cs`, `PowerBoxDeviceManager.cs`, `Protocols/PowerBoxProtocol.cs`, `Protocols/CryptTools.cs`, the platform `PowerBoxPlatformService.cs` files, `UI/Controls/Devices/PowerBoxMBatteryChannelSelectorView.xaml` and `PowerBoxMBatteryDatagramTests.cs`.
-> Last updated: 2026-11-27
+> Last updated: 2026-12-23
 
 <img src="img/powerboxmbattery_image.png" alt="PowerBox M Battery" height="120"> <img src="img/powerboxmbattery_render.png" alt="PowerBox M Battery (own 3D render)" height="120"> <img src="img/powerboxmbattery_render_iso.png" alt="PowerBox M Battery (own 3D render, 3/4 view)" height="120">
 
@@ -28,7 +28,7 @@ The M Battery shares the Connect telegram, the Command identifiers, the manufact
 
 ## 1. Sequence
 
-Same as the [A Series](A-Series.md#1-sequence): Connect telegram first, then Command telegrams, sent continuously while advertising.
+Same as the [A Series](A-Series.md#1-sequence): Connect telegram first, then Command telegrams, sent continuously while advertising. The expected behaviour after power-on and the expected failsafe timeout are described there as well; both are **not verified for this device**.
 
 ### 1.1 Implementation notes (BrickController2, not part of the protocol)
 
@@ -41,7 +41,7 @@ Same as the [A Series](A-Series.md#1-sequence): Connect telegram first, then Com
 
 ## 2. Connect telegram (8 bytes, raw)
 
-Identical to the [A Series Connect telegram](A-Series.md#2-connect-telegram-8-bytes-raw): `A4 <AppId0> <AppId1> 80 80 80 00 5B`.
+Identical to the [A Series Connect telegram](A-Series.md#2-connect-telegram-8-bytes-raw): `A4 <AppId0> <AppId1> 80 80 80 00 5B`. That the receiver does not evaluate bytes 3 … 6 is expected from other receivers, **not verified for this device** (see there).
 
 ---
 
@@ -338,7 +338,7 @@ No board analysis yet. The BC2 image shows a white and grey box whose front face
 
 - Why the channel byte is sent twice and why the low nibble carries the inverted direction code.
 - Whether the receiver also accepts the plain A Series nibble encoding.
-- Meaning of the constant bytes `80 80 80 00` (Connect) and `00 00` (Command, offsets 5 and 6).
+- Meaning of the constant bytes `80 80 80 00` (Connect; expected, not verified: not evaluated by the receiver, section 2) and `00 00` (Command, offsets 5 and 6).
 - How an M Battery and an A Series in range are kept apart (identical identifiers).
-- Whether mode selection and a failsafe timeout exist as on the MK4.0.
+- Whether mode selection and a failsafe timeout exist as on the MK4.0 (Connect telegram needed after power-on, stop after about 2 s; expected, not verified, section 1).
 - Hardware details (section 8).

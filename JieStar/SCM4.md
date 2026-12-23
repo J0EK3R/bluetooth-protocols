@@ -1,7 +1,7 @@
 # JIESTAR SCM4 – Bluetooth Protocol
 
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/JieStar/JieStarSCM4.cs`, `JieStarBase.cs`, `JieStar.cs`, `JieStarDeviceManager.cs`, `Protocols/JieStarProtocol.cs`, `Protocols/CryptTools.cs`, the platform `JieStarPlatformService.cs` files, `UI/Controls/Devices/JieStarSCM4ChannelSelectorView.xaml` and `JieStarSCM4DatagramTests.cs`.
-> Last updated: 2026-11-15
+> Last updated: 2026-12-23
 
 <img src="img/jiestarscm4_image.png" alt="JIESTAR SCM4 module" height="180"> <img src="img/jiestarscm4_render.png" alt="JIESTAR SCM4 module (own 3D render)" height="180"> <img src="img/jiestarscm4_render_iso.png" alt="JIESTAR SCM4 module (own 3D render, 3/4 view)" height="180">
 
@@ -68,7 +68,7 @@ App starts advertising (one advertiser per device slot)
 - Afterwards the **Command telegram** carries the four channel values (section 3).
 - The sender has to transmit continuously; BLE advertising repeats the current data at every advertising interval.
 
-Mode selection and a failsafe timeout are documented for the [MK4.0](../MouldKing/MK4.0.md#1-sequence); whether the SCM4 behaves the same is **not verified** (see section 9).
+On the [MK4.0](../MouldKing/MK4.0.md#1-sequence) and [MK6.0](../MouldKing/MK6.0.md#1-sequence) a Connect telegram is needed after power-on, and on both of them and the [SCM8](SCM8.md#1-sequence) the motors stop about 2 s after the last valid Command telegram (failsafe, own tests). That the first telegram after power-on selects the mode (app or original handset) is documented for the MK4.0 only. The same behaviour is **expected, not verified for this device** (see section 9).
 
 ### 1.1 Implementation notes (BrickController2, not part of the protocol)
 
@@ -91,6 +91,8 @@ Mode selection and a failsafe timeout are documented for the [MK4.0](../MouldKin
 | 7 | `0x5B` | telegram identifier (end) |
 
 The Connect telegram is the same for all three device slots (only the whitening seed differs). Start and end identifier are bitwise complements: `0xA4 + 0x5B = 0xFF`.
+
+The receivers of the [MK4.0](../MouldKing/MK4.0.md#21-bytes-3--6-and-connect-telegrams-to-a-bound-receiver-own-test-2026-12-23), [MK6.0](../MouldKing/MK6.0.md#21-bytes-3--6-and-connect-telegrams-to-a-bound-receiver-own-test-2026-12-23) and [SCM8](SCM8.md#21-verification-of-bytes-3--6-own-test-2026-12-20) do not evaluate bytes 3 … 6 of their Connect telegrams (own tests). The same is **expected, not verified for this device**; send the values from the table.
 
 ---
 
@@ -146,7 +148,7 @@ The raw telegram is the same for Device 1, 2 and 3.
 ## 4. App identifier
 
 - Bytes 1 and 2 of both telegrams contain a **2-byte app identifier** (random, generated on first launch, stored in the app settings, managed by `JieStarDeviceManager`).
-- **Whether the receiver evaluates these bytes is not verified.** The [MK4.0](../MouldKing/MK4.0.md#4-app-identifier) was found to latch the AppId of the first Connect telegram (own test 2026-11-15) and the MK6.0 is reported to do so ([discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6)); the same behaviour is possible here. There is no handshake-based pairing.
+- **Whether the receiver evaluates these bytes is not verified.** The [MK4.0](../MouldKing/MK4.0.md#4-app-identifier) and the [SCM8](SCM8.md#4-app-identifier) latch the AppId of the first Connect telegram and ignore Command telegrams with another AppId (own tests). The [MK6.0](../MouldKing/MK6.0.md#4-app-identifier) also binds to the AppId of the Connect telegram and is not taken over by a foreign one (own test 2026-12-23); that it ignores foreign Command telegrams is not verified yet. The same behaviour is **expected, not verified for this device**. There is no handshake-based pairing.
 - Until verified, assume that two phones controlling SCM4 receivers with the same device slot nearby may interfere with each other.
 
 ---
@@ -425,7 +427,7 @@ No board analysis yet. The BC2 image shows a flat module with four output connec
 ## 9. Open questions
 
 - How the device slot (BLE channel) is selected on the receiver.
-- Meaning of the constant bytes `80 80 80 80` (Connect) and `80 80` (Command, offsets 5 and 6).
-- Whether mode selection and a failsafe timeout exist as on the MK4.0.
+- Meaning of the constant bytes `80 80 80 80` (Connect; expected, not verified: not evaluated by the receiver, section 2) and `80 80` (Command, offsets 5 and 6).
+- Whether mode selection and a failsafe timeout exist as on the MK4.0 (Connect telegram needed after power-on, stop after about 2 s; expected, not verified, section 1).
 - Interference with the [PowerBox](../PowerBox/A-Series.md) modules, which use the same identifiers `A4 … 5B` / `40 … BF`.
 - Hardware details (section 8).

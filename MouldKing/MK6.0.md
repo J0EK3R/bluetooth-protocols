@@ -58,7 +58,7 @@ App starts advertising
 
 - When advertising starts, the **Connect telegram** is sent first. It puts the receiver into **Bluetooth mode** (app control) instead of remote-control mode. There is no real pairing, but the receiver binds to the AppId of the first Connect telegram (see section 4).
 - Afterwards the **Command telegram** of the respective device carries its six channel values (section 3).
-- The sender has to transmit continuously; BLE advertising repeats the current data at every advertising interval.
+- The sender has to transmit continuously; BLE advertising repeats the current data at every advertising interval. Measured telegram spacing and how long to keep the neutral Command on air before stopping: [MK4.0 §1.3](MK4.0.md#13-sender-timing-own-test-2026-12-23).
 
 Verified by own test (2026-12-23, one receiver, details in section 2.1):
 

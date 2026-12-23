@@ -51,7 +51,7 @@ App starts advertising
 - The mode can only be changed again by a **power cycle**.
 - A Command telegram without a preceding Connect telegram does not select Bluetooth mode: a freshly powered-on receiver did not react to about 5.5 s of Command telegrams, and accepted a Connect telegram afterwards (own test 2026-12-23, one trial).
 - Afterwards the **Command telegram** carries the channel values (section 3).
-- **Failsafe timeout:** if the receiver gets no valid Command telegram for about **2 s**, it stops all outputs. Connect telegrams do not reset this timer (section 2.1). The sender therefore has to transmit continuously (BLE advertising repeats the current data at every advertising interval, so this is satisfied as long as advertising is running).
+- **Failsafe timeout:** if the receiver gets no valid Command telegram for about **2 s**, it stops all outputs. Connect telegrams do not reset this timer (section 2.1). The sender therefore has to transmit continuously (BLE advertising repeats the current data at every advertising interval, so this is satisfied as long as advertising is running; measured spacing and advice for stopping: section 1.3).
 
 ### 1.1 Implementation notes (BrickController2, not part of the protocol)
 
@@ -74,6 +74,23 @@ The device slot (Device 1, 2 or 3) of an MK4.0 receiver is selected with the **p
 | 1 | blinks once per cycle |
 | 2 | blinks twice per cycle |
 | 3 | blinks three times per cycle |
+
+### 1.3 Sender timing (own test, 2026-12-23)
+
+Measured with BLE advertising from Android devices, a sniffer for the telegrams on air and a camera for the motor motion. The spacing is a property of the sender, so it matters for the other receivers controlled by BLE advertising as well.
+
+- **Telegram spacing:** a phone (Android 12) with the minimum advertising interval sent each advertising set about every **137 ms** (median), not every 100 ms. The longest gaps between two telegrams heard by the sniffer were about 280 … 420 ms. A telegram that is on air for only about 120 ms may therefore be missed completely.
+- **Stopping:** keep the neutral Command telegram on air for a while before ending advertising. If the receiver misses it, the motor only stops through the failsafe timeout after about 2 s. Comparison on MK4.0, [MK6.0](MK6.0.md) and [SCM8](../JieStar/SCM8.md), advertising ended while the motor was running:
+
+| Neutral Command on air before the end | Neutral telegrams heard by the sniffer | Last motion 1.5 s or more after the command |
+|---|---|---|
+| about 120 ms (nominal) | mostly 1 (0 … 3) | 22 of 83 |
+| 350 ms | mostly 2 … 3 (1 … 4) | 5 of 81 |
+
+- 350 ms reduces late stops but does not exclude them: the sniffer heard at least two neutral telegrams in all five remaining cases. Their cause is unknown. The SCM8 also stopped late in single cases while the neutral Command simply stayed on air.
+- **Parallel advertising sets:** the usable number depends on the sending device. A tablet (Android 13) allowed 5; a phone (Android 12) ran 16, its limit was not reached. A sender that needs more sets than available has to share them, which increases the gaps between the telegrams of one device.
+
+Limits: one phone, one tablet (only the number of sets), one receiver of each type. The spacing is what the sniffer heard, so telegrams it missed lengthen the gaps. The 1.5 s threshold was chosen after seeing the data; the motion times include command, camera and motor run-down delays. The 120 ms and 350 ms series were run one after the other and include runs with shared advertising sets. Other phones may behave differently.
 
 ---
 

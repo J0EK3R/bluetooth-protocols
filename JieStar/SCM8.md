@@ -1,7 +1,7 @@
 # JIESTAR SCM8 – Bluetooth Protocol
 
 > Source: own photos of the receiver and board (section 8); [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/JieStar/JieStarSCM8.cs`, `JieStarBase.cs`, `JieStar.cs`, `JieStarDeviceManager.cs`, `Protocols/JieStarProtocol.cs`, `Protocols/CryptTools.cs`, the platform `JieStarPlatformService.cs` files, `UI/Controls/Devices/JieStarSCM8ChannelSelectorView.xaml` and `JieStarSCM8DatagramTests.cs`.
-> Last updated: 2026-11-17
+> Last updated: 2026-12-23
 
 <img src="img/jiestarscm8_image.png" alt="JIESTAR SCM8 module" height="180"> <img src="img/jiestarscm8_render.png" alt="JIESTAR SCM8 module (own 3D render)" height="180"> <img src="img/jiestarscm8_render_iso.png" alt="JIESTAR SCM8 module (own 3D render, 3/4 view)" height="180">
 
@@ -53,7 +53,7 @@ App starts advertising (one advertiser per device slot)
 
 - When advertising starts, the **Connect telegram** is sent first. There is **no pairing** (see section 4).
 - Afterwards the **Command telegram** of the respective device carries its eight channel values (section 3).
-- The sender has to transmit continuously; BLE advertising repeats the current data at every advertising interval.
+- The sender has to transmit continuously; BLE advertising repeats the current data at every advertising interval. Measured telegram spacing and how long to keep the neutral Command on air before stopping: [MK4.0 §1.3](../MouldKing/MK4.0.md#13-sender-timing-own-test-2026-12-23).
 
 As on the [MK4.0](../MouldKing/MK4.0.md#1-sequence), the first Connect telegram after power-on is latched together with its AppId (own test, see section 4). A **failsafe timeout exists** (own test, 2026-12-20): when the sender stops advertising after a Command telegram without sending a neutral Command first, the motors keep running for about **2 s** and then stop by themselves. The 2 s include the sender's own stop latency; the exact receiver timeout was not measured.
 
