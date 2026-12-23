@@ -153,7 +153,7 @@ controls at all.
 
 ## 8. Using the sniffer
 
-Tool: [XN297L sniffer](xn297l-sniffer/README.md) (nRF52840 dongle, Wireshark extcap or console
+Tool: [XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware) (nRF52840 dongle, Wireshark extcap or console
 `--print`). Raw captures are saved as `.pcapng` per run; the AI reads them directly (the format is
 the 12-byte pseudo header described in the tool README, followed by the captured bytes).
 

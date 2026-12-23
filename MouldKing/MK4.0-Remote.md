@@ -1,6 +1,6 @@
 # Mould King MK4.0 – Original 2.4 GHz Remote Control
 
-> Source: own captures with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md) (nRF52840 dongle), three MK4.0 handsets and one MK4.0 receiver, 2026-11-11.
+> Source: own captures with the [XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware) (nRF52840 dongle), three MK4.0 handsets and one MK4.0 receiver, 2026-11-11.
 > All values in this document are **measured**; interpretations are marked as such.
 > Last updated: 2026-11-15
 

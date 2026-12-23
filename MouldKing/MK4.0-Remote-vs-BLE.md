@@ -1,6 +1,6 @@
 # Mould King MK4.0 – Original Handset vs. App (BLE): Layer Comparison
 
-> Sources: [MK4.0 Remote](MK4.0-Remote.md) (own captures with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md), 2026-11-11), [MK4.0](MK4.0.md) (BrickController2 source code and unit tests), [XN297L](../Chips/XN297L.md) (frame format and reference model). Byte sequences of the examples were computed with the XN297L reference model, not typed by hand.
+> Sources: [MK4.0 Remote](MK4.0-Remote.md) (own captures with the [XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware), 2026-11-11), [MK4.0](MK4.0.md) (BrickController2 source code and unit tests), [XN297L](../Chips/XN297L.md) (frame format and reference model). Byte sequences of the examples were computed with the XN297L reference model, not typed by hand.
 > Last updated: 2026-11-15
 > AppId behaviour: own test 2026-11-15 and [discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6).
 

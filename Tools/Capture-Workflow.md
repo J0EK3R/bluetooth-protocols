@@ -1,6 +1,6 @@
 # Capture workflow – human and AI
 
-> How measurement runs with the [XN297L sniffer](xn297l-sniffer/README.md) (XN297L and BLE interface) are done
+> How measurement runs with the [XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware) (XN297L and BLE interface) are done
 > when a person operates the hardware and an AI assistant plans and analyses: timed runs from a PowerShell console
 > instead of Wireshark captures. Complements the [reverse engineering guide](Reverse-Engineering-Guide.md).
 > Example of a complete programme: [Mecanum capture plan, runs done](../Huajiang/Mecanum-Capture-Plan.md#11-runs-done).
@@ -69,7 +69,7 @@ function Run($Name, $Sec, $Opts, $Cues = @{}) {
 | Part | Meaning |
 |---|---|
 | `$Py` | full path of the real `python.exe` resolved via the `py` launcher – the runner starts this one directly (see §5) |
-| `$Sn` | the sniffer script in the Wireshark extcap folder ([installation](xn297l-sniffer/README.md#31-installation)); it doubles as the console tool (`--print`) |
+| `$Sn` | the sniffer script in the Wireshark extcap folder ([installation](https://github.com/J0EK3R/ble-sniffer-firmware#31-installation)); it doubles as the console tool (`--print`) |
 | `$Port` | serial port of the dongle (`COM8` is an example; `--list-ports` lists the ports) |
 | `$Out` | one folder per device; all logs of all runs go there |
 | `Run $Name $Sec $Opts $Cues` | one run: 3 s lead time, then starts the sniffer with `-u` (unbuffered, so nothing is lost when the process is killed) and `--print`, stdout → `<Name>.log`, stderr → `<Name>.log.err` |
@@ -98,8 +98,8 @@ Compress-Archive -Path "$Out\*" -DestinationPath "$HOME\Capture-<Device>.zip" -F
 ```
 
 Cue keys are seconds after the start of the capture (after the 3 s lead time). Options are those of the sniffer
-console mode ([XN297L](xn297l-sniffer/README.md#33-console-mode-without-wireshark),
-[BLE](xn297l-sniffer/README.md#62-capturing-in-wireshark)); `--show-bad` adds frames with a bad CRC in promiscuous
+console mode ([XN297L](https://github.com/J0EK3R/ble-sniffer-firmware#33-console-mode-without-wireshark),
+[BLE](https://github.com/J0EK3R/ble-sniffer-firmware#62-capturing-in-wireshark)); `--show-bad` adds frames with a bad CRC in promiscuous
 and address mode.
 
 ## 5. Practical rules

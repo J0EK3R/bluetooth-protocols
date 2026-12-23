@@ -1,6 +1,6 @@
 # Mould King MK4.0 – Capture plan for the original handset / receiver
 
-> Purpose: step-by-step measurement guide that answers the open questions of [MK4.0-Remote.md](MK4.0-Remote.md) (sections 2.2 and 9) with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md) (nRF52840 dongle).
+> Purpose: step-by-step measurement guide that answers the open questions of [MK4.0-Remote.md](MK4.0-Remote.md) (sections 2.2 and 9) with the [XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware) (nRF52840 dongle).
 > Status: **plan – no run of this plan has been measured yet.** Answered in the meantime without a run: the receiver's failsafe / LED behaviour (R2.4). New evidence from the [SCM8 handset](../JieStar/SCM8-Remote.md) (same structure, captured 2026-11-13) on the CRC errors (section 3.2), the hopping timing (Q3), the receiver response (Q1) and the control names (Q4). Status per question: section 1.
 > Last updated: 2026-11-13 (status update with the SCM8 results)
 
@@ -65,15 +65,15 @@ runs that would need two observers are split into several runs.
 
 ### 2.2 Preparation
 
-1. Flash the sniffer firmware if the dongle runs something else ([README](../Tools/xn297l-sniffer/README.md) section 2.1).
-2. Find the serial port: `python Tools/xn297l-sniffer/extcap/xn297l_sniffer.py --list-ports`
+1. Flash the sniffer firmware if the dongle runs something else ([README](https://github.com/J0EK3R/ble-sniffer-firmware) section 2.1).
+2. Find the serial port: `python ble-sniffer-firmware/extcap/xn297l_sniffer.py --list-ports`
 3. Define the console command once per shell. The log keeps device time in microseconds; `-u`
    makes Python write unbuffered so that `| tee` shows lines immediately. `--show-bad` is always
    on so that frames with CRC errors (useful for timing) stay in the log:
 
 ```bash
 # run from the repository root; replace <PORT> (e.g. COM5 or /dev/ttyACM0)
-SNIFF="python -u Tools/xn297l-sniffer/extcap/xn297l_sniffer.py --print --show-bad --port <PORT>"
+SNIFF="python -u ble-sniffer-firmware/extcap/xn297l_sniffer.py --print --show-bad --port <PORT>"
 ```
 
 4. Run each capture as `$SNIFF <options> | tee R<run>-<handset>-<rate>.log` and stop it with
@@ -132,7 +132,7 @@ after the sync word (payload or automatic search margin of 32 bytes + 2 CRC + ex
 the address length in promiscuous mode); extra bytes 0 … 200; payload length 0 … 64 in the
 Wireshark dialog. `--no-scramble` exists but is not needed here.
 
-Wireshark display filters (from the [README](../Tools/xn297l-sniffer/README.md) section 3.2 and the Lua dissector): `xn297l.crc_ok == 1`,
+Wireshark display filters (from the [README](https://github.com/J0EK3R/ble-sniffer-firmware) section 3.2 and the Lua dissector): `xn297l.crc_ok == 1`,
 `xn297l.hdr.rssi > -85`, `xn297l.hdr.freq == 2411`, `xn297l.address == "8C:6C:DB:6E:0E"`,
 `xn297l.payload_len == 8`, `xn297l.hdr.timestamp` (device time column).
 
@@ -285,7 +285,7 @@ Mapping to the captures planned in [MK4.0-Remote.md](MK4.0-Remote.md) section 2.
 A sweep of 84 channels at 20 ms takes 1.7 s, so 120 s give about 70 sweeps; a beacon that is sent
 less often than about once per 1.7 s on one channel can be missed (use longer runs then).
 R2.0 is the noise reference: random 24-bit hits at -95 … -100 dBm without a valid CRC
-([README](../Tools/xn297l-sniffer/README.md) Status). Useful filters: `xn297l.crc_ok == 1`, `xn297l.hdr.rssi > -85`, `xn297l.hdr.freq == 2411`.
+([README](https://github.com/J0EK3R/ble-sniffer-firmware) Status). Useful filters: `xn297l.crc_ok == 1`, `xn297l.hdr.rssi > -85`, `xn297l.hdr.freq == 2411`.
 
 **Expected result / interpretation:**
 
@@ -310,7 +310,7 @@ is experimental, so a reply may be missed – the address-mode run R3.1 is the r
 **Hypotheses:** H2a: 5-byte address with a 2-byte ID in the payload. H2b: 4-byte common address with a 3-byte identity at the start of the payload.
 
 **Key statement (interpretation):** both give **bit-identical frames on air**. The CRC covers
-address and payload together, so a **passive sniffer cannot decide** (also stated in the [sniffer README](../Tools/xn297l-sniffer/README.md), open questions).
+address and payload together, so a **passive sniffer cannot decide** (also stated in the [sniffer README](https://github.com/J0EK3R/ble-sniffer-firmware), open questions).
 Supporting argument for H2b or a hybrid: an unbound receiver accepts the first handset of any
 identity, but an XN297L matches a full address; in the bind phase it can therefore only use the
 4 common bytes (`48 44 4B 03` on air); after binding it may switch to a 5-byte address, which is
@@ -426,7 +426,7 @@ and an MK4.0 device configured. With one dongle only one side can be observed at
 
 | Run | Observer | Options |
 |---|---|---|
-| R4.0 sanity (before the series, and after it) | app side (verified settings, [README](../Tools/xn297l-sniffer/README.md) Status) | `--mode address --address C1C2C3C4C5 --channels 2 --dwell 0 --payload-length 0 --rate ble1m` |
+| R4.0 sanity (before the series, and after it) | app side (verified settings, [README](https://github.com/J0EK3R/ble-sniffer-firmware) Status) | `--mode address --address C1C2C3C4C5 --channels 2 --dwell 0 --payload-length 0 --rate ble1m` |
 | R4.1 trial observer | handset side | `--mode address --address 8C034B4448 --channels 11 --dwell 0 --payload-length 5 --rate nrf1m` |
 
 R4.0 is expected to show Connect `AD .. 80 80 80 4F 52` and then Command `7D ..` telegrams, which
@@ -566,7 +566,7 @@ Copy the filled tables into [MK4.0-Remote.md](MK4.0-Remote.md). Keep **measured*
 ## 10. Appendix: settings audit
 
 Every distinct sniffer setting used in this document and where it exists in the tools
-(`Tools/xn297l-sniffer/`): `extcap/xn297l_sniffer.py` (`build_parser`, `extcap_config`, `configure`,
+(`ble-sniffer-firmware/`): `extcap/xn297l_sniffer.py` (`build_parser`, `extcap_config`, `configure`,
 `run_print`), `firmware/src/main.c` (`handle_command`), `firmware/src/radio.h` (limits).
 
 | Setting value used | Where it exists |

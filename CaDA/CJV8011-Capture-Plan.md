@@ -1,6 +1,6 @@
 # CaDA CJV8011 / CJV1010 – Capture plan for the 2.4 GHz radio link
 
-> Purpose: step-by-step measurement guide for the radio link between the [CJV8011](CJV8011.md) handset and the [CJV1010](CJV1010.md) receiver, mainly with the nRF52840 MDK USB dongle ([XN297L sniffer](../Tools/xn297l-sniffer/README.md) in raw mode, [nRF Sniffer for Bluetooth LE](../Tools/nrf-sniffer-ble/README.md)); SDR and logic analyzer as fallbacks.
+> Purpose: step-by-step measurement guide for the radio link between the [CJV8011](CJV8011.md) handset and the [CJV1010](CJV1010.md) receiver, mainly with the nRF52840 MDK USB dongle ([XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware) in raw mode, [nRF Sniffer for Bluetooth LE](../Tools/nrf-sniffer-ble/README.md)); SDR and logic analyzer as fallbacks.
 > Status: **stopped on 2026-11-15** (telegram decoded; assessment and open points in [CJV8011.md §3](CJV8011.md#3-control-by-smartphone-or-an-own-transmitter-assessment)) – session 0: R0.3, R0.4 done (no XN297L frames, C2 answered); R0.1, R0.2 (BLE) deferred. Session 1: R1.0 … R1.6 done – **handset found** on 2446 / 2466 MHz, 1 Mbps, repeating 32-byte block after an `AA` preamble (section 6.1); Session 2: R2.1 … R2.4 done – frame structure decoded: constant 512-bit header, then 64-bit codeword symbols (DSSS-like), operating channels 2406 / 2427 / 2446 / 2462 MHz, control state in symbol positions 14 … 17 (section 7.1); R2.5 … R2.7 done – complete frame (header + 30 symbols, 2440 chips), hopping order 2406 → 2427 → 2446 → 2462 MHz, cycle 33.6 ms (section 7.3); Session 4: R4.1 … R4.3 done – **telegram decoded**: 64-chip symbol = 4 bits, control state = two 4-bit direction masks (section 9.1). Session 3: R3.1, R3.2 done – handset ID in positions 8 … 13 (H1 `33A400`, H2 `572444`), automatic pairing after power-on via link frames, link ID `255111` from the receiver (section 8.1); R3.3a, R3.6 … R3.10 done – H2 gets the same link value `255111`, no explicit pairing needed, no receiver beacon; the supposed second codeword set was a 2-bit capture offset (section 8.5); unidentified weak frames after receiver power-on, next: R3.11 … R3.13. Results go to [CJV8011.md §2](CJV8011.md#2-radio-protocol).
 > Last updated: 2026-11-14 (raw mode of the console tool instead of the separate `raw.py` script)
 
@@ -69,9 +69,9 @@ probably not available:
 
 The firmware already supports this: the serial command `sync <hex>` takes any 3 … 5 bytes and
 captures up to 250 bytes MSB first, without whitening and without CRC check
-([serial protocol](../Tools/xn297l-sniffer/README.md#24-serial-protocol)). The console tool /
+([serial protocol](https://github.com/J0EK3R/ble-sniffer-firmware#24-serial-protocol)). The console tool /
 Wireshark extcap `xn297l_sniffer.py` (1.1.0) exposes this as **raw mode** (`--mode raw --sync
-<hex> --raw-length <n>`, [sync modes](../Tools/xn297l-sniffer/README.md#1-sync-modes)).
+<hex> --raw-length <n>`, [sync modes](https://github.com/J0EK3R/ble-sniffer-firmware#1-sync-modes)).
 
 ---
 
@@ -80,7 +80,7 @@ Wireshark extcap `xn297l_sniffer.py` (1.1.0) exposes this as **raw mode** (`--mo
 | Item | Needed for |
 |---|---|
 | nRF52840 MDK USB dongle | sessions 0 … 4 |
-| firmware **XN297L sniffer 1.1** ([Tools/xn297l-sniffer](../Tools/xn297l-sniffer/README.md)) | sessions 0 … 4 |
+| firmware **XN297L sniffer 1.1** ([ble-sniffer-firmware](https://github.com/J0EK3R/ble-sniffer-firmware)) | sessions 0 … 4 |
 | firmware **nRF Sniffer for BLE** ([Tools/nrf-sniffer-ble](../Tools/nrf-sniffer-ble/README.md)) | session 0 (R0.1, R0.2) |
 | CJV8011 handset **H1** (2 × AA, fresh), mark it; a 2nd handset **H2** if available | all sessions; H2 for R3.4 |
 | CJV1010 receiver **E1** (charged); a 2nd receiver **E2** if available | sessions 2 … 4; E2 for R3.5 |
@@ -96,7 +96,7 @@ firmware the session needs.
 Ctrl+C):
 
 ```bash
-RAW="python -u Tools/xn297l-sniffer/extcap/xn297l_sniffer.py --print --port <PORT> --mode raw"
+RAW="python -u ble-sniffer-firmware/extcap/xn297l_sniffer.py --print --port <PORT> --mode raw"
 # each run: $RAW <options> | tee R<run>.log
 $RAW --sync AAAAAA --raw-length 64 --channels 0-83 --dwell 50 --rate nrf1m | tee R1.1.log
 ```

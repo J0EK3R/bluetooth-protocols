@@ -34,7 +34,7 @@ proprietary 2.4 GHz frames (XN297L, raw mode for unknown chips).
 | Firmware | Tool | Used for |
 |---|---|---|
 | nRF Sniffer for Bluetooth LE 4.1.1 | [nrf-sniffer-ble](nrf-sniffer-ble/README.md) | BLE advertising and GATT connections, e.g. [MKH4.0](../MouldKing/MKH4.0.md) |
-| own Zephyr firmware | [xn297l-sniffer](xn297l-sniffer/README.md) | XN297L frames of the original handsets ([MK4.0](../MouldKing/MK4.0-Remote.md), [SCM8](../JieStar/SCM8-Remote.md)); raw mode for unknown chips ([CaDA CJV8011](../CaDA/CJV8011.md)) |
+| own Zephyr firmware | [ble-sniffer-firmware](https://github.com/J0EK3R/ble-sniffer-firmware) | XN297L frames of the original handsets ([MK4.0](../MouldKing/MK4.0-Remote.md), [SCM8](../JieStar/SCM8-Remote.md)); raw mode for unknown chips ([CaDA CJV8011](../CaDA/CJV8011.md)) |
 
 Both firmwares can be swapped at any time via the UF2 drive. How the stick is used to decode a new
 device: [Reverse-Engineering-Guide.md](Reverse-Engineering-Guide.md).

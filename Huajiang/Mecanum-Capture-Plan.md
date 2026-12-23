@@ -1,6 +1,6 @@
 # Huajiang Mecanum Chassis – Capture plan for the original remote control
 
-> Purpose: step-by-step measurement guide for the original 2.4 GHz remote control ([Mecanum-Remote.md](Mecanum-Remote.md), board `JF-LK03T-2.4G`) and the chassis receiver ([Mecanum.md](Mecanum.md), main board `JF-LK03R-2.4G`) with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md) (firmware 2.1, XN297L **and** BLE interface on the same dongle).
+> Purpose: step-by-step measurement guide for the original 2.4 GHz remote control ([Mecanum-Remote.md](Mecanum-Remote.md), board `JF-LK03T-2.4G`) and the chassis receiver ([Mecanum.md](Mecanum.md), main board `JF-LK03R-2.4G`) with the [XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware) (firmware 2.1, XN297L **and** BLE interface on the same dongle).
 > Status: **closed** (2026-12-02) – Q1 and Q4 answered, Q2 and Q5 partly, Q6 meaning known from the manual (telegram open), Q3, Q7 open. The remote transmits a
 > proprietary signal, most likely at 250 kbps, which the nRF52840 cannot demodulate; see the
 > [result](Mecanum-Remote.md#5-radio-parameters-measured), the [conclusion](Mecanum-Remote.md#6-conclusion) and the
@@ -57,7 +57,7 @@ result document ([Mecanum-Remote.md](Mecanum-Remote.md)); interpretations are ma
 Console command (run from the repository root, replace `<PORT>`, e.g. `COM5`):
 
 ```bash
-SNIFF="python -u Tools/xn297l-sniffer/extcap/xn297l_sniffer.py --print --show-bad --port <PORT>"
+SNIFF="python -u ble-sniffer-firmware/extcap/xn297l_sniffer.py --print --show-bad --port <PORT>"
 # each run: $SNIFF <options> | tee R<run>.log
 ```
 
@@ -146,7 +146,7 @@ During R1.2 … R1.4 switch the remote off and on every ~40 s. Wireshark filter:
 | R1.5c | R1.5a and R1.5b with `--rate nrf2m` | 2 x 120 s |
 
 Look for a channel with strong, regularly repeated captures whose first bytes are always the same – that is the sync
-word of the remote (see [sniffer README §1](../Tools/xn297l-sniffer/README.md#1-sync-modes), example:
+word of the remote (see [sniffer README §1](https://github.com/J0EK3R/ble-sniffer-firmware#1-sync-modes), example:
 [CaDA CJV8011 plan](../CaDA/CJV8011-Capture-Plan.md)).
 
 ---

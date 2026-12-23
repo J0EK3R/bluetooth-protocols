@@ -5,7 +5,7 @@ Descriptions of the radio / Bluetooth protocols of remote-controlled building-bl
 Two kinds of protocols are covered:
 
 - **BLE advertising** – the protocols used by smartphone apps (e.g. BrickController2): the phone sends the control telegrams as BLE advertising packets.
-- **Original 2.4 GHz remote controls** – the protocols of the vendors' own handsets, which transmit natively with an XN297L-compatible chip ([MK4.0 handset](MouldKing/MK4.0-Remote.md), [SCM8 handset](JieStar/SCM8-Remote.md)), captured with the [XN297L sniffer](Tools/xn297l-sniffer/README.md).
+- **Original 2.4 GHz remote controls** – the protocols of the vendors' own handsets, which transmit natively with an XN297L-compatible chip ([MK4.0 handset](MouldKing/MK4.0-Remote.md), [SCM8 handset](JieStar/SCM8-Remote.md)), captured with the [XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware).
 
 **Key finding:** on air both paths produce the same bytes. The app pre-computes a complete XN297L frame (preamble `71 0F 55`, scrambled address, payload and CRC-16) and pre-compensates the BLE whitening, so the bytes the phone transmits are exactly the bytes of a native XN297L frame – the same frame format the original handsets send. The receiver cannot tell the two apart at the frame layer; only frequency, address and telegram content differ. Details: [MK4.0 handset vs. app](MouldKing/MK4.0-Remote-vs-BLE.md), [XN297L](Chips/XN297L.md).
 
@@ -138,7 +138,7 @@ Plugs and sockets of the motor ports; overview in [Connectors/README.md](Connect
 |---|---|
 | [Tools/nRF52840-MDK-USB-Dongle.md](Tools/nRF52840-MDK-USB-Dongle.md) | <img src="Tools/img/nrf52840_mdk_usb_dongle.jpg" alt="" height="48"> nRF52840 MDK USB Dongle (makerdiary): the USB stick both capture tools run on |
 | [Tools/nrf-sniffer-ble](Tools/nrf-sniffer-ble/README.md) | nRF Sniffer for Bluetooth LE on the nRF52840 MDK USB Dongle: firmware backup and installation of the Wireshark capture tool – for BLE advertising and GATT connections |
-| [Tools/xn297l-sniffer](Tools/xn297l-sniffer/README.md) | XN297L sniffer: firmware for the nRF52840 MDK USB Dongle, Wireshark extcap and Lua dissector – receives XN297L frames (e.g. from original remote controls) and decodes address, payload and CRC; raw mode for unknown chips |
+| [ble-sniffer-firmware](https://github.com/J0EK3R/ble-sniffer-firmware) | XN297L sniffer: firmware for the nRF52840 MDK USB Dongle, Wireshark extcap and Lua dissector – receives XN297L frames (e.g. from original remote controls) and decodes address, payload and CRC; raw mode for unknown chips |
 | [Tools/Reverse-Engineering-Guide.md](Tools/Reverse-Engineering-Guide.md) | Guide: decoding the radio link of a new device together with an AI assistant – phases, sniffer settings, analysis techniques, pitfalls, checklist |
 | [Tools/Capture-Workflow.md](Tools/Capture-Workflow.md) | Capture workflow – human and AI: timed PowerShell runner for the sniffer console, one log per run, one ZIP for the analysis |
 
@@ -193,8 +193,7 @@ Plugs and sockets of the motor ports; overview in [Connectors/README.md](Connect
 │   ├── Reverse-Engineering-Guide.md # how to decode a new device together with an AI
 │   ├── Capture-Workflow.md          # timed PowerShell capture runs (human + AI)
 │   ├── img/             # photos of the dongle
-│   ├── nrf-sniffer-ble/ # nRF Sniffer for Bluetooth LE: firmware backup, installation notes
-│   └── xn297l-sniffer/  # nRF52840 dongle firmware, Wireshark extcap + Lua dissector
+│   └── nrf-sniffer-ble/ # nRF Sniffer for Bluetooth LE: firmware backup, installation notes
 └── MouldKing/
     ├── MK3.0.md
     ├── MK3.8.md

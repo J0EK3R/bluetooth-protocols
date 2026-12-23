@@ -1,6 +1,6 @@
 # JIESTAR SCM8 – Original 2.4 GHz Remote Control
 
-> Source: own captures with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md) (nRF52840 dongle), two SCM8 handsets (H1, H2) and one SCM8 receiver, 2026-11-13 … 14 (runs R1.a, R1.b, R2.1 … R2.4c, R3.1, R4.1, R4.2, R4.5 … R4.7 of the [capture plan](SCM8-Capture-Plan.md)).
+> Source: own captures with the [XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware) (nRF52840 dongle), two SCM8 handsets (H1, H2) and one SCM8 receiver, 2026-11-13 … 14 (runs R1.a, R1.b, R2.1 … R2.4c, R3.1, R4.1, R4.2, R4.5 … R4.7 of the [capture plan](SCM8-Capture-Plan.md)).
 > All values in this document are **measured**; interpretations are marked as such.
 > Last updated: 2026-11-14 (names from the operating instructions: series mode, A/B switching buttons)
 
@@ -304,7 +304,7 @@ mode, have not been measured.
 ## 6. Example frames
 
 Complete frames on air (MSB first, scrambled). They were reproduced **bit-exactly** with the
-reference model of the sniffer tests (`Tools/xn297l-sniffer/tests/test_decoder.py`, 5-byte address);
+reference model of the sniffer tests (`ble-sniffer-firmware/tests/test_decoder.py`, 5-byte address);
 the bind frame matches 2 of 2, the neutral control frame with B7 = `04` matches 22 of 22 captured frames.
 
 | Frame | Preamble | Address | Payload | CRC |

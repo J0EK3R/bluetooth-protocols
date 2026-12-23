@@ -14,7 +14,7 @@ real BLE peripherals and are controlled via a **GATT connection**.
 | <img src="img/mk3_image.png" alt="" height="48"> | [MK3.0.md](MK3.0.md) | MK3.0 module – BLE advertising, 2 analog channels (byte) + 2 on/off functions |
 | <img src="img/mk3_8_image.png" alt="" height="48"> | [MK3.8.md](MK3.8.md) | MK3.8 module – BLE advertising, 4 analog channels (nibble) + left/right |
 | <img src="img/mk4_image.png" alt="" height="48"> | [MK4.0.md](MK4.0.md) | MK4.0 receiver – BLE advertising, 4 analog channels (nibble) × 3 devices in one shared telegram; photos of housing and receiver board |
-| <img src="img/mk4_remote_front.png" alt="" height="48"> | [MK4.0-Remote.md](MK4.0-Remote.md) | original MK4.0 2.4 GHz handset – native XN297L frames, measured with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md): binding, channel hopping, telegram layout |
+| <img src="img/mk4_remote_front.png" alt="" height="48"> | [MK4.0-Remote.md](MK4.0-Remote.md) | original MK4.0 2.4 GHz handset – native XN297L frames, measured with the [XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware): binding, channel hopping, telegram layout |
 |  | [MK4.0-Remote-vs-BLE.md](MK4.0-Remote-vs-BLE.md) | layer-by-layer comparison of the original handset and the app (shared XN297L frame layer, different frequency, address and telegram format) |
 |  | [MK4.0-Capture-Plan.md](MK4.0-Capture-Plan.md) | measurement plan for the open questions of the MK4.0 handset (hypotheses, no results yet) |
 | <img src="img/mk5_image.png" alt="" height="48"> | [MK5.0.md](MK5.0.md) | MK5.0 tank module – BLE advertising, same telegrams as MK4.0: drive, turret, shot, turn + turret lock |

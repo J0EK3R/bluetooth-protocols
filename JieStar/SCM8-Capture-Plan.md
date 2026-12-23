@@ -1,6 +1,6 @@
 # JIESTAR SCM8 – Capture plan for the original handset
 
-> Purpose: step-by-step measurement guide for the original 2.4 GHz handset of the [JIESTAR SCM8](SCM8.md) with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md) and the [nRF Sniffer for Bluetooth LE](../Tools/nrf-sniffer-ble/README.md) (both on the nRF52840 MDK USB dongle).
+> Purpose: step-by-step measurement guide for the original 2.4 GHz handset of the [JIESTAR SCM8](SCM8.md) with the [XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware) and the [nRF Sniffer for Bluetooth LE](../Tools/nrf-sniffer-ble/README.md) (both on the nRF52840 MDK USB dongle).
 > Status: **in progress** – S1, S2 and S4 answered (bind phase: 2411 MHz only), S3, S5 and S6 partly (handset side of the telegram decoded, identity fixed); open: comparison with the 2nd handset H2 and binding (S5, new runs R2.4, R3.7, R3.8), port mapping (S6), device slot (S7), hopping order (S8), receiver response. Results in [SCM8-Remote.md](SCM8-Remote.md). Status per question: section 1, per session: section 3.
 > Last updated: 2026-11-14 (R4.8 added from the [operating instructions](SCM8-Manual.md))
 
@@ -50,7 +50,7 @@ marked as such.
 |---|---|
 | nRF52840 MDK USB dongle | all sessions |
 | firmware **nRF Sniffer for BLE** ([Tools/nrf-sniffer-ble](../Tools/nrf-sniffer-ble/README.md)) | session 0 (skipped, not needed) |
-| firmware **XN297L sniffer 1.1** ([Tools/xn297l-sniffer](../Tools/xn297l-sniffer/README.md)) | sessions 1 … 4 |
+| firmware **XN297L sniffer 1.1** ([ble-sniffer-firmware](https://github.com/J0EK3R/ble-sniffer-firmware)) | sessions 1 … 4 |
 | SCM8 handset **H1** = the handset measured so far (ID `22 5B`); mark it (sticker) | all sessions |
 | 2nd SCM8 handset **H2** (available since 2026-11-14) | R2.4, R3.7, R3.8 |
 | SCM8 receiver with battery | sessions 3, 4 |
@@ -64,7 +64,7 @@ firmware the session needs.
 Console command (run from the repository root, replace `<PORT>`, e.g. `COM5`):
 
 ```bash
-SNIFF="python -u Tools/xn297l-sniffer/extcap/xn297l_sniffer.py --print --show-bad --port <PORT>"
+SNIFF="python -u ble-sniffer-firmware/extcap/xn297l_sniffer.py --print --show-bad --port <PORT>"
 # each run: $SNIFF <options> | tee R<run>.log
 ```
 

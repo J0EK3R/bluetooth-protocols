@@ -10,7 +10,7 @@ advertising packets and can follow connections. This makes it the right tool for
 advertising based devices and for GATT devices such as the [MKH4.0](../../MouldKing/MKH4.0.md).
 
 It cannot receive raw XN297L frames, for example from original remote controls. For those,
-use the [XN297L sniffer](../xn297l-sniffer/README.md), which runs on the same dongle.
+use the [XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware), which runs on the same dongle.
 
 ---
 

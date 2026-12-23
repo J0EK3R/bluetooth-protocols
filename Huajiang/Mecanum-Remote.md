@@ -1,6 +1,6 @@
 # Huajiang Mecanum Chassis – Remote Control (Hardware and radio parameters)
 
-> Source: own photos of the closed and opened remote control (sections 1 … 4); button labels and meanings of the assembly and operation manual ([Mecanum-Manual.md](Mecanum-Manual.md)) in sections 2 and 4, marked "per manual"; captures of 2026-12-01 / 2026-12-02 with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md) (firmware 2.1, XN297L and BLE interface) for section 5. Part functions are interpretations unless stated otherwise.
+> Source: own photos of the closed and opened remote control (sections 1 … 4); button labels and meanings of the assembly and operation manual ([Mecanum-Manual.md](Mecanum-Manual.md)) in sections 2 and 4, marked "per manual"; captures of 2026-12-01 / 2026-12-02 with the [XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware) (firmware 2.1, XN297L and BLE interface) for section 5. Part functions are interpretations unless stated otherwise.
 > Status: **analysis closed** – radio parameters partly measured, frame format not decodable with the available tools (section 6).
 > Last updated: 2026-12-02
 
@@ -110,7 +110,7 @@ not described further.
 
 ## 5. Radio parameters (measured)
 
-Captures 2026-12-01 / 2026-12-02: nRF52840 dongle with the [XN297L sniffer](../Tools/xn297l-sniffer/README.md)
+Captures 2026-12-01 / 2026-12-02: nRF52840 dongle with the [XN297L sniffer](https://github.com/J0EK3R/ble-sniffer-firmware)
 firmware 2.1, console mode, remote 5 … 10 cm from the dongle, 2.4 GHz Wi-Fi off, always with a reference run with the
 remote switched off. Runs and settings: [capture plan §11](Mecanum-Capture-Plan.md#11-runs-done). Channel numbers are
 MHz − 2400.
