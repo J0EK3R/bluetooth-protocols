@@ -26,6 +26,7 @@
 | Message format | ASCII text `T` + length + command + payload + `W` |
 | Max. write size | ATT MTU can be raised (a controller should request 512; messages of up to 53 characters then fit into one write); 20-byte splitting stays valid |
 | Back channel | version, motor connection status / heartbeat, motor position, limits, "position move finished", "port stopped by the hub" |
+| Battery / charging | **not reported**: no command returns the battery level, the voltage or the charging state, and no notification carries them (not checked on an MKH4.0 while charging; checked on the [MKH6.0](MKH6.0.md#overview)) |
 
 The protocol is a plain ASCII command protocol on top of a "serial port" style GATT service. All numbers inside a message are hexadecimal digits.
 
