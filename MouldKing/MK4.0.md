@@ -237,7 +237,8 @@ The interpretation (XN297L, BLE channel 37) is derived and not documented in the
 
 | Platform | `headerOffset` | Explanation | Payload |
 |---|---|---|---|
-| Android | 15 | PDU header 2 + AdvA 6 + Flags 3 + AD length/type 2 + company ID 2 | 24 bytes manufacturer data |
+| Android, connectable | 15 | PDU header 2 + AdvA 6 + Flags 3 + AD length/type 2 + company ID 2 | 24 bytes manufacturer data |
+| Android, non-connectable | 12 | no Flags AD, see [XN297L §6.1](../Chips/XN297L.md#android-with-and-without-the-flags-field) | 24 bytes manufacturer data |
 | iOS | 13 | PDU header 2 + AdvA 6 + Flags 3 + AD length/type 2 | 26 bytes, as 16-bit service UUIDs |
 | Windows | 15 | like Android, payload starting at offset 3 | 27 bytes |
 

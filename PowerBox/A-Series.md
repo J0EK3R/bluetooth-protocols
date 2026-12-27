@@ -157,7 +157,7 @@ Same algorithm as for Mould King – see [MK4.0 §5](../MouldKing/MK4.0.md#5-enc
 | CRC | CRC-16/CCITT, init `0xFFFF`, over address + telegram (bit-reversed), little endian in the buffer |
 | Scrambling 1 | `CTX = 0x3F` (XN297L scrambler) over address + telegram + CRC |
 | Scrambling 2 | `CTX = 0x25` (BLE whitening, channel 37) over the whole buffer |
-| `headerOffset` / length | Android 15 / **18 bytes** (no padding), iOS 13 / **20 bytes** (padding `0x12, 0x13`), Windows 15 / 26 bytes (payload at offset 3) |
+| `headerOffset` / length | Android 15 (12 without Flags, see [XN297L §6.1](../Chips/XN297L.md#android-with-and-without-the-flags-field)) / **18 bytes** (no padding), iOS 13 / **20 bytes** (padding `0x12, 0x13`), Windows 15 / 26 bytes (payload at offset 3) |
 
 Result length before padding: Connect 18 bytes, Command 18 bytes. On Android the manufacturer data is exactly the XN297L frame; the AD length is `0x15` and the PDU length `0x1F`.
 

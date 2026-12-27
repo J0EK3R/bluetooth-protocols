@@ -192,7 +192,7 @@ Same algorithm as for Mould King (`CryptTools.GetRfPayload`, see [MK4.0 §5](../
 | CRC | CRC-16/CCITT, init `0xFFFF`, over address + telegram (bit-reversed), little endian in the buffer |
 | Scrambling 1 | `CTX = 0x3F` (XN297L scrambler) over address + telegram + CRC |
 | Scrambling 2 | **`CTX = 0x26`** = BLE whitening of advertising **channel 38** (2426 MHz) |
-| `headerOffset` / length | Android 15 / 24 bytes (exactly the frame, no padding), iOS 13 / 26 bytes (padding `0x18, 0x19`), Windows 15 / 27 bytes (frame at offset 3) |
+| `headerOffset` / length | Android 15 (12 without Flags, see [XN297L §6.1](../Chips/XN297L.md#android-with-and-without-the-flags-field)) / 24 bytes (exactly the frame, no padding), iOS 13 / 26 bytes (padding `0x18, 0x19`), Windows 15 / 27 bytes (frame at offset 3) |
 
 Frame length: 3 (preamble) + 3 (address) + 16 (telegram) + 2 (CRC) = 24 bytes. Because of `CTX = 0x26` the valid XN297L frame only appears on BLE channel 38, i.e. the car listens on 2426 MHz (same mechanism as the [JIESTAR SCM4](../JieStar/SCM4.md#special-feature-device-slot--ble-channel) device slots).
 
@@ -328,6 +328,17 @@ Rev2 uses **no** XN297L emulation:
 |---|---|
 | Android / Windows | manufacturer data with company ID `0xC200` + the 16 telegram bytes (default `ICaDAPlatformService.TryGetRfPayloadV2`) |
 | iOS | 26 bytes advertised as 13 16-bit service UUIDs: prefix `C0 00` + 16 telegram bytes + 8-byte random **session** (generated once per app start) |
+
+**The Flags field is required.** The Rev2 car only reacts when a 3-byte Flags AD (tested with `02 01 02`) precedes the manufacturer data. Whether the advertising is connectable does not matter (replayed telegrams, steering, two rounds):
+
+| Advertising type | Flags AD | Car reacts |
+|---|---|---|
+| connectable | yes | 2 of 2 |
+| non-connectable | yes | 2 of 2 |
+| connectable | no | 0 of 2 |
+| non-connectable | no | 0 of 2 |
+
+Android adds the Flags AD to connectable advertising only, so an Android sender has to advertise Rev2 telegrams connectable. It is not known whether the car checks the Flags themselves or reads the telegram at a fixed position in the packet.
 
 ---
 

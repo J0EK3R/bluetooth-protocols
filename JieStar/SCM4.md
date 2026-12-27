@@ -165,7 +165,7 @@ Same algorithm as for Mould King – see [MK4.0 §5](../MouldKing/MK4.0.md#5-enc
 | CRC | CRC-16/CCITT, init `0xFFFF`, over address + telegram (bit-reversed), little endian in the buffer |
 | Scrambling 1 | `CTX = 0x3F` (XN297L scrambler) over address + telegram + CRC |
 | Scrambling 2 | `CTX = 0x25` / `0x26` / `0x27` (BLE whitening of channel 37 / 38 / 39) over the whole buffer – **depends on the device slot** |
-| `headerOffset` / length | Android 15 / 24 bytes (padding `index + 1`), iOS 13 / 26 bytes (padding `0x12, 0x13, …`), Windows 15 / 27 bytes (payload at offset 3) |
+| `headerOffset` / length | Android 15 (12 without Flags, see [XN297L §6.1](../Chips/XN297L.md#android-with-and-without-the-flags-field)) / 24 bytes (padding `index + 1`), iOS 13 / 26 bytes (padding `0x12, 0x13, …`), Windows 15 / 27 bytes (payload at offset 3) |
 
 Result length before padding: Connect 18 bytes, Command 18 bytes.
 

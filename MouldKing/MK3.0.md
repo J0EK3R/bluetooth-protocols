@@ -169,7 +169,7 @@ Identical to the MK4.0 – see [MK4.0 §5](MK4.0.md#5-encoding-into-ble-advertis
 | CRC | CRC-16/CCITT, init `0xFFFF`, over address + telegram (bit-reversed), little endian in the buffer |
 | Scrambling 1 | `CTX = 0x3F` (XN297L scrambler) over address + telegram + CRC |
 | Scrambling 2 | `CTX = 0x25` (BLE whitening, channel 37) over the whole buffer |
-| `headerOffset` / length | Android 15 / 24 bytes (padding `index + 1`), iOS 13 / 26 bytes (padding `0x12, 0x13, …`), Windows 15 / 27 bytes |
+| `headerOffset` / length | Android 15 (12 without Flags, see [XN297L §6.1](../Chips/XN297L.md#android-with-and-without-the-flags-field)) / 24 bytes (padding `index + 1`), iOS 13 / 26 bytes (padding `0x12, 0x13, …`), Windows 15 / 27 bytes |
 
 Result length before padding: Connect 18 bytes, Command **18 bytes** (the Command telegram has only 8 bytes).
 
