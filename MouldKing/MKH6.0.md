@@ -231,7 +231,7 @@ All commands behave as described in [MKH4.0 section 4](MKH4.0.md#4-command-refer
 | `E` | version | hardware digit `6` (verified) |
 | `F` | stall protection | none; the answer is always `T017F1W` |
 
-No MKH6.0-only command is known. Ports E and F use the same commands and fields as ports A–D; there is no separate servo mode or port-specific command for any port (servo = `3` position messages plus limits, as on the [MKH4.0](MKH4.0.md#413-position-limits-and-servo-mode)). Framing (no checksum, reassembly across writes, unknown or malformed messages ignored without an answer), the missing command timeout, the stop on connection loss and the idle auto-off are as on the [MKH4.0](MKH4.0.md#2-sequence).
+No MKH6.0-only command is known. Ports E and F use the same commands and fields as ports A–D; there is no separate servo mode or port-specific command for any port (servo = `3` position messages plus limits, as on the [MKH4.0](MKH4.0.md#413-position-limits-and-servo-mode)). Framing (no checksum, reassembly across writes, unknown or malformed messages ignored without an answer), the missing command timeout and the idle auto-off are as on the [MKH4.0](MKH4.0.md#2-sequence). The behaviour on connection loss was not tested on the MKH6.0; on the MKH4.0 a running position move (`3`) continues to its target ([MKH4.0 section 2](MKH4.0.md#2-sequence)).
 
 ---
 

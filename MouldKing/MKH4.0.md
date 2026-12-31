@@ -169,14 +169,14 @@ The direction bit of the position command `3` has the opposite sense: bit 15 **s
 
 ## 4. Command reference
 
-> **Confidence:** commands `2`, `5`, `9`, `a`, `b`, `B`, `D`, `F` and the version / edition rule are derived, not verified on hardware (not tested on a real hub). Items marked (unverified) or (assumption) in the tables need hardware confirmation.
+> **Confidence:** commands `5`, `9`, `a`, `b`, `B`, `D`, `F` and the version / edition rule are derived, not verified on hardware (not tested on a real hub). Items marked (unverified) or (assumption) in the tables need hardware confirmation.
 
 ### 4.1 Overview of all known commands
 
 | Cmd | Request (controller → hub) | Response (hub → controller) | Function | Status |
 |---|---|---|---|---|
 | `1` | `T041AABBW` | `T01711W` | handshake; `AABB` is a constant, not an identifier; the answer payload is the device type (informational only) | used |
-| `2` | `T002W` | `T0072W` | disconnect request, followed by closing the BLE link | derived |
+| `2` | `T002W` | `T0072W` | disconnect request, followed by closing the BLE link | answer verified (2026-12-31, FW V1.1.0) |
 | `3` | `T303` + 4 × `SSSSPPPPPPPP` + `W` | no immediate answer; later `T027300W` (move finished) or `T02730xW` (port stopped), section 4.16 | move to absolute position (servo) | used |
 | `4` | `T144` + 4 × `FSSSS` + `W` | no immediate answer; `T02740xW` when the hub stops port x (section 4.16) | set speed of all 4 ports | used |
 | `5` | `T155` + 21 chars + `W` | `T0075W` | write the configuration blob (see `6`) | seen in the captures (end of calibration), not used by BC2 |
@@ -317,7 +317,7 @@ Note that the direction bit has the opposite sense to command `4` (here: set = p
 
 The hub sends no immediate answer. When the position move has finished, it sends **`T027300W`** (payload `00`, no port information). If the hub instead stops a port during the move (stall with the protection on, or no motor at the port), it sends `T02730xW` with the port bit x (`1`, `2`, `4`, `8`) of that port (section 4.16). On the MKH6.0 `T027300W` follows the `3` messages (50 ms to about 1.3 s), also when the target is dropped, so it means "processed" rather than "target reached" there; with several ports in one message it does not show which port is done ([MKH6.0 section 3.2](MKH6.0.md#32-3--move-to-position)). On the MKH4.0 (2026-12-31, FW V1.1.0) `T027300W` came 0.18 s after the `3` message in both short moves (about 148500 units), 30 ms and 60 ms after a position reading that was still at the start. At the measured speed the move itself takes at least 0.1 s, so the notification probably does not mark the arrival at the target there either. In the long moves (targets 7.9 to 12.2 million units away) it was not seen while the link was up (up to 3.6 s), nor after the cancelling by a `4` message; every long move was cancelled or lost its link before the target, so whether a notification follows at the end of a long move is open. To detect the arrival, read the position with `A`.
 
-> **MKH6.0 position rules (untested on the MKH4.0):** on the MKH6.0 (firmware V1.1.1) port F executes a `3` target only if it is higher than the last port-F target; lower or equal targets are dropped but become the new reference, an idle field does not change the reference, a `4` message resets it, and a dropped target only becomes the reference after a processing window that grows with the distance and with a lower speed field (a `3` message inside the window replaces it). A pre-message with a lower target and full port-F speed, followed by the real target at least 500 ms later, works around it. Details and the workaround: [MKH6.0 sections 3.2.1 and 3.2.2](MKH6.0.md#321-position-rules-of-port-f). These rules were observed on port F of the MKH6.0 only; whether the MKH4.0 (e.g. its last port D) behaves the same is untested.
+> **MKH6.0 position rules (not seen on port A of the MKH4.0, port D untested):** on the MKH6.0 (firmware V1.1.1) port F executes a `3` target only if it is higher than the last port-F target; lower or equal targets are dropped but become the new reference, an idle field does not change the reference, a `4` message resets it, and a dropped target only becomes the reference after a processing window that grows with the distance and with a lower speed field (a `3` message inside the window replaces it). A pre-message with a lower target and full port-F speed, followed by the real target at least 500 ms later, works around it. Details and the workaround: [MKH6.0 sections 3.2.1 and 3.2.2](MKH6.0.md#321-position-rules-of-port-f). These rules were observed on port F of the MKH6.0 only; on the MKH4.0 (2026-12-31, FW V1.1.0) port A executed targets lower than its previous target, so the rule did not show there. Its last port D is untested.
 
 Examples (BC2 scale 1650 units/degree, i.e. 90° = 148500 = `0x00024414`):
 
@@ -350,7 +350,7 @@ Sets the current position of the selected port(s) as zero (position counter 0 at
 
 ```
 → T002W
-← T0072W                answer 72, empty payload
+← T0072W                answer 72, empty payload (verified 2026-12-31, FW V1.1.0)
 ```
 
 Announces the disconnect. The controller closes the BLE link afterwards.
@@ -478,7 +478,7 @@ if __name__ == "__main__":
 | `T01F0W` | controller → hub | `F`, `0` → stall protection off (constructed) |
 | `T02A01W` / `T0A7A1-00336153W` | request / response | `7A`, `1-00336153` → A at −3367251 |
 | `T02804W` / `T027800W` | request / response | `78`, `00` |
-| `T002W` / `T0072W` | request / response | `72`, empty payload → disconnect (response constructed) |
+| `T002W` / `T0072W` | request / response | `72`, empty payload → disconnect |
 | `T00BW` / `T487B+000186A0-000186A0+000186A0-000186A0+000186A0-000186A0+000186A0-000186A0W` | request / response | `7B`, 8 items of sign + hex8, per port maximum then minimum (constructed) |
 | `T14901+000186A0-000186A0W` | controller → hub | `9`, limits +100000 / −100000 on port A (constructed, unverified) |
 | `T0Ba04+00000000W` | controller → hub | `a`, value 0 for port C (constructed, unverified) |
@@ -598,7 +598,7 @@ The hub and matching motors are available from Storfinger Modellspielwaren, a Ge
 - Meaning of the configuration blob (commands `5` / `6`), of its prefix `0B0100030003`, and the answer payload of `5`.
 - Range of the motor strength in command `b` (assumed percent 0–100), and semantics of command `a`.
 - Exact trigger timing of `T02730xW` / `T02740xW` (section 4.16), and why the original app's captures show `T0274…W` about every 90 ms.
-- Whether the MKH6.0 port-F position rules ([MKH6.0 section 3.2.1](MKH6.0.md#321-position-rules-of-port-f)) also apply to the MKH4.0 (needs a servo motor on port D, and on A–C for comparison).
+- Whether the MKH6.0 port-F position rules ([MKH6.0 section 3.2.1](MKH6.0.md#321-position-rules-of-port-f)) also apply to port D of the MKH4.0 (needs a servo motor on port D). Port A accepted lower targets (section 4.9); ports B and C are untested.
 - Whether command `8` accepts a bitmask with more than one port (`A` does, verified on MKH6.0), and whether `A` does so on the MKH4.0 too.
 - The exact idle auto-off time (about 30 minutes, section 2).
 - Whether writes with response are accepted on `0xAE3B`.
