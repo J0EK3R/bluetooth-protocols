@@ -1,7 +1,7 @@
 # Mould King MKH6.0 – Bluetooth Protocol
 
 > Source: own analysis; derived from the [MKH4.0](MKH4.0.md) protocol and BrickController2 behaviour, **tested on a real MKH6.0 on 2026-12-19** (firmware V1.1.1, advertised name `YX-0227X6`, motors on ports A and B, C–F empty), **retested on 2026-12-20** (Android, same hub, motors on ports E and F, A–D empty).
-> Last updated: 2026-12-20
+> Last updated: 2026-12-31
 
 > **Not to be confused with the [MK6.0](MK6.0.md) module.** The MKH6.0 is a hub with a **GATT connection**, an ASCII text protocol, service `0xAE3A` and the device name prefix `YX-02` / `YX-06`. The MK6.0 is controlled via **BLE advertising** (XN297L-style telegrams, 6 channels × 3 devices). The names "H6.0" and "MK6.0" refer to different products.
 
@@ -41,7 +41,7 @@ The hub is recognised by the advertised **name prefix** (suffix and RSSI are irr
 |---|---|
 | `YX-02` (verified on hardware, 2026-12-19: `YX-0227X6`) | MKH6.0 |
 | `YX-06` (unverified on hardware) | MKH6.0, second variant (same protocol) |
-| `YX-01`, `YX-05` (unverified on hardware) | [MKH4.0](MKH4.0.md#11-identification) |
+| `YX-01` (verified on hardware, 2026-12-31), `YX-05` (unverified on hardware) | [MKH4.0](MKH4.0.md#11-identification) |
 
 After connecting, the hardware digit `6` in the answer to `E` confirms the model (verified: `T067E610011W`).
 

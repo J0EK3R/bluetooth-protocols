@@ -1,7 +1,7 @@
 # Mould King MKH4.0 – Bluetooth Protocol
 
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) (branch `feature/MKH4.0`) – `DeviceManagement/MouldKing/MKH4.cs`, `MouldKingDeviceManager.cs` and the commit history of `MKH4.cs` (the comments there quote BLE captures of the original Mould King app).
-> Last updated: 2026-12-20
+> Last updated: 2026-12-31
 
 <img src="img/mkh4_housing_perspective.png" alt="Mould King MKH4.0 hub" height="180">
 
@@ -59,7 +59,7 @@ The hub is recognised by the **advertised device name prefix** (the suffix is ir
 
 | Name prefix | Hub |
 |---|---|
-| `YX-01` (unverified on hardware) | MKH4.0 (this document) |
+| `YX-01` (verified on hardware, 2026-12-31, FW V1.1.0) | MKH4.0 (this document) |
 | `YX-05` (unverified on hardware) | MKH4.0, second variant (same protocol) |
 | `YX-02` (verified on MKH6.0 hardware, 2026-12-19), `YX-06` (unverified on hardware) | MKH6.0, 6-port hub, see [MKH6.0](MKH6.0.md) |
 
@@ -101,16 +101,16 @@ Stop: T14400000000000000000000W, T002W (disconnect request), close the BLE link
 - **Timing:** the handshake `1` is resent every 1 s (up to about 3 attempts). Other requests are repeated every 2–3 s with a timeout of about 6 s. A request with command `X` is answered by a notification with command `7X`. Rapid repeats about every **30 ms** (9 to 11 times until the answer arrived) are seen in the captures; much slower retries (1–3 s) are sufficient (assumption).
 - **ACK:** the original app writes a single byte **`0x01`** (not a `T…W` message) to `0xAE3B` after **every** notification it receives. The hub's command parser does not evaluate it: any characters before a `T` are discarded (section 3.1). Sending it is harmless, omitting it does not change the command handling.
 - **Heartbeat / connection loss:** `C` (motor connection status, section 4.4) is polled periodically (about every 1 s to 5 s). Besides the unplugged motors it shows that the link is still alive.
-- **No command timeout:** a speed set with `4` stays active as long as the BLE connection is up; the hub does not stop a motor because no new message arrives. A motor stops on a new `4` / `3` message, when the hub stops the port itself (stall or missing motor, section 4.16), when the BLE connection is lost, or by the idle auto-off. A lost "stop" message on a working connection therefore leaves a motor running.
-- **Connection loss:** the outputs are switched off when the BLE connection drops (also without a stop message).
+- **No command timeout:** a speed set with `4` stays active as long as the BLE connection is up; the hub does not stop a motor because no new message arrives. A motor stops on a new `4` / `3` message, when the hub stops the port itself (stall or missing motor, section 4.16), or by the idle auto-off; for the loss of the BLE connection see the next item. A lost "stop" message on a working connection therefore leaves a motor running.
+- **Connection loss:** the hub does **not** stop a running position move (`3`) when the BLE connection ends; the motor runs on to its target. Measured 2026-12-31 (FW V1.1.0, port A, move speed `0x4FFF`), position read after reconnecting: after a disconnect without a stop message (two runs) and after a radio loss (controller's Bluetooth adapter switched off, one run) the motor stood at its target (within about 1000 units), although the link had ended up to about 10 million units before it. The controller cannot stop such a move without a new connection. That a motor running with a speed message (`4`) is switched off when the connection drops is **unverified** (not tested on the MKH4.0).
 - **Idle auto-off:** after about 30 minutes without activity the hub switches its outputs off (approximate; the exact time was not measured on hardware).
-- **Disconnect:** a controller sends `T002W` (answer `T0072W`, command `72` with an empty payload) and then closes the BLE link. No stop-all message is sent before it, so BC2's all-zero speed message before disconnecting (section 2.1) is the safer behaviour.
+- **Disconnect:** a controller sends `T002W` (answer `T0072W`, command `72` with an empty payload) and then closes the BLE link. No stop-all message is sent before it, so BC2's all-zero speed message before disconnecting (section 2.1) is the safer behaviour: it also cancels a running position move (section 4.8), which would otherwise continue after the link is closed. Whether `T002W` alone stops a move was not tested.
 - **Position counter:** the encoder position counter of each port is **volatile**. After a power cycle it starts at 0 at the current shaft position (verified by test: the same target moves the motor again after a power cycle). Confirmed on the test bench (2026-12-19, FW V1.1.2, XL motor on port B, position read with command `A`, two runs): before the power cycle the counter read +147540 / −148227 units (≈ ±90°), right after power-on +53 / −769 units (< 0.5°) with the shaft unmoved, and a servo connect with center 0° did not move the motor. Command `8` resets it to 0 at the current position.
 
 ### 2.1 Implementation notes (BrickController2, not part of the protocol)
 
 - Requests are repeated up to 20 times every 40 ms.
-- The output loop runs every 10 ms and sends speed (`4`) and position (`3`) messages only when values changed. As a safety net the last speed values are resent after 1 s without a change (with servo ports only while a motor is running, because a `4` message may cancel a running position move).
+- The output loop runs every 10 ms and sends speed (`4`) and position (`3`) messages only when values changed. As a safety net the last speed values are resent after 1 s without a change (with servo ports only while a motor is running, because a `4` message cancels a running position move, section 4.8).
 - Speeds are scaled from −1…1 to −`0x7FFF`…`0x7FFF`; servo positions use **1650 units per degree** (594000 per revolution, measured with an MK+ motor) and a move speed of 0.625 (`0x4FFF`, the value of the original app).
 - Servo center = zero of the volatile counter + configured base angle. "Center here" (auto calibration) sends `T028XXW` and makes the current shaft position the center.
 - Before disconnecting, BC2 sends an all-zero speed message (best effort, 500 ms timeout).
@@ -235,7 +235,7 @@ Below the minimum, a firmware update is recommended (a controller may show a war
 ← T027C02W              02 = port B not connected
 ```
 
-Payload = motor bitmask (section 3.3), **bit set = port not usable**: no motor connected at that port (verified on MKH6.0, 2026-12-19: `T027C3CW` with motors on A and B only; not yet checked on a current MKH4.0), or the port has been stopped by the hub after a stall (section 4.16). `00` = all four ports connected, `0F` = none. The command is also polled periodically as a heartbeat (section 2).
+Payload = motor bitmask (section 3.3), **bit set = port not usable**: no motor connected at that port (verified on MKH6.0, 2026-12-19: `T027C3CW` with motors on A and B only; and on the MKH4.0, 2026-12-31, FW V1.1.0: `T027C0CW` with motors on A and B only), or the port has been stopped by the hub after a stall (section 4.16). `00` = all four ports connected, `0F` = none. The command is also polled periodically as a heartbeat (section 2).
 
 ### 4.5 `6` – read configuration blob
 
@@ -292,7 +292,8 @@ Examples:
 | `T14403FFF000000BFFF00000W` | A half forward, C half reverse |
 
 - The hub sends no immediate answer. `T02740xW` reports that the hub has stopped port x (section 4.16).
-- The hub keeps the values until the next `4` message; there is no timeout (section 2). A `4` message may cancel a running position move (`3`). On the MKH6.0 every `4` message (also the all-zero stop message) cancels a running position move (verified on ports E and F, see [MKH6.0 section 3.1](MKH6.0.md#31-4--set-speed)); not tested on the MKH4.0.
+- The hub keeps the values until the next `4` message; there is no timeout (section 2).
+- **A `4` message cancels a running position move (`3`)**, also when it drives another port. Measured 2026-12-31 (FW V1.1.0, one run per test unless noted): an all-zero message stopped a move of port A within about 0.7 s, the motor kept its position; a message that switched on port B (`T1440000003FFF0000000000W`) cancelled the move of port A as well (two runs). The hub does not resume the move, the controller has to send the target again. On the MKH6.0 every `4` message (also the all-zero stop message) cancels a running position move (verified on ports E and F, see [MKH6.0 section 3.1](MKH6.0.md#31-4--set-speed)).
 
 ### 4.9 `3` – move to position (servo)
 
@@ -310,7 +311,11 @@ Payload: 4 × 12 characters = 48 (`0x30`), always all four ports. Total message 
 
 Note that the direction bit has the opposite sense to command `4` (here: set = positive).
 
-The hub sends no immediate answer. When the position move has finished, it sends **`T027300W`** (payload `00`, no port information). If the hub instead stops a port during the move (stall with the protection on, or no motor at the port), it sends `T02730xW` with the port bit x (`1`, `2`, `4`, `8`) of that port (section 4.16). On the MKH6.0 `T027300W` follows the `3` messages (50 ms to about 1.3 s), also when the target is dropped, so it means "processed" rather than "target reached" there; with several ports in one message it does not show which port is done ([MKH6.0 section 3.2](MKH6.0.md#32-3--move-to-position)); not checked on the MKH4.0.
+**Idle fields stop a running motor:** a `3` message with the idle field `8000` + `00000000` for a port stops that port if it is running with a `4` message (measured 2026-12-31, FW V1.1.0, one run: B running with `4`, then a target for A with B idle: A moved, B stopped). Because a `4` message in turn cancels a position move (section 4.8), speed control on one port and position control on another cannot run at the same time with these plain messages.
+
+**Move speed:** with the speed field `0x4FFF` a move ran at about 1.27 million units/s in both directions (measured 2026-12-31, FW V1.1.0, port A, position polled with `A`).
+
+The hub sends no immediate answer. When the position move has finished, it sends **`T027300W`** (payload `00`, no port information). If the hub instead stops a port during the move (stall with the protection on, or no motor at the port), it sends `T02730xW` with the port bit x (`1`, `2`, `4`, `8`) of that port (section 4.16). On the MKH6.0 `T027300W` follows the `3` messages (50 ms to about 1.3 s), also when the target is dropped, so it means "processed" rather than "target reached" there; with several ports in one message it does not show which port is done ([MKH6.0 section 3.2](MKH6.0.md#32-3--move-to-position)). On the MKH4.0 (2026-12-31, FW V1.1.0) `T027300W` came 0.18 s after the `3` message in both short moves (about 148500 units), 30 ms and 60 ms after a position reading that was still at the start. At the measured speed the move itself takes at least 0.1 s, so the notification probably does not mark the arrival at the target there either. In the long moves (targets 7.9 to 12.2 million units away) it was not seen while the link was up (up to 3.6 s), nor after the cancelling by a `4` message; every long move was cancelled or lost its link before the target, so whether a notification follows at the end of a long move is open. To detect the arrival, read the position with `A`.
 
 > **MKH6.0 position rules (untested on the MKH4.0):** on the MKH6.0 (firmware V1.1.1) port F executes a `3` target only if it is higher than the last port-F target; lower or equal targets are dropped but become the new reference, an idle field does not change the reference, a `4` message resets it, and a dropped target only becomes the reference after a processing window that grows with the distance and with a lower speed field (a `3` message inside the window replaces it). A pre-message with a lower target and full port-F speed, followed by the real target at least 500 ms later, works around it. Details and the workaround: [MKH6.0 sections 3.2.1 and 3.2.2](MKH6.0.md#321-position-rules-of-port-f). These rules were observed on port F of the MKH6.0 only; whether the MKH4.0 (e.g. its last port D) behaves the same is untested.
 
@@ -376,7 +381,7 @@ Sets the motor strength (stall force) as a percentage, `VV` = hex2 (assumption: 
 
 | Notification | Meaning |
 |---|---|
-| `T027300W` | position move of a `3` command finished. Payload `00`, it does not identify the port. On the MKH6.0 it follows the `3` messages, also dropped ones ([MKH6.0 section 3.2](MKH6.0.md#32-3--move-to-position)). |
+| `T027300W` | position move of a `3` command finished. Payload `00`, it does not identify the port. On the MKH6.0 it follows the `3` messages, also dropped ones ([MKH6.0 section 3.2](MKH6.0.md#32-3--move-to-position)); for the timing on the MKH4.0 see section 4.9. |
 | `T02730xW` | a position move of port x was ended by the hub: the motor was blocked (stall protection on) or no motor is connected. x = port bit (`1` = A, `2` = B, `4` = C, `8` = D). |
 | `T02740xW` | the speed output of port x was stopped by the hub, for the same reasons as `T02730xW` (blocked motor or no motor), x = port bit. Example `T027408W` = port D. A stopped port also shows up as a set bit in `C` (section 4.4). In the original app's captures `T0274…W` was seen about every 90 ms during speed control (the trigger there is not known); on the MKH6.0 `T027401W` was seen for port A without a motor, and none for driven ports E and F with motors ([MKH6.0 section 3.1](MKH6.0.md#31-4--set-speed)). |
 | `T017b1W` | answer to `b` (section 4.15). |
@@ -588,7 +593,7 @@ The hub and matching motors are available from Storfinger Modellspielwaren, a Ge
 ## 8. Open questions
 
 - Full name and piece count of model 17025 (only "excavator" in the MK+ app), and whether 17036, 17044 and 13181 (MK Plus models according to the Mould King FAQ) also contain the MKH4.0.
-- Which name prefix real hubs advertise (`YX-01` vs. `YX-05`), and whether the minimum editions (6 / 12) are correct.
+- Whether real hubs advertise the name prefix `YX-05` (`YX-01` is verified), and whether the minimum editions (6 / 12) are correct.
 - Polarity of the speed flag digit in command `4` (assumed `1` = limit enabled).
 - Meaning of the configuration blob (commands `5` / `6`), of its prefix `0B0100030003`, and the answer payload of `5`.
 - Range of the motor strength in command `b` (assumed percent 0–100), and semantics of command `a`.
@@ -597,7 +602,8 @@ The hub and matching motors are available from Storfinger Modellspielwaren, a Ge
 - Whether command `8` accepts a bitmask with more than one port (`A` does, verified on MKH6.0), and whether `A` does so on the MKH4.0 too.
 - The exact idle auto-off time (about 30 minutes, section 2).
 - Whether writes with response are accepted on `0xAE3B`.
-- Polarity of the `C` mask on current MKH4.0 hubs (bit set = no motor verified on MKH6.0).
+- Whether a motor running with a `4` message stops when the BLE connection drops (section 2).
+- Whether `T027300W` follows at the end of a long position move (section 4.9).
 - Details of the firmware-update mode (`D`).
 - Whether the `JL` / `BP2A835-28A2` is really a JieLi BLE chip (no datasheet), and what the `PAN2025D50X` does in the GATT mode (the board carries only one antenna, at the `PAN2025D50X`).
 - Pin assignment of the output headers and of the three battery pads (red / white / black; not measured).
