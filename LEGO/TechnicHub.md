@@ -1,7 +1,7 @@
 # LEGO Technic Hub (88012) – Bluetooth Protocol
 
 > Source: official [LEGO Wireless Protocol 3.0.00 documentation](https://lego.github.io/lego-ble-wireless-protocol-docs/) (LWP3); [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) (branch `main`, LEGO code identical to upstream `vicocz/default`) – `DeviceManagement/TechnicHubDevice.cs`, `ControlPlusDevice.cs`, `Lego/WirelessProtocolBasedDevice.cs`, `Lego/LegoDeviceManager.cs`, `Lego/Lego.cs`, `Protocols/LegoWirelessProtocol.cs`, `UI/Controls/Devices/TechnicHubChannelSelectorView.xaml` and `BrickController2.Tests/DeviceManagement/Lego/LegoDeviceManagerTests.cs`; hub-specific port and IO type IDs that the LWP3 document does not list: [sharpbrick/docs](https://github.com/sharpbrick/docs) (`hubs/technicmediumhub.md`, `README.md`, `devices/*.md`) and [node-poweredup](https://github.com/nathankellenicki/node-poweredup) (`src/hubs/technicmediumhub.ts`, `src/consts.ts`); hardware: [LEGO product page 88012](https://www.lego.com/product/technic-hub-88012), [Brickset 88012-1](https://brickset.com/sets/88012-1/Technic-Hub), [Pybricks Technic Hub API](https://docs.pybricks.com/en/latest/hubs/technichub.html).
-> Last updated: 2026-11-29
+> Last updated: 2027-01-02
 
 <img src="img/technichub_render.png" alt="LEGO Technic Hub (own 3D render, top view)" height="180"> <img src="img/technichub_render_iso.png" alt="LEGO Technic Hub (own 3D render, 3/4 view)" height="180">
 
@@ -110,6 +110,7 @@ advertisement), not by manufacturer data.
 | `00001623-1212-EFDE-1623-785FEABCD123` (LEGO Hub Service) | `00001624-1212-EFDE-1623-785FEABCD123` (LEGO Hub Characteristic) | write without response, notify (LWP3) | **all** LWP3 messages in both directions |
 | `00001625-1212-EFDE-1623-785FEABCD123` (LEGO Hub Boot Loader Service) | `00001626-1212-EFDE-1623-785FEABCD123` | write, notify | firmware update only (boot-loader mode), not used for control |
 
+- In boot-loader mode the hub advertised a different Bluetooth address than with the LEGO firmware (one byte differed; observed 2026-12-27), so a controller that stored the hub's address does not see it as the same device in that mode.
 - The controller enables notifications on `0x1624` (CCCD) right after service discovery; all upstream messages (hub → controller)
   arrive as notifications on that characteristic.
 - BrickController2 (`WirelessProtocolBasedDevice.ValidateServicesAsync`) looks for exactly this service / characteristic and
@@ -202,7 +203,7 @@ and accepts answers with operation `0x06`:
 
 Version decoding (BC2 `GetVersionString`, matches the LWP3 version number encoding `0MMM mmmm` `bbbbbbbb` `BBBBBBBB BBBBBBBB`):
 major = `v3 >> 4`, minor = `v3 & 0x0F`, bug fix = BCD `v2`, build = BCD `v1 v0`. Example: `v0..v3` = `00 00 00 11` → `1.1.0.0`
-(illustrative value). BC2 displays the battery level with the unit "%".
+(value reported by a Technic Hub with the LEGO firmware 1.1.00.0000, checked 2026-12-27). BC2 displays the battery level with the unit "%".
 
 ### 4.2 Hub Attached I/O (`0x04`)
 
