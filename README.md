@@ -56,7 +56,7 @@ Same radio layer as Mould King (BLE advertising → XN297L frame, manufacturer I
 | Image | Document | Device | Channels | Connect / Command identifiers |
 |---|---|---|---|---|
 | <img src="JieStar/img/jiestarscm4_image.png" alt="" height="48"> | [JieStar/SCM4.md](JieStar/SCM4.md) | SCM4 Smart Creative Module | 4 analog (nibble) × 3 devices, slot = BLE channel 37/38/39 | `A4…5B` / `40…BF` |
-| <img src="JieStar/img/jiestarscm8_image.png" alt="" height="48"> | [JieStar/SCM8.md](JieStar/SCM8.md) | SCM8 Smart Creative Module | 8 analog (nibble) × 3 devices, telegram per device | `A4…5B` / `41…43` |
+| <img src="JieStar/img/jiestarscm8_image.png" alt="" height="48"> | [JieStar/SCM8.md](JieStar/SCM8.md) | SCM8 Smart Creative Module | 8 analog (nibble) × 3 devices, telegram per device; [operating instructions summary](JieStar/SCM8-Manual.md) | `A4…5B` / `41…43` |
 | <img src="JieStar/img/scm8_remote_front.png" alt="" height="48"> | [JieStar/SCM8-Remote.md](JieStar/SCM8-Remote.md) | SCM8 original 2.4 GHz handset (native XN297L, captured with the XN297L sniffer) | 4 analog (byte) + 2 further bytes, 1 receiver, binding | bind on 2411 MHz, hopping 2416/2433/2450/2469 MHz; [capture plan](JieStar/SCM8-Capture-Plan.md) for the open questions |
 
 ### PowerBox
@@ -155,20 +155,25 @@ Plugs and sockets of the motor ports; overview in [Connectors/README.md](Connect
 │   ├── img/
 │   └── models/          # own 3D models (glTF binary) for the 3D viewer
 ├── Chips/
-│   └── XN297L.md
+│   ├── XN297L.md
+│   ├── …                # one document per IC found on the device boards
+│   └── img/
 ├── Connectors/
 │   ├── PF.md            # LEGO Power Functions plug
 │   ├── MouldKing-H.md   # Mould King H port (MKH4.0 / MKH6.0)
-│   └── img/
+│   ├── img/
+│   └── models/          # own 3D models (glTF binary) for the 3D viewer
 ├── JieStar/
 │   ├── SCM4.md
 │   ├── SCM8.md
 │   ├── SCM8-Remote.md
+│   ├── SCM8-Manual.md
 │   ├── SCM8-Capture-Plan.md
 │   ├── img/
 │   └── models/          # own 3D models (glTF binary) for the 3D viewer
 ├── LEGO/
 │   ├── TechnicHub.md
+│   ├── WeDo2.md
 │   ├── img/
 │   └── models/          # own 3D models (glTF binary) for the 3D viewer
 ├── PowerBox/
@@ -193,7 +198,8 @@ Plugs and sockets of the motor ports; overview in [Connectors/README.md](Connect
 │   ├── Reverse-Engineering-Guide.md # how to decode a new device together with an AI
 │   ├── Capture-Workflow.md          # timed PowerShell capture runs (human + AI)
 │   ├── img/             # photos of the dongle
-│   └── nrf-sniffer-ble/ # nRF Sniffer for Bluetooth LE: firmware backup, installation notes
+│   ├── nrf-sniffer-ble/ # nRF Sniffer for Bluetooth LE: firmware backup, installation notes
+│   └── xn297l-sniffer/  # pointer to the ble-sniffer-firmware repository
 └── MouldKing/
     ├── MK3.0.md
     ├── MK3.8.md

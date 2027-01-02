@@ -20,6 +20,7 @@ The XN297LBW photo is a product photo (see credits); all other photos are cut ou
 | `cp2303c_chip.jpg` | CP2303C / C006484 / 2125, XC5 board | [CP2303C.md](../CP2303C.md) |
 | `sa8321_chip.jpg` | SA8321 / 419, MKH4.0 board | [SA8321.md](../SA8321.md) |
 | `sa8317e_chip.jpg` | SA8317E / 344, SCM8 board | [SA8317E.md](../SA8317E.md) |
+| `sa8302_chip.jpg` | SA8302 / 6012, Mecanum main board | [SA8302.md](../SA8302.md) |
 | `mx616_chip.jpg` | MX616 / 2115H, CJV1010 board, rotated by 180° | [MX616.md](../MX616.md) |
 | `mx6208_chip.jpg` | MX6208 / 313ABH, XC5 board | [MX6208.md](../MX6208.md) |
 | `cc1130t_chip.jpg` | CC1130T / L1D0C281, MK4.0 board, rotated by 90° | [CC1130T.md](../CC1130T.md) |

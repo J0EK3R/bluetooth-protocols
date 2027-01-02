@@ -15,3 +15,4 @@ pin assignment and signals (one page per connector type). Overview: [../README.m
 | Folder | Content |
 |---|---|
 | [img/](img/README.md) | plug photos and contact-layout drawings used by these documents |
+| [models/](models/README.md) | own 3D models of the PF and H plugs (glTF binary, shown in the <a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/" target="_blank" rel="noopener">3D viewer</a>) |

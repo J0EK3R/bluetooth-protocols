@@ -17,3 +17,4 @@ telegrams appear as XN297L frames, the same radio layer as Mould King
 |  | [SCM8-Manual.md](SCM8-Manual.md) | summary of the printed operating instructions (receiver "J101", handset, series mode, direction reversal, module 1 … 3) with links to the measurements |
 |  | [SCM8-Capture-Plan.md](SCM8-Capture-Plan.md) | step-by-step measurement plan for the SCM8 handset (in progress, results go to SCM8-Remote.md) |
 |  | [img/](img/README.md) | device images, photos and SVG frame diagrams used by these documents |
+|  | [models/](models/README.md) | own 3D models of the SCM4 and SCM8 (glTF binary, shown in the <a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/" target="_blank" rel="noopener">3D viewer</a>) |

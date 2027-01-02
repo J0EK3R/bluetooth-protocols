@@ -21,3 +21,4 @@ cannot emulate it via BLE, an own transmitter as a bridge is feasible. Investiga
 | <img src="img/cjv8011_remote_front.png" alt="" height="48"> | [CJV8011.md](CJV8011.md) | CaDA CJV8011 – original 4-channel 2.4 GHz handset for the CJV1010 (2 × AA, steering-wheel variant); product data, photos, **decoded radio protocol**, assessment smartphone / own transmitter |
 |  | [CJV8011-Capture-Plan.md](CJV8011-Capture-Plan.md) | measurement plan and all runs (R0 … R4) for the CJV8011 / CJV1010 radio link; stopped on 2026-11-15 |
 |  | [img/](img/README.md) | device images, product photos and SVG frame diagrams used by these documents |
+|  | [models/](models/README.md) | own 3D model of the RaceCar chassis (glTF binary, shown in the <a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/" target="_blank" rel="noopener">3D viewer</a>) |

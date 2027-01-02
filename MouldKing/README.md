@@ -23,3 +23,4 @@ real BLE peripherals and are controlled via a **GATT connection**.
 | <img src="img/mkh6_housing_perspective2.png" alt="" height="48"> | [MKH6.0.md](MKH6.0.md) | MKH6.0 hub – GATT service `0xAE3A`, ASCII command protocol like the MKH4.0 but 6 ports (A–F); not the advertising-based MK6.0; hardware: MM32SPIN05PF MCU, JieLi BLE chip, 6 × SA8321; photos |
 | <img src="img/mkdiy_housing_perspective.png" alt="" height="48"> | [MK-DIY.md](MK-DIY.md) | Mould King DIY module – GATT service `0xAE3A`, binary 18-byte command frame with checksum, 4 motor ports; hardware: JieLi AC6965E MCU, 4 × SA8321 motor drivers, 2S LiPo; photos |
 |  | [img/](img/README.md) | device images, photos and SVG frame diagrams used by these documents |
+|  | [models/](models/README.md) | own 3D models of the modules, hubs and H motors (glTF binary, shown in the <a href="https://j0ek3r.github.io/bluetooth-protocols/viewer/" target="_blank" rel="noopener">3D viewer</a>) |
