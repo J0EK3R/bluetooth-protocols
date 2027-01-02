@@ -1,7 +1,7 @@
 # Mould King MK4.0 – Bluetooth Protocol
 
 > Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) – `DeviceManagement/MouldKing/MK4.cs`, `MKBaseNibble.cs`, `Protocols/MKProtocol.cs`, `Protocols/CryptTools.cs`, `DeviceManagement/BluetoothAdvertisingDeviceHandler.cs` and the corresponding unit tests; own photos of the receiver board (section 8).
-> Last updated: 2026-12-23
+> Last updated: 2027-01-02
 > AppId behaviour (sections 1, 4, 9): own tests (two phones, 2026-11-15; Connect telegram, 2026-12-23) and [discussion #6](https://github.com/J0EK3R/bluetooth-protocols/discussions/6) by pink0D.
 
 <img src="img/mk4_image.png" alt="Mould King MK4.0 module" height="180"> <img src="img/mk4_render.png" alt="Mould King MK4.0 module (own 3D render)" height="180"> <img src="img/mk4_render_iso.png" alt="Mould King MK4.0 module (own 3D render, 3/4 view)" height="180">
@@ -89,6 +89,8 @@ Measured with BLE advertising from Android devices, a sniffer for the telegrams 
 
 - 350 ms reduces late stops but does not exclude them: the sniffer heard at least two neutral telegrams in all five remaining cases. Their cause is unknown. The SCM8 also stopped late in single cases while the neutral Command simply stayed on air.
 - **Parallel advertising sets:** the usable number depends on the sending device. A tablet (Android 13) allowed 5; a phone (Android 12) ran 16, its limit was not reached. A sender that needs more sets than available has to share them, which increases the gaps between the telegrams of one device.
+
+- **Other senders** (own test 2026-12-30, sniffer on one advertising channel, so only the ratios count): a Raspberry Pi 5 with the Linux kernel advertiser (controller without extended advertising) used an advertising interval of 100 … 150 ms although 20 ms was requested, i.e. about 7 telegrams per second on the sniffer channel (155 in 21.4 s), longest gap about 305 ms; with two devices the kernel rotated its instances and the total stayed the same (156), so each device got half of it. A USB advertising stick ([ble-usb-advertiser](https://github.com/J0EK3R/ble-usb-advertiser)) with two sets sent about 39 telegrams per second per set on the same channel (1674 in 21.4 s for both), longest gap about 35 … 40 ms.
 
 Limits: one phone, one tablet (only the number of sets), one receiver of each type. The spacing is what the sniffer heard, so telegrams it missed lengthen the gaps. The 1.5 s threshold was chosen after seeing the data; the motion times include command, camera and motor run-down delays. The 120 ms and 350 ms series were run one after the other and include runs with shared advertising sets. Other phones may behave differently.
 
