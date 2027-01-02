@@ -1,7 +1,7 @@
 # Mould King MKH4.0 – Bluetooth Protocol
 
-> Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) (branch `feature/MKH4.0`) – `DeviceManagement/MouldKing/MKH4.cs`, `MouldKingDeviceManager.cs` and the commit history of `MKH4.cs` (the comments there quote BLE captures of the original Mould King app).
-> Last updated: 2026-12-31
+> Source: [J0EK3R/brickcontroller2](https://github.com/J0EK3R/brickcontroller2) (branch `wip/MKH4.0_MKH6.0`) – `DeviceManagement/MouldKing/MKControlPlusBase.cs`, `MKH4.cs`, `MKControlPlusMotorParameters.cs`, `MouldKingDeviceManager.cs` and the commit history of the MKH4 driver (the comments there quote BLE captures of the original Mould King app); own bench tests on a real hub (dates and firmware versions given in the text).
+> Last updated: 2027-01-02
 
 <img src="img/mkh4_housing_perspective.png" alt="Mould King MKH4.0 hub" height="180">
 
@@ -24,7 +24,7 @@
 | Ports | 4 (A, B, C, D) |
 | Port modes | normal motor (speed, command `4`) or servo (absolute position, command `3`, needs a motor with encoder, e.g. MK+ motor) |
 | Message format | ASCII text `T` + length + command + payload + `W` |
-| Max. write size | ATT MTU can be raised (a controller should request 512; messages of up to 53 characters then fit into one write); 20-byte splitting stays valid |
+| Max. write size | 20-byte writes (default ATT MTU 23) are the proven way; a complete 53-character message in one write is accepted with a larger MTU, but was less reliable in a short test (section 1) |
 | Back channel | version, motor connection status / heartbeat, motor position, limits, "position move finished", "port stopped by the hub" |
 | Battery / charging | **not reported**: no command returns the battery level, the voltage or the charging state, and no notification carries them (not checked on an MKH4.0 while charging; checked on the [MKH6.0](MKH6.0.md#overview)) |
 
@@ -50,7 +50,7 @@ All UUIDs are 16-bit UUIDs on the Bluetooth base UUID (`0000xxxx-0000-1000-8000-
 
 - Notifications are enabled by writing the CCCD of `0xAE3C` right after service discovery. No notifications on `0xAE02` / `0xAE04` are needed, and no `0xAE30` characteristic is read in the captured sessions.
 - `0xAE3B` is used with *write without response*. Writes *with* response are probably accepted as well (unverified).
-- **MTU:** a controller can request a larger ATT MTU after connecting (512 is suggested). With it, a complete message of up to 53 characters fits into one write (assumption, not verified on a hub). Splitting every message into 20-byte writes (default MTU 23) is always valid and is proven to work.
+- **MTU:** a controller can request a larger ATT MTU after connecting (512 is suggested). Splitting every message into 20-byte writes (default MTU 23) is always valid and is proven to work. A complete 53-character `3` message in **one** write is accepted and executed (bench test 2026-12-19, FW V1.1.2, XL motor on port B, Windows controller, 15 alternating runs): 6 of 8 single writes ended with `T027300W` at the target, 2 of 8 (both early in the session, both with target 0) ended without `T027300W` about 40° short; the 7 runs with 20-byte writes all reached the target. Too few runs to tell whether the single write is less reliable or whether these were the occasional position jumps of section 4.11; 20-byte writes stay the recommendation.
 - Service `0xAE3A` / characteristic `0xAE3B` are also used by the Mould King **DIY** module ([MK-DIY.md](MK-DIY.md)), but with a different (binary) payload `CC AA BB 01 …`. The first BC2 draft of the MKH4 driver used that binary packet; it was replaced by the text protocol described here.
 
 ### 1.1 Identification
@@ -100,19 +100,23 @@ Stop: T14400000000000000000000W, T002W (disconnect request), close the BLE link
 
 - **Timing:** the handshake `1` is resent every 1 s (up to about 3 attempts). Other requests are repeated every 2–3 s with a timeout of about 6 s. A request with command `X` is answered by a notification with command `7X`. Rapid repeats about every **30 ms** (9 to 11 times until the answer arrived) are seen in the captures; much slower retries (1–3 s) are sufficient (assumption).
 - **ACK:** the original app writes a single byte **`0x01`** (not a `T…W` message) to `0xAE3B` after **every** notification it receives. The hub's command parser does not evaluate it: any characters before a `T` are discarded (section 3.1). Sending it is harmless, omitting it does not change the command handling.
-- **Heartbeat / connection loss:** `C` (motor connection status, section 4.4) is polled periodically (about every 1 s to 5 s). Besides the unplugged motors it shows that the link is still alive.
+- **Heartbeat / connection loss:** `C` (motor connection status, section 4.4) is polled periodically (about every 1 s to 5 s). Besides the unplugged motors it shows that the link is still alive. Without these requests the hub's LED blinks while the link stays up (observed 2026-12-18 on a connection that sent no `C` for a while). The hub does not close an idle link: in a test without any write for 8 s, at rest and during a position move, the link stayed up (2027-01-01, FW V1.1.0); a new handshake 0.9 s after `T002W` on a new connection was answered normally.
 - **No command timeout:** a speed set with `4` stays active as long as the BLE connection is up; the hub does not stop a motor because no new message arrives. A motor stops on a new `4` / `3` message, when the hub stops the port itself (stall or missing motor, section 4.16), or by the idle auto-off; for the loss of the BLE connection see the next item. A lost "stop" message on a working connection therefore leaves a motor running.
 - **Connection loss:** the hub does **not** stop a running position move (`3`) when the BLE connection ends; the motor runs on to its target. Measured 2026-12-31 (FW V1.1.0, port A, move speed `0x4FFF`), position read after reconnecting: after a disconnect without a stop message (two runs) and after a radio loss (controller's Bluetooth adapter switched off, one run) the motor stood at its target (within about 1000 units), although the link had ended up to about 10 million units before it. The controller cannot stop such a move without a new connection. That a motor running with a speed message (`4`) is switched off when the connection drops is **unverified** (not tested on the MKH4.0).
 - **Idle auto-off:** after about 30 minutes without activity the hub switches its outputs off (approximate; the exact time was not measured on hardware).
 - **Disconnect:** a controller sends `T002W` (answer `T0072W`, command `72` with an empty payload) and then closes the BLE link. No stop-all message is sent before it, so BC2's all-zero speed message before disconnecting (section 2.1) is the safer behaviour: it also cancels a running position move (section 4.8), which would otherwise continue after the link is closed. Whether `T002W` alone stops a move was not tested.
+- **Torn message:** in one run (2027-01-01, FW V1.1.0) a `3` message was cut off after its first 20-byte write and an all-zero `4` message followed directly; the hub stopped the running move anyway. A controller should nevertheless always complete a message it has started before sending the next one.
 - **Position counter:** the encoder position counter of each port is **volatile**. After a power cycle it starts at 0 at the current shaft position (verified by test: the same target moves the motor again after a power cycle). Confirmed on the test bench (2026-12-19, FW V1.1.2, XL motor on port B, position read with command `A`, two runs): before the power cycle the counter read +147540 / −148227 units (≈ ±90°), right after power-on +53 / −769 units (< 0.5°) with the shaft unmoved, and a servo connect with center 0° did not move the motor. Command `8` resets it to 0 at the current position.
 
 ### 2.1 Implementation notes (BrickController2, not part of the protocol)
 
-- Requests are repeated up to 20 times every 40 ms.
+- Requests are repeated every 100 ms until the answer arrives (the hub answers after about 42–60 ms): the first handshake up to 20 times (about 2 s), every later request up to 8 times (about 0.8 s). A connect whose link is lost early is retried, up to 3 attempts with a 500 ms pause.
+- A keep-alive `T00CW` is sent once per second by its own loop while the hub is connected, also when no outputs are processed (e.g. on the channel setup page).
 - The output loop runs every 10 ms and sends speed (`4`) and position (`3`) messages only when values changed. As a safety net the last speed values are resent after 1 s without a change (with servo ports only while a motor is running, because a `4` message cancels a running position move, section 4.8).
-- Speeds are scaled from −1…1 to −`0x7FFF`…`0x7FFF`; servo positions use **1650 units per degree** (594000 per revolution, measured with an MK+ motor) and a move speed of 0.625 (`0x4FFF`, the value of the original app).
-- Servo center = zero of the volatile counter + configured base angle. "Center here" (auto calibration) sends `T028XXW` and makes the current shaft position the center.
+- Speeds are scaled from −1…1 to −`0x7FFF`…`0x7FFF`; the move speed of position messages is 0.625 (`0x4FFF`). Servo positions are converted with a per-port motor type: XL 594000 units per turn (1650 units/degree), L and M 395000 units per turn (≈ 1097.2 units/degree).
+- Servo range: the largest servo angle is 360000° (±1000 turns) on the MKH4.0 and 180° on the MKH6.0 (port-F position rules, [MKH6.0 section 3.2.1](MKH6.0.md#321-position-rules-of-port-f)). With the XL motor 1000 turns are 594,000,000 units, which the hub accepts (section 4.9); such a move takes about 8 minutes and runs on after a link loss (section 2).
+- Servo center = zero of the volatile counter + configured base angle. "Center here" (auto calibration) sends **nothing**: the last commanded target, rounded to whole degrees, becomes the new base angle. `T028XXW` is not used because the first move after it lands off (section 4.11).
+- Every packet of a message is tried up to 4 times (10 ms apart); a message whose first packet was written is completed even when the output loop is cancelled at that moment (limit 1 s), so no torn message precedes the stop message.
 - Before disconnecting, BC2 sends an all-zero speed message (best effort, 500 ms timeout).
 - Writes to `0xAE3B` (messages and ACK bytes) are serialized so that the 20-byte packets of one message are never interleaved.
 
@@ -135,7 +139,7 @@ Stop: T14400000000000000000000W, T002W (disconnect request), close the BLE link
 | `W` | 1 char | end character |
 
 - All hex digits are upper case. `+` / `-` signs are separate characters, magnitudes are absolute values, zero padded to the stated width.
-- The whole message is sent as ASCII. With the default MTU, a message longer than 20 characters is split into several writes of at most 20 bytes; the hub reassembles them up to the `W`. With a larger MTU it may be sent in one write (assumption, section 1).
+- The whole message is sent as ASCII. With the default MTU, a message longer than 20 characters is split into several writes of at most 20 bytes; the hub reassembles them up to the `W`. With a larger MTU it can be sent in one write (accepted by the hub, but less proven, section 1).
 - **No checksum:** a `T…W` message has no CRC or checksum; the length field and the closing `W` are the only framing checks.
 - **Reassembly:** the hub treats the writes as one character stream. Characters before a `T` are discarded (e.g. the `0x01` ACK byte); a message is complete when `LL` payload characters have been received and the next character is `W`. The split points between writes are therefore irrelevant.
 - **Errors:** a message with an unknown command or a wrong length / end character is ignored. The hub sends no error or negative answer, so a controller only notices it by the missing answer.
@@ -163,7 +167,9 @@ Same format, but the command has **two** characters: `7` followed by the command
 
 The direction bit of the position command `3` has the opposite sense: bit 15 **set** = target position ≥ 0 (section 4.9).
 
-**Position units:** positions, targets and limits (`3`, `9`, `a`, `A`, `B`) are counts of the motor's magnetic angle sensor, **16384 counts per sensor revolution**, accumulated without wrap-around. The units per output-shaft turn depend on the motor's gearbox: about **590000** for the XL motor (≈ 1640 units/degree; BC2 uses 594000 = 1650 units/degree, measured with an MK+ motor) and about **395000** for the L and M motors (≈ 1097 units/degree).
+**Position units:** positions, targets and limits (`3`, `9`, `a`, `A`, `B`) are counts of the motor's magnetic angle sensor, **16384 counts per sensor revolution**, accumulated without wrap-around. The units per output-shaft turn depend on the motor's gearbox: about **590000** for the XL motor (≈ 1640 units/degree; BC2 uses 594000 = 1650 units/degree, measured with an MK+ motor) and about **395000** for the L and M motors (≈ 1097 units/degree). Camera checks: 10 XL turns commanded with 594000 units per turn (5,940,000 units) turned one XL motor about 40° too far, i.e. about 588000 units per turn (2027-01-01, by eye, one motor); servo series with an M motor matched 395000 units per turn (2026-12-17, by eye).
+
+**Position jumps of the M motor:** in servo series on ports A and B (2026-12-17, two cameras, 30 % and 63 % move speed) an M motor shifted its real center in steps of about 15° while the position counter still read about 0; an XL motor on the same ports never did. 15° on the M motor are about 16384 units (16384 / 395000 × 360° = 14.93°), one sensor revolution – the same amount as the offset after `8` (section 4.11); derived interpretation. At 63 % move speed occasional jumps of about 10° were also seen with the XL motor on ±180° moves. For precise positioning the XL motor is the better choice.
 
 ---
 
@@ -347,6 +353,10 @@ Answer payload (10 characters): motor digit (`1` = A … `4` = D), sign, 8 hex d
 ```
 
 Sets the current position of the selected port(s) as zero (position counter 0 at the current shaft position). Seen in the calibration capture of the original app (`T02804W` for port C).
+
+**First move after a reset lands off:** after `T02802W` (port B) the **first** following position move ended about 10° clockwise of the expected position (bench test 2026-12-18, XL motor, camera, 10 runs); the direction was always the same, independent of the direction of the preceding move, of the move speed (30 % / 63 %) and of single or repeated `T028`. Later moves were stable. 10° on the XL motor are about 16384 units (16384 / 594000 × 360° = 9.93°), i.e. one revolution of the magnetic angle sensor (section 3.3) – derived interpretation, not confirmed. Without `T028` no such offset was seen at 30 % move speed. A controller can define a new center in software instead (section 2.1).
+
+**Answer timing:** the answer `T027800W` usually came 30–90 ms after the request; now and then it came 170–460 ms late, with the answers of repeated requests bundled (2026-12-18).
 
 ### 4.12 `2` – disconnect
 
@@ -610,8 +620,9 @@ The hub and matching motors are available from Storfinger Modellspielwaren, a Ge
 - Pin assignment of the output headers and of the three battery pads (red / white / black; not measured).
 - Meaning of the `22F…`, `23AX`, `23AS` SOT-23 parts and of the `CC1130T`.
 - Purpose of service `0xAE30` (`0xAE01` … `0xAE10`) and of the advertised service `0xAF30`.
-- Exact units per turn of the L / M motors (about 395000, section 3.3; not measured on hardware).
-- Whether the hub accepts writes of up to 53 characters at ATT MTU 512 (assumed).
+- Exact units per turn of the XL, L and M motors (section 3.3; only checked by eye with a camera).
+- Cause of the position jumps of the M motor and of the offset after `8` (both about one sensor revolution, sections 3.3 and 4.11).
+- Whether a complete message in one write (larger ATT MTU) is as reliable as 20-byte writes (2 of 8 single writes missed the target, section 1).
 
 ---
 

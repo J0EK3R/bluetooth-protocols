@@ -1,7 +1,7 @@
 # Mould King MKH6.0 – Bluetooth Protocol
 
 > Source: own analysis; derived from the [MKH4.0](MKH4.0.md) protocol and BrickController2 behaviour, **tested on a real MKH6.0 on 2026-12-19** (firmware V1.1.1, advertised name `YX-0227X6`, motors on ports A and B, C–F empty), **retested on 2026-12-20** (Android, same hub, motors on ports E and F, A–D empty).
-> Last updated: 2026-12-31
+> Last updated: 2027-01-02
 
 > **Not to be confused with the [MK6.0](MK6.0.md) module.** The MKH6.0 is a hub with a **GATT connection**, an ASCII text protocol, service `0xAE3A` and the device name prefix `YX-02` / `YX-06`. The MK6.0 is controlled via **BLE advertising** (XN297L-style telegrams, 6 channels × 3 devices). The names "H6.0" and "MK6.0" refer to different products.
 
@@ -466,6 +466,8 @@ The hub is available from Storfinger Modellspielwaren, a German model-toy shop t
 A controller that supports both hubs has to generalise the channel count (4 or 6), the motor masks (up to `0x20`) and the channel selector (6 instead of 4 channels), and has to decide the hub type by the name prefix (section 1).
 
 Settled by the hardware test of 2026-12-19: name prefix `YX-02`, `C` mask polarity, 20-byte chunking of `4`, motor digits `1`–`6` of the `A` answer, multi-bit `A` masks, length of the `B` answer. Settled by the retest of 2026-12-20: driving ports E and F with `4`, ports E and F with `3`, the `A` mask `30` (E + F), the speed answer `74`, the position rules of port F and the workaround for lower targets (sections 3.2.1 and 3.2.2), the cancelling of position moves by `4` (section 3.1), the `73` answer `00` after position messages (none for a replaced port-F target).
+
+BrickController2 keeps the servo range of the MKH6.0 at ±180° because of these rules; the MKH4.0 allows up to ±1000 turns there ([MKH4.0 section 2.1](MKH4.0.md#21-implementation-notes-brickcontroller2-not-part-of-the-protocol)).
 
 A controller has to send a lowering pre-message (port-F speed `0x7FFF`, real target at least 500 ms later, not triggered by the `73` answer) for every port-F target that is not higher than the previous port-F target (section 3.2.2) and must not send `4` messages (periodic stop, keep-alive) while a position move is running.
 
